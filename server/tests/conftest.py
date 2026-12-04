@@ -22,16 +22,18 @@ def client() -> TestClient:
         yield test_client
 
 
-def print_headers() -> dict[str, str]:
-    return {
-        "Request-Id": str(uuid4()),
-        "Idempotency-Key": str(uuid4()),
-        "UCP-Agent": 'profile="https://platform.example/.well-known/ucp"',
-    }
-
-
-def print_headers_no_idempotency() -> dict[str, str]:
-    return {
+def request_headers(*, include_idempotency: bool = True) -> dict[str, str]:
+    headers = {
         "Request-Id": str(uuid4()),
         "UCP-Agent": 'profile="https://platform.example/.well-known/ucp"',
     }
+    if include_idempotency:
+        headers["Idempotency-Key"] = str(uuid4())
+    return headers
+
+
+def mcp_meta(*, include_idempotency: bool = True) -> dict:
+    meta = {"ucp-agent": {"profile": "https://platform.example/.well-known/ucp"}}
+    if include_idempotency:
+        meta["idempotency-key"] = str(uuid4())
+    return meta

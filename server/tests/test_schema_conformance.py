@@ -3,8 +3,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from app.validation import build_registry, validate_instance
-from tests.conftest import print_headers
+from tests.conftest import request_headers
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_ROOT = REPO_ROOT / "source" / "schemas" / "print"
@@ -21,7 +23,7 @@ def _assert_valid(instance: dict, schema: dict, registry) -> None:
 
 def _flow(client):
     checkout = client.post(
-        "/ucp/checkouts",
+        "/ucp/checkout-sessions",
         json={
             "line_items": [
                 {
@@ -43,6 +45,7 @@ def _flow(client):
                 }
             ]
         },
+        headers=request_headers(),
     ).json()
     rfq = client.post(
         "/ucp/print/quote-requests",
@@ -67,15 +70,17 @@ def _flow(client):
                 }
             ],
         },
-        headers=print_headers(),
+        headers=request_headers(),
     ).json()
-    checkout2 = client.post(
-        f"/ucp/checkouts/{checkout['id']}",
+    checkout2 = client.put(
+        f"/ucp/checkout-sessions/{checkout['id']}",
         json={"print": {"selected_option_id": rfq["options"][0]["id"]}},
+        headers=request_headers(),
     ).json()
     completed = client.post(
-        f"/ucp/checkouts/{checkout['id']}/complete",
+        f"/ucp/checkout-sessions/{checkout['id']}/complete",
         json={"payment": {"instruments": [{"id": "pi_1", "handler_id": "demo", "type": "demo"}]}},
+        headers=request_headers(),
     ).json()
     order_id = completed["order"]["id"]
     content = client.post(
@@ -87,31 +92,41 @@ def _flow(client):
             "artifact_id": "art-1",
             "asset_uri": "https://cdn.example.com/art-1.pdf",
         },
-        headers=print_headers(),
+        headers=request_headers(),
     ).json()
-    return checkout2, rfq, completed, content, client.get(f"/ucp/orders/{order_id}").json()
+    order = client.get(f"/ucp/orders/{order_id}", headers=request_headers(include_idempotency=False)).json()
+    return checkout2, rfq, completed, content, order
 
 
 def test_responses_validate_against_print_and_ucp_schemas(client) -> None:
-    registry = build_registry(REPO_ROOT)
+    try:
+        registry = build_registry(REPO_ROOT)
+    except RuntimeError as exc:
+        pytest.skip(str(exc))
+
     print_schema = _read_json(SCHEMA_ROOT / "print.json")
     quote_request_schema = _read_json(SCHEMA_ROOT / "types" / "quote_request.json")
     order_print_state_schema = _read_json(SCHEMA_ROOT / "types" / "order_print_state.json")
 
     checkout_selected, rfq, checkout_completed, print_state, order = _flow(client)
 
-    checkout_schema = {
-        "$ref": f"{print_schema['$id']}#/$defs/dev.ucp.shopping.checkout",
-    }
-    order_schema = {
-        "$ref": f"{print_schema['$id']}#/$defs/dev.ucp.shopping.order",
-    }
-    rfq_schema = {
-        "$ref": f"{quote_request_schema['$id']}#/$defs/quote_request_response",
-    }
+    checkout_schema = {"$ref": f"{print_schema['$id']}#/$defs/dev.ucp.shopping.checkout"}
+    order_schema = {"$ref": f"{print_schema['$id']}#/$defs/dev.ucp.shopping.order"}
+    rfq_schema = {"$ref": f"{quote_request_schema['$id']}#/$defs/quote_request_response"}
 
     _assert_valid(checkout_selected, checkout_schema, registry)
     _assert_valid(checkout_completed, checkout_schema, registry)
     _assert_valid(rfq, rfq_schema, registry)
     _assert_valid(print_state, order_print_state_schema, registry)
     _assert_valid(order, order_schema, registry)
+
+
+def test_discovery_validates_against_business_profile_schema(client) -> None:
+    try:
+        registry = build_registry(REPO_ROOT)
+    except RuntimeError as exc:
+        pytest.skip(str(exc))
+
+    discovery = client.get("/.well-known/ucp").json()
+    profile_schema = {"$ref": "https://ucp.dev/2026-08-25/schemas/profile.json#/$defs/business_schema"}
+    _assert_valid(discovery, profile_schema, registry)

@@ -15,5 +15,9 @@ def update_checkout(store: InMemoryStore, checkout_id: str, payload: dict) -> di
     return store.update_checkout(checkout_id, payload)
 
 
-def complete_checkout(store: InMemoryStore, checkout_id: str, payload: dict, base_url: str) -> dict:
-    return store.complete_checkout(checkout_id, payload, base_url)
+def complete_checkout(store: InMemoryStore, checkout_id: str, payload: dict, endpoint_base_url: str) -> dict:
+    return store.complete_checkout(checkout_id, payload, endpoint_base_url)
+
+
+def cancel_checkout(store: InMemoryStore, checkout_id: str) -> dict:
+    return store.cancel_checkout(checkout_id)

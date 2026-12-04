@@ -118,8 +118,8 @@ def load_catalog(path: Path) -> Catalog:
 
             if variant.pages <= 0:
                 raise ValueError(f"Row {row_num}: pages must be > 0")
-            if variant.currency != "USD":
-                raise ValueError(f"Row {row_num}: only USD is supported in this demo")
+            if len(variant.currency) != 3 or not variant.currency.isalpha() or variant.currency.upper() != variant.currency:
+                raise ValueError(f"Row {row_num}: currency must be 3-letter uppercase ISO code")
 
             existing = products.get(variant.product_id)
             if existing is None:
