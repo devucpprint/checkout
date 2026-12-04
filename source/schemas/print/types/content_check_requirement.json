@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/content_check_requirement.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/content_check_requirement.json",
   "title": "Print Content Check Requirement",
   "type": "object",
   "description": "Preflight/proof requirements and approval state for a print line item.",

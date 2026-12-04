@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/print.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/print.json",
   "name": "dev.ucp.print",
   "title": "Print Extension (Draft)",
   "description": "Draft print extension for Shopping Cart, Checkout, and Order. Adds quote package selection, per-line print specifications, artwork/content lifecycle metadata, and post-checkout print workflow state. This schema does not claim canonical XJDF 2.3 validation.",

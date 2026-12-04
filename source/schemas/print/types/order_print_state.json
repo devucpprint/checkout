@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/order_print_state.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/order_print_state.json",
   "title": "Order Print Workflow State",
   "type": "object",
   "description": "Post-checkout print workflow state for an order.",

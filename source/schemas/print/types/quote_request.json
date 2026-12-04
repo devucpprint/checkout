@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/quote_request.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/quote_request.json",
   "title": "Print Quote Request (RFQ)",
   "type": "object",
   "description": "Standalone RFQ request/response contract for print quote workflows, including delayed quote handling.",

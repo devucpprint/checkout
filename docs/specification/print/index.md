@@ -54,8 +54,8 @@ Businesses advertise support with a capability entry:
             "dev.ucp.shopping.checkout",
             "dev.ucp.shopping.order"
           ],
-          "spec": "https://ucp.dev/2026-08-25/specification/print/",
-          "schema": "https://ucp.dev/2026-08-25/schemas/print/print.json"
+          "spec": "https://github.com/devucpprint/checkout/blob/preliminary/prototype/1/docs/specification/print/index.md",
+          "schema": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/print.json"
         }
       ]
     }
@@ -290,8 +290,8 @@ MUST enforce these at runtime, including:
                 "dev.ucp.shopping.checkout",
                 "dev.ucp.shopping.order"
               ],
-              "spec": "https://ucp.dev/2026-08-25/specification/print/",
-              "schema": "https://ucp.dev/2026-08-25/schemas/print/print.json"
+              "spec": "https://github.com/devucpprint/checkout/blob/preliminary/prototype/1/docs/specification/print/index.md",
+              "schema": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/print.json"
             }
           ]
         },
@@ -301,15 +301,15 @@ MUST enforce these at runtime, including:
               "version": "2026-08-25",
               "transport": "mcp",
               "endpoint": "https://print.example.com/ucp/mcp",
-              "schema": "https://ucp.dev/2026-08-25/services/print/mcp.openrpc.json",
-              "spec": "https://ucp.dev/2026-08-25/specification/print/"
+              "schema": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/services/print/mcp.openrpc.json",
+              "spec": "https://github.com/devucpprint/checkout/blob/preliminary/prototype/1/docs/specification/print/index.md"
             },
             {
               "version": "2026-08-25",
               "transport": "rest",
               "endpoint": "https://print.example.com/ucp",
-              "schema": "https://ucp.dev/2026-08-25/services/print/rest.openapi.json",
-              "spec": "https://ucp.dev/2026-08-25/specification/print/"
+              "schema": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/services/print/rest.openapi.json",
+              "spec": "https://github.com/devucpprint/checkout/blob/preliminary/prototype/1/docs/specification/print/index.md"
             }
           ]
         }

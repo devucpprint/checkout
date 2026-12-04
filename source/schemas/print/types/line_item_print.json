@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/line_item_print.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/line_item_print.json",
   "title": "Print Line Item Metadata",
   "type": "object",
   "required": [

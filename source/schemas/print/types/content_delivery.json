@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/content_delivery.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/content_delivery.json",
   "title": "Print Content Delivery",
   "type": "object",
   "description": "Artwork/content delivery metadata for print production content.",

@@ -9,3 +9,7 @@ Developing print-specific extensions to the Universal Commerce Protocol (UCP) to
 - `scripts/test_print_extension_qm.py`: focused validation tests for schemas/services.
 
 Standard UCP shopping/common references are pinned to `https://ucp.dev/2026-08-25/schemas/...`.
+
+## Print demo server
+
+See [`server/README.md`](server/README.md) for running, Docker, and Cloud Run deployment details for the print demo server.

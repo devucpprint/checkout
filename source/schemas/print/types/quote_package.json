@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/quote_package.json",
+  "$id": "https://raw.githubusercontent.com/devucpprint/checkout/preliminary/prototype/1/source/schemas/print/types/quote_package.json",
   "title": "Print Quote Package",
   "type": "object",
   "description": "RFQ/quote package state for print products in cart and checkout.",
