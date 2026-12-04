@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/print.json",
+  "name": "dev.ucp.print",
+  "title": "Print Extension (Draft)",
+  "description": "Draft print extension for Shopping Cart, Checkout, and Order. Adds quote package selection, per-line print specifications, artwork/content lifecycle metadata, and post-checkout print workflow state. This schema does not claim canonical XJDF 2.3 validation.",
+  "$defs": {
+    "line_item_print": {
+      "$ref": "types/line_item_print.json"
+    },
+    "order_print_state": {
+      "$ref": "types/order_print_state.json"
+    },
+    "cart_line_item": {
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/line_item.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "print": {
+              "$ref": "#/$defs/line_item_print",
+              "description": "Print-specific metadata for this line. Omit for non-print lines."
+            }
+          }
+        }
+      ]
+    },
+    "order_line_item": {
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/order_line_item.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "print": {
+              "$ref": "#/$defs/line_item_print",
+              "description": "Print-specific metadata captured for this line."
+            }
+          }
+        }
+      ]
+    },
+    "dev.ucp.shopping.cart": {
+      "title": "Cart with Print Extension",
+      "description": "Cart extended with print quote package state and print line item metadata.",
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/cart.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "line_items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cart_line_item"
+              },
+              "description": "Cart lines. Print lines carry `line_items[].print`; non-print lines omit it.",
+              "ucp_request": "required"
+            },
+            "print": {
+              "$ref": "types/quote_package.json",
+              "description": "Quote package state for print lines in this cart.",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.ucp.shopping.checkout": {
+      "title": "Checkout with Print Extension",
+      "description": "Checkout extended with print quote package state and print line item metadata.",
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/checkout.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "line_items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cart_line_item"
+              },
+              "description": "Checkout lines. Print lines carry `line_items[].print`; non-print lines omit it.",
+              "ucp_request": {
+                "create": "optional",
+                "update": "required",
+                "complete": "omit"
+              }
+            },
+            "print": {
+              "$ref": "types/quote_package.json",
+              "description": "Quote package state for print lines in this checkout.",
+              "ucp_request": {
+                "create": "optional",
+                "update": "optional",
+                "complete": "omit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status",
+              "line_items"
+            ],
+            "allOf": [
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready_for_complete",
+                      "complete_in_progress",
+                      "completed"
+                    ]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "line_items": {
+                    "type": "array",
+                    "contains": {
+                      "type": "object",
+                      "required": [
+                        "print"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "print"
+            ],
+            "properties": {
+              "print": {
+                "required": [
+                  "status",
+                  "selected_option_id",
+                  "selected_option",
+                  "options"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "selected"
+                  },
+                  "selected_option": {
+                    "required": [
+                      "id",
+                      "binding",
+                      "expires_at"
+                    ],
+                    "properties": {
+                      "binding": {
+                        "const": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dev.ucp.shopping.order": {
+      "title": "Order with Print Extension",
+      "description": "Order extended with print line item metadata and printer workflow state.",
+      "allOf": [
+        {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/order.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "line_items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/order_line_item"
+              }
+            },
+            "print": {
+              "$ref": "#/$defs/order_print_state",
+              "description": "Post-checkout printer workflow state for the order.",
+              "ucp_request": "omit"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

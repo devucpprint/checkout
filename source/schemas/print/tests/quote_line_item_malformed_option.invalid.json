@@ -1,0 +1,29 @@
+{
+  "id": "qli_print_1",
+  "line_item_id": "li_print",
+  "item": {
+    "id": "sku_cards",
+    "title": "Business Cards",
+    "price": 2500,
+    "quantity_unit": {
+      "unit": "C62",
+      "display_text": "each"
+    }
+  },
+  "selected_options": [
+    {
+      "name": "Stock",
+      "id": "stock_16pt_matte"
+    }
+  ],
+  "product_options": [
+    {
+      "name": "Stock",
+      "values": [
+        {
+          "id": "stock_16pt_matte"
+        }
+      ]
+    }
+  ]
+}

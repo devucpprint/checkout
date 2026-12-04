@@ -1,0 +1,9 @@
+{
+  "preflight_required": true,
+  "preflight_status": "passed",
+  "proof_required": true,
+  "proof_timing": "before_order",
+  "approval_required_for_production": true,
+  "approval_status": "pending",
+  "production_hold": true
+}

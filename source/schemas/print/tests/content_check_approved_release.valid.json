@@ -1,0 +1,11 @@
+{
+  "preflight_required": true,
+  "preflight_status": "passed",
+  "proof_required": true,
+  "proof_timing": "before_order",
+  "approval_required_for_production": true,
+  "approval_status": "approved",
+  "last_approved_content_version": "art-v2",
+  "approved_artifact_id": "asset-new",
+  "production_hold": false
+}

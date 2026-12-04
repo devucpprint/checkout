@@ -1,0 +1,142 @@
+{
+  "id": "chk_123",
+  "status": "ready_for_complete",
+  "line_items": [
+    {
+      "id": "li_print",
+      "quantity": 2,
+      "item": {
+        "id": "sku_cards",
+        "title": "Business Cards",
+        "price": 2500,
+        "quantity_unit": {
+          "unit": "KGM",
+          "display_text": "kg"
+        }
+      },
+      "totals": [
+        {
+          "type": "total",
+          "amount": 5000
+        }
+      ],
+      "print": {
+        "specification": {
+          "format": "compact",
+          "compact": {
+            "copies": 500,
+            "dimensions_mm": {
+              "width": 89,
+              "height": 51
+            },
+            "pages": 2,
+            "media": "16pt matte",
+            "color": {
+              "mode": "cmyk"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "print": {
+    "status": "selected",
+    "selected_option_id": "opt_1",
+    "selected_option": {
+      "id": "opt_1",
+      "binding": true,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "totals": [
+        {
+          "type": "total",
+          "amount": 5000
+        }
+      ],
+      "line_items": [
+        {
+          "id": "qli_1",
+          "line_item_id": "li_print",
+          "item": {
+            "id": "sku_cards",
+            "title": "Business Cards",
+            "price": 2500,
+            "quantity_unit": {
+              "unit": "KGM",
+              "display_text": "kg"
+            },
+            "unit_price": {
+              "amount": 2500,
+              "currency": "USD",
+              "measure": {
+                "unit": "KGM",
+                "display_text": "kg",
+                "value": 1
+              },
+              "reference": {
+                "unit": "KGM",
+                "display_text": "kg",
+                "value": 1
+              }
+            }
+          },
+          "selected_options": [
+            {
+              "name": "Stock",
+              "id": "stock_16pt_matte",
+              "label": "16pt matte"
+            }
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "opt_1",
+        "binding": true,
+        "expires_at": "2099-12-31T23:59:59Z",
+        "totals": [
+          {
+            "type": "total",
+            "amount": 5000
+          }
+        ],
+        "line_items": [
+          {
+            "id": "qli_1",
+            "line_item_id": "li_print",
+            "item": {
+              "id": "sku_cards",
+              "title": "Business Cards",
+              "price": 2500,
+              "quantity_unit": {
+                "unit": "KGM",
+                "display_text": "kg"
+              },
+              "unit_price": {
+                "amount": 2500,
+                "currency": "USD",
+                "measure": {
+                  "unit": "KGM",
+                  "display_text": "kg",
+                  "value": 1
+                },
+                "reference": {
+                  "unit": "KGM",
+                  "display_text": "kg",
+                  "value": 1
+                }
+              }
+            },
+            "selected_options": [
+              {
+                "name": "Stock",
+                "id": "stock_16pt_matte",
+                "label": "16pt matte"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

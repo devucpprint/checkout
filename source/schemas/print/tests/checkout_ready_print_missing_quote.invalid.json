@@ -1,0 +1,59 @@
+{
+  "ucp": {
+    "version": "2026-01-23",
+    "payment_handlers": {}
+  },
+  "id": "chk_print_invalid",
+  "status": "ready_for_complete",
+  "currency": "USD",
+  "line_items": [
+    {
+      "id": "li_print",
+      "item": {
+        "id": "sku_cards",
+        "title": "Business Cards",
+        "price": 2500
+      },
+      "quantity": 2,
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 5000
+        },
+        {
+          "type": "total",
+          "amount": 5000
+        }
+      ],
+      "print": {
+        "specification": {
+          "format": "compact",
+          "compact": {
+            "copies": 500,
+            "dimensions_mm": {
+              "width": 89,
+              "height": 51
+            },
+            "pages": 2,
+            "media": "16pt matte",
+            "color": {
+              "mode": "cmyk"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "totals": [
+    {
+      "type": "total",
+      "amount": 5000
+    }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "url": "https://example.com/tos"
+    }
+  ]
+}

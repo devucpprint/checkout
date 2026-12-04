@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/content_delivery.json",
+  "title": "Print Content Delivery",
+  "type": "object",
+  "description": "Artwork/content delivery metadata for print production content.",
+  "properties": {
+    "delivery_timing": {
+      "type": "string",
+      "enum": [
+        "before_order",
+        "after_order"
+      ],
+      "description": "When content is delivered relative to order placement."
+    },
+    "update_method": {
+      "type": "string",
+      "enum": [
+        "add",
+        "replace"
+      ],
+      "description": "Whether delivered content adds to or replaces prior content."
+    },
+    "content_version": {
+      "type": "string",
+      "description": "Caller-assigned content version identifier."
+    },
+    "artifact_id": {
+      "type": "string",
+      "description": "Provider-specific artifact identifier for this specific version."
+    },
+    "asset_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "Provider-specific artifact URI."
+    },
+    "artifact_checksum": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "replaces_artifact_id": {
+      "type": "string",
+      "description": "Prior artifact identifier superseded by this payload when `update_method` is `replace`."
+    },
+    "replaces_content_version": {
+      "type": "string",
+      "description": "Prior content version superseded by this payload when `update_method` is `replace`."
+    },
+    "provider_tool": {
+      "type": "string",
+      "description": "Provider-specific MCP tool identifier used for upload/exchange."
+    },
+    "quote_reassessment": {
+      "type": "object",
+      "description": "Business state for quote reassessment triggered by content updates.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "required",
+            "pending",
+            "completed",
+            "refused"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "ucp_request": "omit",
+      "additionalProperties": true
+    },
+    "production_hold_required": {
+      "type": "boolean",
+      "description": "Whether production is blocked until replacement content is re-approved/re-assessed.",
+      "ucp_request": "omit"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "received",
+        "replaced",
+        "rejected",
+        "superseded"
+      ],
+      "description": "Business-reported content intake state.",
+      "ucp_request": "omit"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "update_method": {
+            "const": "add"
+          }
+        },
+        "required": [
+          "update_method"
+        ]
+      },
+      "then": {
+        "required": [
+          "content_version"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "replaces_artifact_id"
+              ]
+            },
+            {
+              "required": [
+                "replaces_content_version"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "update_method": {
+            "const": "replace"
+          }
+        },
+        "required": [
+          "update_method"
+        ]
+      },
+      "then": {
+        "required": [
+          "content_version",
+          "replaces_artifact_id",
+          "replaces_content_version"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "update_method": {
+            "const": "replace"
+          }
+        },
+        "required": [
+          "update_method",
+          "quote_reassessment"
+        ]
+      },
+      "then": {
+        "required": [
+          "production_hold_required"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "update_method": {
+            "const": "replace"
+          },
+          "quote_reassessment": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "required",
+                  "pending"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "update_method",
+          "quote_reassessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "production_hold_required": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

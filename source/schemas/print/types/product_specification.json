@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/product_specification.json",
+  "title": "Print Product Specification",
+  "type": "object",
+  "description": "Per-product print specification. Exactly one representation is allowed: compact UCP JSON or XJDF JSON.",
+  "required": [
+    "format"
+  ],
+  "properties": {
+    "format": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "xjdf"
+      ],
+      "description": "Explicit discriminator for the active product specification representation."
+    },
+    "compact": {
+      "type": "object",
+      "required": [
+        "copies",
+        "dimensions_mm",
+        "pages",
+        "media",
+        "color"
+      ],
+      "properties": {
+        "copies": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "Copies per print run for this product."
+        },
+        "dimensions_mm": {
+          "type": "object",
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "media": {
+          "type": "string"
+        },
+        "color": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "bw",
+                "cmyk",
+                "spot",
+                "mixed"
+              ]
+            },
+            "sides": {
+              "type": "string",
+              "enum": [
+                "one_sided",
+                "two_sided"
+              ]
+            }
+          }
+        },
+        "finishing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "xjdf": {
+      "type": "object",
+      "description": "XJDF payload metadata and optional inline content. Canonical XJDF 2.3 JSON schema is unverified in this repository.",
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Declared XJDF version used by this payload."
+        },
+        "document": {
+          "type": "object",
+          "description": "Inline XJDF JSON object."
+        },
+        "document_uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI to XJDF content when not sent inline."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "document"
+          ]
+        },
+        {
+          "required": [
+            "document_uri"
+          ]
+        }
+      ],
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "required": [
+            "compact"
+          ]
+        },
+        {
+          "required": [
+            "xjdf"
+          ]
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "compact"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "required": [
+          "compact"
+        ],
+        "not": {
+          "required": [
+            "xjdf"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "xjdf"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "required": [
+          "xjdf"
+        ],
+        "not": {
+          "required": [
+            "compact"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "compact"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format": {
+            "const": "compact"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "xjdf"
+        ]
+      },
+      "then": {
+        "properties": {
+          "format": {
+            "const": "xjdf"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

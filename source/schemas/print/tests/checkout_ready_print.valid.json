@@ -1,0 +1,209 @@
+{
+  "ucp": {
+    "version": "2026-01-23",
+    "payment_handlers": {}
+  },
+  "id": "chk_print",
+  "status": "ready_for_complete",
+  "currency": "USD",
+  "line_items": [
+    {
+      "id": "li_print",
+      "item": {
+        "id": "sku_cards",
+        "title": "Business Cards",
+        "price": 2500
+      },
+      "quantity": 2,
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 5000
+        },
+        {
+          "type": "total",
+          "amount": 5000
+        }
+      ],
+      "print": {
+        "specification": {
+          "format": "compact",
+          "compact": {
+            "copies": 500,
+            "dimensions_mm": {
+              "width": 89,
+              "height": 51
+            },
+            "pages": 2,
+            "media": "16pt matte",
+            "color": {
+              "mode": "cmyk"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "totals": [
+    {
+      "type": "subtotal",
+      "amount": 5000
+    },
+    {
+      "type": "total",
+      "amount": 5000
+    }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "url": "https://example.com/tos"
+    }
+  ],
+  "print": {
+    "status": "selected",
+    "selected_option_id": "opt_1",
+    "selected_option": {
+      "id": "opt_1",
+      "binding": true,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 5000
+        },
+        {
+          "type": "total",
+          "amount": 5000
+        }
+      ],
+      "line_items": [
+        {
+          "id": "qli_1",
+          "line_item_id": "li_print",
+          "item": {
+            "id": "sku_cards",
+            "title": "Business Cards",
+            "price": 2500,
+            "quantity_unit": {
+              "unit": "C62",
+              "display_text": "each"
+            },
+            "unit_price": {
+              "amount": 2500,
+              "currency": "USD",
+              "measure": {
+                "unit": "C62",
+                "display_text": "each",
+                "value": 1
+              },
+              "reference": {
+                "unit": "C62",
+                "display_text": "each",
+                "value": 1
+              }
+            }
+          },
+          "selected_options": [
+            {
+              "name": "Stock",
+              "id": "stock_16pt_matte",
+              "label": "16pt matte"
+            },
+            {
+              "name": "Sides",
+              "label": "Two-sided"
+            }
+          ],
+          "product_options": [
+            {
+              "name": "Stock",
+              "values": [
+                {
+                  "id": "stock_14pt_gloss",
+                  "label": "14pt gloss"
+                },
+                {
+                  "id": "stock_16pt_matte",
+                  "label": "16pt matte"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "opt_1",
+        "binding": true,
+        "expires_at": "2099-12-31T23:59:59Z",
+        "totals": [
+          {
+            "type": "subtotal",
+            "amount": 5000
+          },
+          {
+            "type": "total",
+            "amount": 5000
+          }
+        ],
+        "line_items": [
+          {
+            "id": "qli_1",
+            "line_item_id": "li_print",
+            "item": {
+              "id": "sku_cards",
+              "title": "Business Cards",
+              "price": 2500,
+              "quantity_unit": {
+                "unit": "C62",
+                "display_text": "each"
+              },
+              "unit_price": {
+                "amount": 2500,
+                "currency": "USD",
+                "measure": {
+                  "unit": "C62",
+                  "display_text": "each",
+                  "value": 1
+                },
+                "reference": {
+                  "unit": "C62",
+                  "display_text": "each",
+                  "value": 1
+                }
+              }
+            },
+            "selected_options": [
+              {
+                "name": "Stock",
+                "id": "stock_16pt_matte",
+                "label": "16pt matte"
+              },
+              {
+                "name": "Sides",
+                "label": "Two-sided"
+              }
+            ],
+            "product_options": [
+              {
+                "name": "Stock",
+                "values": [
+                  {
+                    "id": "stock_14pt_gloss",
+                    "label": "14pt gloss"
+                  },
+                  {
+                    "id": "stock_16pt_matte",
+                    "label": "16pt matte"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "qli_print_1",
+  "line_item_id": "li_print",
+  "item": {
+    "id": "sku_cards",
+    "title": "Business Cards",
+    "price": 2500,
+    "quantity_unit": {
+      "unit": "C62",
+      "display_text": "each"
+    },
+    "unit_price": {
+      "amount": 2500,
+      "currency": "USD",
+      "measure": {
+        "unit": "C62",
+        "display_text": "each",
+        "value": 1
+      },
+      "reference": {
+        "unit": "C62",
+        "display_text": "each",
+        "value": 1
+      }
+    }
+  },
+  "selected_options": [
+    {
+      "name": "Stock",
+      "id": "stock_16pt_matte",
+      "label": "16pt matte"
+    },
+    {
+      "name": "Sides",
+      "label": "Two-sided"
+    }
+  ],
+  "product_options": [
+    {
+      "name": "Stock",
+      "values": [
+        {
+          "id": "stock_14pt_gloss",
+          "label": "14pt gloss"
+        },
+        {
+          "id": "stock_16pt_matte",
+          "label": "16pt matte"
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "values": [
+        {
+          "label": "One-sided"
+        },
+        {
+          "label": "Two-sided"
+        }
+      ]
+    }
+  ]
+}

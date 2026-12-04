@@ -1,0 +1,511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/quote_request.json",
+  "title": "Print Quote Request (RFQ)",
+  "type": "object",
+  "description": "Standalone RFQ request/response contract for print quote workflows, including delayed quote handling.",
+  "$defs": {
+    "shopping_item_request": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/id"
+        },
+        "title": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/title"
+        },
+        "price": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/price"
+        },
+        "quantity_unit": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/quantity_unit"
+        },
+        "unit_price": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/unit_price"
+        },
+        "image_url": {
+          "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json#/properties/image_url"
+        }
+      },
+      "additionalProperties": true
+    },
+    "quote_request_request": {
+      "type": "object",
+      "required": [
+        "response_mode",
+        "line_items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Business identifier for this RFQ request."
+        },
+        "correlation_id": {
+          "type": "string",
+          "description": "Platform-provided correlation identifier used across retries and callbacks."
+        },
+        "checkout_id": {
+          "type": "string",
+          "description": "Associated checkout identifier when RFQ is linked to a checkout."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "pending",
+            "quoted",
+            "refused",
+            "invalidated",
+            "expired",
+            "canceled"
+          ],
+          "description": "RFQ lifecycle state."
+        },
+        "response_mode": {
+          "type": "string",
+          "enum": [
+            "immediate",
+            "delayed"
+          ],
+          "description": "Whether quotes are expected synchronously or asynchronously."
+        },
+        "line_items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "line_item_id",
+              "specification"
+            ],
+            "properties": {
+              "line_item_id": {
+                "type": "string",
+                "description": "Shopping cart/checkout line ID in scope for the RFQ. Distinct from `item.id` (product ID) and quote-line IDs returned under `options[].line_items[].id`."
+              },
+              "item": {
+                "$ref": "#/$defs/shopping_item_request",
+                "description": "Shopping item identity/details for the RFQ line. `item.id` is required on requests; other item fields are optional when supplied."
+              },
+              "selected_options": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/selected_option.json"
+                },
+                "minItems": 1,
+                "description": "Requested concrete product attribute selections for this RFQ line."
+              },
+              "specification": {
+                "$ref": "product_specification.json"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "poll_after_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Recommended polling interval for delayed RFQ status reads."
+        },
+        "notification": {
+          "type": "object",
+          "description": "Optional callback contract for delayed RFQ status updates.",
+          "required": [
+            "channel",
+            "endpoint"
+          ],
+          "properties": {
+            "channel": {
+              "type": "string",
+              "enum": [
+                "webhook",
+                "mcp_callback"
+              ]
+            },
+            "endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "quoted",
+                  "refused",
+                  "invalidated",
+                  "expired"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": true
+        },
+        "retry": {
+          "type": "object",
+          "description": "Retry tracking state for delayed RFQ processing.",
+          "required": [
+            "attempt"
+          ],
+          "properties": {
+            "attempt": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "next_retry_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "last_error": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "quote_option.json"
+          },
+          "minItems": 1,
+          "description": "Returned quote options once RFQ reaches `quoted`."
+        },
+        "selected_option_id": {
+          "type": "string",
+          "description": "Selected option identifier from `options`."
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "response_mode": {
+                "const": "delayed"
+              }
+            },
+            "required": [
+              "response_mode",
+              "status"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "poll_after_seconds"
+                ]
+              },
+              {
+                "required": [
+                  "notification"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "quoted"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "selected_option_id"
+            ]
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "quote_request_response": {
+      "allOf": [
+        {
+          "$ref": "#"
+        },
+        {
+          "required": [
+            "id",
+            "status"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "response_mode",
+    "line_items"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Business identifier for this RFQ request.",
+      "ucp_request": "omit"
+    },
+    "correlation_id": {
+      "type": "string",
+      "description": "Platform-provided correlation identifier used across retries and callbacks."
+    },
+    "checkout_id": {
+      "type": "string",
+      "description": "Associated checkout identifier when RFQ is linked to a checkout."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "pending",
+        "quoted",
+        "refused",
+        "invalidated",
+        "expired",
+        "canceled"
+      ],
+      "description": "RFQ lifecycle state.",
+      "ucp_request": "omit"
+    },
+    "response_mode": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "delayed"
+      ],
+      "description": "Whether quotes are expected synchronously or asynchronously."
+    },
+    "line_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "line_item_id",
+          "specification"
+        ],
+        "properties": {
+          "line_item_id": {
+            "type": "string",
+            "description": "Shopping cart/checkout line ID in scope for the RFQ. Distinct from `item.id` (product ID) and quote-line IDs returned under `options[].line_items[].id`."
+          },
+          "item": {
+            "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/item.json",
+            "description": "Shopping item identity/details for the RFQ line. Use this to bind RFQ product identity (`item.id`) to the referenced Shopping line."
+          },
+          "selected_options": {
+            "type": "array",
+            "items": {
+              "$ref": "https://ucp.dev/2026-08-25/schemas/shopping/types/selected_option.json"
+            },
+            "minItems": 1,
+            "description": "Requested concrete product attribute selections for this RFQ line."
+          },
+          "specification": {
+            "$ref": "product_specification.json"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "poll_after_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Recommended polling interval for delayed RFQ status reads.",
+      "ucp_request": "omit"
+    },
+    "notification": {
+      "type": "object",
+      "description": "Optional callback contract for delayed RFQ status updates.",
+      "required": [
+        "channel",
+        "endpoint"
+      ],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": [
+            "webhook",
+            "mcp_callback"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "quoted",
+              "refused",
+              "invalidated",
+              "expired"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": true,
+      "ucp_request": "omit"
+    },
+    "retry": {
+      "type": "object",
+      "description": "Retry tracking state for delayed RFQ processing.",
+      "required": [
+        "attempt"
+      ],
+      "properties": {
+        "attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "next_retry_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "ucp_request": "omit"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "quote_option.json"
+      },
+      "minItems": 1,
+      "description": "Returned quote options once RFQ reaches `quoted`.",
+      "ucp_request": "omit"
+    },
+    "selected_option_id": {
+      "type": "string",
+      "description": "Selected option identifier from `options`."
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      },
+      "ucp_request": "omit"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "response_mode": {
+            "const": "delayed"
+          }
+        },
+        "required": [
+          "response_mode",
+          "status"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "poll_after_seconds"
+            ]
+          },
+          {
+            "required": [
+              "notification"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "quoted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "selected_option_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

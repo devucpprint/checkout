@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/content_check_requirement.json",
+  "title": "Print Content Check Requirement",
+  "type": "object",
+  "description": "Preflight/proof requirements and approval state for a print line item.",
+  "properties": {
+    "preflight_required": {
+      "type": "boolean",
+      "description": "Whether preflight is required."
+    },
+    "preflight_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "pending",
+        "passed",
+        "failed"
+      ],
+      "description": "Preflight result/status.",
+      "ucp_request": "omit"
+    },
+    "proof_required": {
+      "type": "boolean",
+      "description": "Whether proof approval is required."
+    },
+    "proof_timing": {
+      "type": "string",
+      "enum": [
+        "before_order",
+        "after_order"
+      ],
+      "description": "When proof approval is required."
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "pending",
+        "approved",
+        "rejected",
+        "invalidated"
+      ],
+      "description": "Current approval status.",
+      "ucp_request": "omit"
+    },
+    "approval_required_for_production": {
+      "type": "boolean",
+      "description": "Whether production is blocked until approval becomes approved.",
+      "ucp_request": "omit"
+    },
+    "proof_id": {
+      "type": "string",
+      "description": "Business identifier for the proof cycle associated with this approval state.",
+      "ucp_request": "omit"
+    },
+    "proof_artifact_id": {
+      "type": "string",
+      "description": "Artifact identifier for the proof that was reviewed.",
+      "ucp_request": "omit"
+    },
+    "last_approved_content_version": {
+      "type": "string",
+      "description": "Content version tied to the latest approval.",
+      "ucp_request": "omit"
+    },
+    "approved_artifact_id": {
+      "type": "string",
+      "description": "Artifact identifier tied to the latest approved proof/artwork.",
+      "ucp_request": "omit"
+    },
+    "production_hold": {
+      "type": "boolean",
+      "description": "Whether production is currently blocked pending proof/content actions.",
+      "ucp_request": "omit"
+    },
+    "invalidated_reason": {
+      "type": "string",
+      "description": "Reason approval was invalidated after content change.",
+      "ucp_request": "omit"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "proof_required"
+        ],
+        "properties": {
+          "proof_required": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "proof_timing"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "preflight_required"
+        ],
+        "properties": {
+          "preflight_required": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "preflight_status"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "approval_required_for_production"
+        ],
+        "properties": {
+          "approval_required_for_production": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approval_status",
+          "production_hold"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "approval_required_for_production",
+          "approval_status"
+        ],
+        "properties": {
+          "approval_required_for_production": {
+            "const": true
+          },
+          "approval_status": {
+            "enum": [
+              "pending",
+              "rejected",
+              "invalidated",
+              "not_required"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "production_hold": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "preflight_required",
+          "preflight_status"
+        ],
+        "properties": {
+          "preflight_required": {
+            "const": true
+          },
+          "preflight_status": {
+            "enum": [
+              "pending",
+              "failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "production_hold"
+        ],
+        "properties": {
+          "production_hold": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "approval_status"
+        ],
+        "properties": {
+          "approval_status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "last_approved_content_version",
+          "approved_artifact_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "approval_status"
+        ],
+        "properties": {
+          "approval_status": {
+            "const": "invalidated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "invalidated_reason",
+          "production_hold"
+        ],
+        "properties": {
+          "production_hold": {
+            "const": true
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

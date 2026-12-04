@@ -1,0 +1,9 @@
+{
+  "format": "xjdf",
+  "xjdf": {
+    "version": "2.3",
+    "document": {
+      "jobID": "job-1"
+    }
+  }
+}

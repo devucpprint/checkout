@@ -1,0 +1,15 @@
+{
+  "format": "compact",
+  "compact": {
+    "copies": 1,
+    "dimensions_mm": {
+      "width": 1,
+      "height": 1
+    },
+    "pages": 1,
+    "media": "paper",
+    "color": {
+      "mode": "bw"
+    }
+  }
+}

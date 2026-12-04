@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/quote_package.json",
+  "title": "Print Quote Package",
+  "type": "object",
+  "description": "RFQ/quote package state for print products in cart and checkout.",
+  "required": [
+    "status"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_requested",
+        "pending",
+        "quoted",
+        "selected",
+        "invalidated",
+        "expired",
+        "refused"
+      ],
+      "description": "Current quote package lifecycle state."
+    },
+    "response_mode": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "delayed"
+      ],
+      "description": "Requested or observed response mode for quote handling."
+    },
+    "rfq": {
+      "$ref": "quote_request.json",
+      "description": "Standalone RFQ request/response contract associated with this package."
+    },
+    "required_for_complete": {
+      "type": "boolean",
+      "description": "Whether a binding selected option is required before checkout completion.",
+      "ucp_request": "omit"
+    },
+    "selected_option_id": {
+      "type": "string",
+      "description": "Platform-selected quote option ID from the latest options set.",
+      "ucp_request": {
+        "create": "optional",
+        "update": "optional",
+        "complete": "omit"
+      }
+    },
+    "selected_option": {
+      "$ref": "quote_option.json",
+      "description": "Business-resolved selected option snapshot (full option shape). At runtime this snapshot must exactly match the authoritative offered option identified by `selected_option_id`; mismatches require rejection or requote, never silent acceptance.",
+      "ucp_request": "omit"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "quote_option.json"
+      },
+      "minItems": 1,
+      "description": "Business-provided quote options.",
+      "ucp_request": "omit"
+    },
+    "invalidated_by": {
+      "type": "object",
+      "description": "Invalidation metadata when quotes become unusable after change.",
+      "required": [
+        "reason",
+        "at"
+      ],
+      "properties": {
+        "line_item_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "ucp_request": "omit"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ucp.dev/2026-08-25/schemas/common/types/message.json"
+      },
+      "description": "Quote-package-level messages.",
+      "ucp_request": "omit"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "quoted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "selected"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "options",
+          "selected_option_id",
+          "selected_option"
+        ],
+        "properties": {
+          "selected_option": {
+            "required": [
+              "id",
+              "binding",
+              "expires_at"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "selected_option"
+        ]
+      },
+      "then": {
+        "required": [
+          "selected_option_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "invalidated",
+              "expired",
+              "refused",
+              "not_requested",
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "selected_option_id"
+              ]
+            },
+            {
+              "required": [
+                "selected_option"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "invalidated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "invalidated_by"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,12 @@
+{
+  "delivery_timing": "after_order",
+  "update_method": "replace",
+  "content_version": "art-v2",
+  "artifact_id": "asset-new",
+  "replaces_artifact_id": "asset-old",
+  "replaces_content_version": "art-v1",
+  "quote_reassessment": {
+    "status": "pending"
+  },
+  "production_hold_required": true
+}

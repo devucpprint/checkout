@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/order_print_state.json",
+  "title": "Order Print Workflow State",
+  "type": "object",
+  "description": "Post-checkout print workflow state for an order.",
+  "properties": {
+    "selected_quote": {
+      "type": "object",
+      "description": "Selected quote snapshot captured from checkout.",
+      "required": [
+        "id",
+        "binding",
+        "expires_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier of the quote selected at checkout."
+        },
+        "binding": {
+          "type": "boolean",
+          "description": "Whether the selected quote terms are binding for fulfillment."
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Time after which the selected quote is no longer valid."
+        }
+      }
+    },
+    "printer_confirmation": {
+      "type": "object",
+      "description": "Printer acceptance/refusal decision state for the order.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "confirmed",
+            "refused"
+          ],
+          "description": "Printer acceptance decision after checkout completion."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason when status is refused."
+        },
+        "decision_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the printer made its acceptance/refusal decision; only meaningful for confirmed/refused."
+        }
+      }
+    },
+    "cancellation": {
+      "type": "object",
+      "description": "Cancellation request/response state.",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "requested",
+            "accepted",
+            "refused"
+          ],
+          "description": "Current cancellation workflow status."
+        },
+        "requested_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When cancellation was requested."
+        },
+        "responded_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the cancellation request was accepted or refused."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for requesting cancellation or for refusal, depending on context."
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "description": "Production execution status and milestones for the order.",
+      "properties": {
+        "blocked_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "proof_pending",
+              "printer_refused",
+              "cancellation_requested",
+              "content_missing"
+            ]
+          },
+          "description": "Reasons production cannot proceed yet."
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Printer-defined production milestones and their latest states.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique milestone identifier within this order workflow."
+              },
+              "type": {
+                "type": "string",
+                "description": "Printer-defined milestone type."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "failed"
+                ],
+                "description": "Current status of this milestone."
+              },
+              "status_updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When this milestone's status was last updated."
+              },
+              "detail": {
+                "type": "string",
+                "description": "Additional printer-provided details about the milestone status."
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

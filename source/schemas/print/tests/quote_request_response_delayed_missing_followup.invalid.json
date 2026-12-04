@@ -1,0 +1,37 @@
+{
+  "id": "rfq_123",
+  "status": "pending",
+  "response_mode": "delayed",
+  "line_items": [
+    {
+      "line_item_id": "li_print",
+      "item": {
+        "id": "sku_cards",
+        "title": "Business Cards",
+        "price": 2500
+      },
+      "selected_options": [
+        {
+          "name": "Stock",
+          "id": "stock_16pt_matte",
+          "label": "16pt matte"
+        }
+      ],
+      "specification": {
+        "format": "compact",
+        "compact": {
+          "copies": 500,
+          "dimensions_mm": {
+            "width": 89,
+            "height": 51
+          },
+          "pages": 2,
+          "media": "16pt matte",
+          "color": {
+            "mode": "cmyk"
+          }
+        }
+      }
+    }
+  ]
+}

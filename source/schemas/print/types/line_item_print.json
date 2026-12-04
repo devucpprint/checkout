@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/line_item_print.json",
+  "title": "Print Line Item Metadata",
+  "type": "object",
+  "required": [
+    "specification"
+  ],
+  "properties": {
+    "specification": {
+      "$ref": "product_specification.json",
+      "description": "Per-product print specification, using either compact UCP JSON or XJDF JSON. When other fields express overlapping print attributes (for example selected options), implementations must reject or request clarification on mismatches."
+    },
+    "content": {
+      "$ref": "content_delivery.json",
+      "description": "Artwork/content delivery metadata for this line."
+    },
+    "content_checks": {
+      "$ref": "content_check_requirement.json",
+      "description": "Preflight/proof requirements and approval state for this line."
+    },
+    "quote_line_item_id": {
+      "type": "string",
+      "description": "Quote-line identifier selected for this line from the chosen print option.",
+      "ucp_request": "omit"
+    }
+  },
+  "additionalProperties": true
+}
