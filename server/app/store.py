@@ -152,14 +152,18 @@ class InMemoryStore:
             line_price = variant.price_1
             line_total = quantity * line_price
             amount += line_total
+            line_print = line.get("print")
+            if line_print is not None and not isinstance(line_print, dict):
+                return business_error("error.invalid_field", f"line_items[{idx - 1}].print must be an object")
+
             checkout_line = {
                 "id": line_id,
                 "item": {"id": product.product_id, "title": product.product_title, "price": line_price},
                 "quantity": quantity,
                 "totals": self._total_pair(line_total),
             }
-            if isinstance(line.get("print"), dict):
-                checkout_line["print"] = line["print"]
+            if isinstance(line_print, dict):
+                checkout_line["print"] = line_print
             line_items.append(checkout_line)
 
         currency = next(iter(currencies))
@@ -205,7 +209,11 @@ class InMemoryStore:
         if checkout_status == "completed":
             return business_error("error.checkout_completed", "Completed checkout cannot be updated")
 
-        selected_option_id = (payload.get("print") or {}).get("selected_option_id")
+        print_payload = payload.get("print")
+        if print_payload is not None and not isinstance(print_payload, dict):
+            return business_error("error.invalid_field", "print must be an object")
+
+        selected_option_id = (print_payload or {}).get("selected_option_id")
         if selected_option_id is None:
             return checkout
 
@@ -240,7 +248,18 @@ class InMemoryStore:
         print_state["status"] = "selected"
         print_state["selected_option_id"] = selected_option_id
         print_state["selected_option"] = selected
-        checkout["status"] = "ready_for_complete"
+
+        selected_line_ids = {line.get("line_item_id") for line in selected.get("line_items", []) if isinstance(line, dict)}
+        all_print_lines_covered = True
+        for line in checkout["line_items"]:
+            if "print" not in line:
+                continue
+            specification = (line.get("print") or {}).get("specification")
+            if not isinstance(specification, dict) or line.get("id") not in selected_line_ids:
+                all_print_lines_covered = False
+                break
+
+        checkout["status"] = "ready_for_complete" if all_print_lines_covered else "incomplete"
         self._recompute_checkout_totals(checkout)
         return checkout
 

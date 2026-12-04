@@ -582,3 +582,125 @@ def test_order_level_error_paths(client: TestClient) -> None:
 
     missing_cancel = client.post('/ucp/orders/ord_missing/print/cancellation', json={}, headers=request_headers()).json()
     assert missing_cancel['messages'][0]['code'] == 'error.order_not_found'
+
+
+def test_create_checkout_rejects_non_object_print_field(client: TestClient) -> None:
+    response = client.post(
+        "/ucp/checkout-sessions",
+        json={"line_items": [{"id": "li1", "item": {"id": "flyer"}, "quantity": 1, "print": "x"}]},
+        headers=request_headers(),
+    ).json()
+    assert response["ucp"]["status"] == "error"
+    assert response["messages"][0]["code"] == "error.invalid_field"
+
+
+def test_update_checkout_rejects_non_object_print_payload(client: TestClient) -> None:
+    checkout = _create_checkout(client)
+    response = client.put(
+        f"/ucp/checkout-sessions/{checkout['id']}",
+        json={"print": "x"},
+        headers=request_headers(),
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["ucp"]["status"] == "error"
+    assert payload["messages"][0]["code"] == "error.invalid_field"
+
+
+def test_update_checkout_partial_quote_keeps_incomplete(client: TestClient) -> None:
+    checkout = _create_checkout(
+        client,
+        line_items=[
+            {
+                "id": "li_flyer",
+                "item": {"id": "flyer"},
+                "quantity": 1,
+                "print": {
+                    "specification": {
+                        "format": "compact",
+                        "compact": {
+                            "copies": 100,
+                            "dimensions_mm": {"width": 148, "height": 210},
+                            "pages": 2,
+                            "media": "coated_135gsm",
+                            "color": {"mode": "cmyk"},
+                        },
+                    }
+                },
+            },
+            {
+                "id": "li_cards",
+                "item": {"id": "business_cards"},
+                "quantity": 1,
+                "print": {
+                    "specification": {
+                        "format": "compact",
+                        "compact": {
+                            "copies": 100,
+                            "dimensions_mm": {"width": 89, "height": 51},
+                            "pages": 2,
+                            "media": "cardstock_16pt",
+                            "color": {"mode": "cmyk"},
+                        },
+                    }
+                },
+            },
+        ],
+    )
+
+    rfq = _create_rfq(
+        client,
+        checkout["id"],
+        line_items=[
+            {
+                "line_item_id": "li_flyer",
+                "item": {"id": "flyer"},
+                "selected_options": [{"id": "flyer_135gsm", "label": "135gsm gloss"}],
+                "specification": {
+                    "format": "compact",
+                    "compact": {
+                        "copies": 100,
+                        "dimensions_mm": {"width": 148, "height": 210},
+                        "pages": 2,
+                        "media": "coated_135gsm",
+                        "color": {"mode": "cmyk"},
+                    },
+                },
+            }
+        ],
+    )
+
+    updated = _select_first_quote_option(client, checkout["id"], rfq)
+    assert updated["status"] == "incomplete"
+
+
+def test_complete_checkout_quote_not_binding_and_expired(client: TestClient) -> None:
+    checkout = _create_checkout(client)
+    rfq = _create_rfq(client, checkout["id"])
+    _select_first_quote_option(client, checkout["id"], rfq)
+
+    state = client.app.state.store.get_checkout(checkout["id"])
+    state["print"]["selected_option"]["binding"] = False
+    not_binding = _complete_checkout(client, checkout["id"])
+    assert not_binding["messages"][0]["code"] == "error.quote_not_binding"
+
+    state["print"]["selected_option"]["binding"] = True
+    state["print"]["selected_option"]["expires_at"] = "2000-01-01T00:00:00Z"
+    expired = _complete_checkout(client, checkout["id"])
+    assert expired["messages"][0]["code"] == "error.quote_expired"
+
+
+def test_update_and_complete_checkout_not_found(client: TestClient) -> None:
+    update = client.put(
+        "/ucp/checkout-sessions/chk_missing",
+        json={"print": {"selected_option_id": "qopt_x"}},
+        headers=request_headers(),
+    ).json()
+    assert update["messages"][0]["code"] == "error.checkout_not_found"
+
+    complete = client.post(
+        "/ucp/checkout-sessions/chk_missing/complete",
+        json={"payment": {"instruments": [{"id": "pi_1", "handler_id": "demo", "type": "demo"}]}},
+        headers=request_headers(),
+    ).json()
+    assert complete["messages"][0]["code"] == "error.checkout_not_found"

@@ -22,7 +22,7 @@ def create_mcp_router() -> APIRouter:
     async def mcp_endpoint(request: Request) -> Response:
         try:
             body = await request.json()
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, UnicodeDecodeError):
             return _jsonrpc_error(None, -32700, "Parse error")
 
         if not isinstance(body, dict):

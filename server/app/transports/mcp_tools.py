@@ -122,9 +122,38 @@ def _mcp_result(payload: dict[str, Any], is_error: bool) -> dict[str, Any]:
     }
 
 
+
+
+def _validate_tool_arguments(name: str, arguments: dict[str, Any]) -> str | None:
+    schema = TOOL_SCHEMAS[name]
+    if not isinstance(arguments, dict):
+        return "arguments must be a JSON object"
+
+    required = schema.get("required", [])
+    for key in required:
+        if key not in arguments:
+            return f"Missing required argument: {key}"
+
+    properties = schema.get("properties", {})
+    for key, definition in properties.items():
+        if key not in arguments:
+            continue
+        expected_type = definition.get("type")
+        value = arguments[key]
+        if expected_type == "object" and not isinstance(value, dict):
+            return f"Argument '{key}' must be an object"
+        if expected_type == "string" and not isinstance(value, str):
+            return f"Argument '{key}' must be a string"
+
+    return None
+
 def call_tool(store: InMemoryStore, name: str, arguments: dict[str, Any], endpoint_base_url: str) -> dict[str, Any]:
     if not isinstance(name, str) or name not in TOOL_SCHEMAS:
         return _mcp_result(business_error("error.tool_not_found", f"Unknown MCP tool: {name}"), True)
+
+    validation_error = _validate_tool_arguments(name, arguments)
+    if validation_error:
+        return _mcp_result(business_error("error.invalid_params", validation_error), True)
 
     require_idempotency = name in MUTATING_TOOLS
     try:

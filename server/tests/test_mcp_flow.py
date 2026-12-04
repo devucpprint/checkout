@@ -214,3 +214,37 @@ def test_mcp_invalid_request_object_shape(client) -> None:
     response = client.post('/ucp/mcp', json=['not-an-object'])
     assert response.status_code == 200
     assert response.json()['error']['code'] == -32600
+
+
+def test_mcp_wrong_typed_tool_arguments_return_error_result(client) -> None:
+    cases = [
+        ("get_checkout", {"meta": mcp_meta(include_idempotency=False), "id": 123}),
+        ("get_order", {"meta": mcp_meta(include_idempotency=False), "id": 123}),
+        ("request_order_cancellation", {"meta": mcp_meta(), "order_id": 123}),
+        ("create_checkout", {"meta": mcp_meta(), "checkout": [1]}),
+        ("update_checkout", {"meta": mcp_meta(), "id": "chk_1", "checkout": "x"}),
+        ("complete_checkout", {"meta": mcp_meta(), "id": "chk_1", "checkout": "x"}),
+        ("create_quote_request", {"meta": mcp_meta(), "quote_request": "x"}),
+    ]
+
+    for tool_name, arguments in cases:
+        response = _rpc(client, "tools/call", {"name": tool_name, "arguments": arguments})
+        assert response["result"]["isError"] is True
+        assert response["result"]["structuredContent"]["messages"][0]["code"] == "error.invalid_params"
+
+
+def test_mcp_notification_branches(client) -> None:
+    response = client.post("/ucp/mcp", json={"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}})
+    assert response.status_code == 204
+
+    response = client.post("/ucp/mcp", json={"jsonrpc": "2.0", "method": "ping", "params": {}})
+    assert response.status_code == 204
+
+    response = client.post("/ucp/mcp", json={"jsonrpc": "2.0", "method": "unknown/notification", "params": {}})
+    assert response.status_code == 204
+
+
+def test_mcp_invalid_utf8_returns_parse_error(client) -> None:
+    response = client.post("/ucp/mcp", data=bytes([0x80]), headers={"Content-Type": "application/json"})
+    assert response.status_code == 200
+    assert response.json()["error"]["code"] == -32700
