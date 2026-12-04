@@ -1,0 +1,6 @@
+product_id,product_title,description,option_id,option_label,width_mm,height_mm,pages,media,color,price_1,price_100,price_1000,currency
+flyer,Flyer A5,Promotional flyer,flyer_135gsm,135gsm gloss,148,210,2,coated_135gsm,cmyk,199,7999,39999,USD
+flyer,Flyer A5,Promotional flyer,flyer_170gsm,170gsm silk,148,210,2,coated_170gsm,cmyk,249,8999,44999,USD
+business_cards,Business Cards,Classic business cards,cards_16pt,16pt matte,89,51,2,cardstock_16pt,cmyk,1299,18999,99999,USD
+business_cards,Business Cards,Classic business cards,cards_18pt,18pt soft-touch,89,51,2,cardstock_18pt,cmyk,1499,21999,114999,USD
+brochure,Brochure,Tri-fold brochure,brochure_100lb,100lb text,210,297,6,text_100lb,cmyk,699,24999,129999,USD
