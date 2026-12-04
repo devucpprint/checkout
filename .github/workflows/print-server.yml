@@ -1,0 +1,220 @@
+name: print-server
+
+on:
+  push:
+    branches:
+      - preliminary/prototype/1
+    paths:
+      - server/**
+      - source/**
+      - .github/workflows/print-server.yml
+  pull_request:
+    branches:
+      - preliminary/prototype/1
+    paths:
+      - server/**
+      - source/**
+      - .github/workflows/print-server.yml
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        working-directory: server
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Ruff
+        working-directory: server
+        run: ruff check .
+
+      - name: Pytest with coverage
+        working-directory: server
+        run: pytest --cov=app --cov-report=term-missing
+
+  schema-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install QM script dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install jsonschema referencing
+
+      - name: Run print extension schema tests
+        run: python scripts/test_print_extension_qm.py
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo install artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: ${{ runner.os }}-cargo-ucp-schema-v1
+
+
+      - name: Install ucp-schema
+        run: cargo install ucp-schema --locked
+
+      - name: Lint source schemas
+        run: ucp-schema lint source/
+
+  build:
+    runs-on: ubuntu-latest
+    needs:
+      - test
+      - schema-validation
+    env:
+      LOCAL_IMAGE: ucpprint-demo:${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build image once
+        run: docker build -t "$LOCAL_IMAGE" server
+
+      - name: Run container
+        run: docker run -d --rm --name ucpprint-demo-smoke -p 8080:8080 "$LOCAL_IMAGE"
+
+      - name: Smoke test /healthz and /.well-known/ucp
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          import time
+          import urllib.request
+
+          base = 'http://127.0.0.1:8080'
+          paths = ['/healthz', '/.well-known/ucp']
+          deadline = time.time() + 60
+          last_error = None
+
+          while time.time() < deadline:
+            ok = True
+            for path in paths:
+              url = base + path
+              try:
+                with urllib.request.urlopen(url, timeout=3) as r:
+                  if r.status != 200:
+                    ok = False
+                    last_error = f'{path} returned {r.status}'
+                    break
+              except Exception as exc:
+                ok = False
+                last_error = f'{path} failed: {exc}'
+                break
+
+            if ok:
+              print(json.dumps({'status': 'ok', 'paths': paths}))
+              sys.exit(0)
+
+            time.sleep(2)
+
+          print(last_error or 'smoke test failed')
+          sys.exit(1)
+          PY
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs ucpprint-demo-smoke
+
+      - name: Stop container
+        if: always()
+        run: docker stop ucpprint-demo-smoke || true
+
+      - name: Save tested image artifact
+        run: docker save "$LOCAL_IMAGE" -o /tmp/ucpprint-demo-image.tar
+
+      - name: Upload tested image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ucpprint-demo-image
+          path: /tmp/ucpprint-demo-image.tar
+          if-no-files-found: error
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/preliminary/prototype/1' && vars.CLOUD_RUN_DEPLOY == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: europe-west1
+      GCP_REPOSITORY: docker-images
+      IMAGE_NAME: ucpprint-demo
+      SERVICE_NAME: ucpprint-cip4-org
+      LOCAL_IMAGE: ucpprint-demo:${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download tested image artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ucpprint-demo-image
+          path: /tmp
+
+      - name: Load tested image
+        run: docker load --input /tmp/ucpprint-demo-image.tar
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+
+      - name: Configure Docker auth for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.GCP_REGION }}-docker.pkg.dev --quiet
+
+      - name: Push tested image to Artifact Registry
+        env:
+          IMAGE_URI: ${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_REPOSITORY }}/${{ env.IMAGE_NAME }}
+        run: |
+          docker tag "$LOCAL_IMAGE" "$IMAGE_URI:${{ github.sha }}"
+          docker push "$IMAGE_URI:${{ github.sha }}"
+
+      - name: Deploy to Cloud Run
+        env:
+          IMAGE_URI: ${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_REPOSITORY }}/${{ env.IMAGE_NAME }}
+        run: |
+          gcloud run deploy "${{ env.SERVICE_NAME }}" \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --region "${{ env.GCP_REGION }}" \
+            --image "$IMAGE_URI:${{ github.sha }}" \
+            --allow-unauthenticated \
+            --port 8080 \
+            --min-instances 0 \
+            --max-instances 1 \
+            --set-env-vars PUBLIC_BASE_URL=https://ucpprint.cip4.org

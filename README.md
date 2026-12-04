@@ -12,4 +12,4 @@ Standard UCP shopping/common references are pinned to `https://ucp.dev/2026-08-2
 
 ## Print demo server
 
-See [`server/README.md`](server/README.md) for running, Docker, and Cloud Run deployment details for the print demo server.
+See [`server/README.md`](server/README.md) for running, Docker, Cloud Run deployment, and CI details (including schema-validation for print schemas).
