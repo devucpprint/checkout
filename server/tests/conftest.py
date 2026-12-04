@@ -17,7 +17,7 @@ from app.main import create_app
 @pytest.fixture
 def client() -> TestClient:
     app = create_app()
-    with TestClient(app) as test_client:
+    with TestClient(app, raise_server_exceptions=False) as test_client:
         test_client.app.state.store.clock = FrozenClock(datetime(2026, 1, 1, tzinfo=timezone.utc))
         yield test_client
 

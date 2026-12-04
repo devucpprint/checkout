@@ -24,6 +24,9 @@ def test_mcp_flow_and_response_shape(client) -> None:
     )
     assert init["result"]["protocolVersion"] == "2025-06-18"
 
+    ping = _rpc(client, "ping")
+    assert ping["result"] == {}
+
     tools = _rpc(client, "tools/list")
     entries = {tool["name"]: tool for tool in tools["result"]["tools"]}
     assert "create_quote_request" in entries
@@ -112,7 +115,8 @@ def test_mcp_unknown_tool_returns_ucp_error_envelope(client) -> None:
     assert result["result"]["isError"] is True
 
 
-def test_mcp_notification_returns_no_content(client) -> None:
+def test_mcp_notification_tools_call_does_not_execute(client) -> None:
+    before = len(client.app.state.store.checkouts)
     response = client.post(
         "/ucp/mcp",
         json={
@@ -120,8 +124,93 @@ def test_mcp_notification_returns_no_content(client) -> None:
             "method": "tools/call",
             "params": {
                 "name": "create_checkout",
-                "arguments": {"meta": mcp_meta(), "checkout": {"line_items": []}},
+                "arguments": {
+                    "meta": mcp_meta(),
+                    "checkout": {"line_items": [{"id": "li1", "item": {"id": "flyer"}, "quantity": 1}]},
+                },
             },
         },
     )
     assert response.status_code == 204
+    assert len(client.app.state.store.checkouts) == before
+
+
+def test_mcp_malformed_json_returns_parse_error(client) -> None:
+    response = client.post("/ucp/mcp", data="{", headers={"Content-Type": "application/json"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["error"]["code"] == -32700
+
+
+def test_mcp_invalid_params_shape_returns_32602(client) -> None:
+    response = client.post("/ucp/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": []})
+    assert response.status_code == 200
+    assert response.json()["error"]["code"] == -32602
+
+    response = client.post(
+        "/ucp/mcp",
+        json={
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "create_checkout", "arguments": []},
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["error"]["code"] == -32602
+
+
+def test_mcp_invalid_meta_and_idempotency_conflict_are_tool_errors(client) -> None:
+    invalid_meta = _rpc(
+        client,
+        "tools/call",
+        {"name": "create_checkout", "arguments": {"meta": {}, "checkout": {"line_items": []}}},
+    )
+    assert invalid_meta["result"]["isError"] is True
+    assert invalid_meta["result"]["structuredContent"]["messages"][0]["code"] == "error.invalid_meta"
+
+    same_idem = "11111111-1111-4111-8111-111111111111"
+    first = _rpc(
+        client,
+        "tools/call",
+        {
+            "name": "create_checkout",
+            "arguments": {
+                "meta": {"ucp-agent": {"profile": "https://platform.example/.well-known/ucp"}, "idempotency-key": same_idem},
+                "checkout": {"line_items": [{"id": "li1", "item": {"id": "flyer"}, "quantity": 1}]},
+            },
+        },
+    )
+    assert first["result"]["isError"] is False
+
+    conflict = _rpc(
+        client,
+        "tools/call",
+        {
+            "name": "create_checkout",
+            "arguments": {
+                "meta": {"ucp-agent": {"profile": "https://platform.example/.well-known/ucp"}, "idempotency-key": same_idem},
+                "checkout": {"line_items": [{"id": "li2", "item": {"id": "business_cards"}, "quantity": 1}]},
+            },
+        },
+    )
+    assert conflict["result"]["isError"] is True
+    assert conflict["result"]["structuredContent"]["messages"][0]["code"] == "error.idempotency_conflict"
+
+
+def test_mcp_initialize_downgrades_protocol_and_unknown_method(client) -> None:
+    init = _rpc(
+        client,
+        'initialize',
+        {'protocolVersion': '2099-01-01', 'capabilities': {'tools': {}}, 'clientInfo': {'name': 'pytest', 'version': '1.0'}},
+    )
+    assert init['result']['protocolVersion'] == '2025-06-18'
+
+    unknown = _rpc(client, 'unknown/method')
+    assert unknown['error']['code'] == -32601
+
+
+def test_mcp_invalid_request_object_shape(client) -> None:
+    response = client.post('/ucp/mcp', json=['not-an-object'])
+    assert response.status_code == 200
+    assert response.json()['error']['code'] == -32600

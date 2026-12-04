@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 from app.envelope import business_error
-from app.errors import ProtocolError
+from app.errors import IdempotencyConflict, ProtocolError
 from app.headers import require_mcp_meta
 from app.services import checkout as checkout_service
 from app.services import orders as order_service
@@ -123,7 +123,7 @@ def _mcp_result(payload: dict[str, Any], is_error: bool) -> dict[str, Any]:
 
 
 def call_tool(store: InMemoryStore, name: str, arguments: dict[str, Any], endpoint_base_url: str) -> dict[str, Any]:
-    if name not in TOOL_SCHEMAS:
+    if not isinstance(name, str) or name not in TOOL_SCHEMAS:
         return _mcp_result(business_error("error.tool_not_found", f"Unknown MCP tool: {name}"), True)
 
     require_idempotency = name in MUTATING_TOOLS
@@ -135,7 +135,10 @@ def call_tool(store: InMemoryStore, name: str, arguments: dict[str, Any], endpoi
 
     payload_for_idem = arguments
     if require_idempotency:
-        cached = store.check_idempotency(idempotency_key, f"mcp:{name}", payload_for_idem)
+        try:
+            cached = store.check_idempotency(idempotency_key, f"mcp:{name}", payload_for_idem)
+        except IdempotencyConflict as exc:
+            return _mcp_result(business_error("error.idempotency_conflict", exc.message), True)
         if cached is not None:
             return _mcp_result(cached, cached.get("ucp", {}).get("status") == "error")
 

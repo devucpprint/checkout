@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from app.catalog import load_catalog
 from app.clock import Clock
 from app.config import Settings
-from app.errors import ProtocolError
+from app.errors import IdempotencyConflict, ProtocolError
 from app.store import InMemoryStore
 from app.transports.mcp import create_mcp_router
 from app.transports.rest import create_rest_router
@@ -55,15 +55,13 @@ def create_app() -> FastAPI:
     async def request_validation_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
         return JSONResponse(status_code=400, content={"error": "Malformed request body", "detail": exc.errors()})
 
-    @app.exception_handler(ValueError)
-    async def value_error_handler(_: Request, exc: ValueError) -> JSONResponse:
-        if "Idempotency-Key" in str(exc):
-            return JSONResponse(status_code=409, content={"error": str(exc)})
-        return JSONResponse(status_code=400, content={"error": str(exc)})
+    @app.exception_handler(IdempotencyConflict)
+    async def idempotency_conflict_handler(_: Request, exc: IdempotencyConflict) -> JSONResponse:
+        return JSONResponse(status_code=409, content={"error": exc.message})
 
     @app.exception_handler(Exception)
-    async def generic_handler(_: Request, exc: Exception) -> JSONResponse:
-        return JSONResponse(status_code=400, content={"error": f"Malformed request: {exc}"})
+    async def generic_handler(_: Request, __: Exception) -> JSONResponse:
+        return JSONResponse(status_code=500, content={"error": "Internal server error"})
 
     app.include_router(create_rest_router())
     app.include_router(create_mcp_router())

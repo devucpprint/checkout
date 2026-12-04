@@ -10,6 +10,7 @@ from typing import Any
 from app.catalog import Catalog
 from app.clock import Clock
 from app.envelope import UCP_VERSION, base_ucp, business_error
+from app.errors import IdempotencyConflict
 from app.ids import make_id
 from app.pricing import PricingError, quote_job_total
 
@@ -79,7 +80,7 @@ class InMemoryStore:
         existing = self.idempotency.get(key)
         if existing:
             if existing.request_hash != request_hash:
-                raise ValueError("Idempotency-Key reuse with different payload")
+                raise IdempotencyConflict()
             return existing.response
         return None
 
@@ -198,6 +199,12 @@ class InMemoryStore:
         if checkout is None:
             return business_error("error.checkout_not_found", "Checkout not found")
 
+        checkout_status = checkout.get("status")
+        if checkout_status == "canceled":
+            return business_error("error.checkout_canceled", "Canceled checkout cannot be updated")
+        if checkout_status == "completed":
+            return business_error("error.checkout_completed", "Completed checkout cannot be updated")
+
         selected_option_id = (payload.get("print") or {}).get("selected_option_id")
         if selected_option_id is None:
             return checkout
@@ -251,7 +258,10 @@ class InMemoryStore:
         if checkout is None:
             return business_error("error.checkout_not_found", "Checkout not found")
 
-        if checkout.get("status") == "completed":
+        checkout_status = checkout.get("status")
+        if checkout_status == "canceled":
+            return business_error("error.checkout_canceled", "Canceled checkout cannot be completed")
+        if checkout_status == "completed":
             return checkout
 
         payment = payload.get("payment")
@@ -271,6 +281,20 @@ class InMemoryStore:
             expires_at = self._from_iso(selected.get("expires_at"))
             if expires_at is None or expires_at <= self._now():
                 return business_error("error.quote_expired", "Selected quote option has expired")
+
+            selected_line_ids = {
+                line.get("line_item_id")
+                for line in selected.get("line_items", [])
+                if isinstance(line, dict)
+            }
+            for line in checkout["line_items"]:
+                if "print" not in line:
+                    continue
+                specification = (line.get("print") or {}).get("specification")
+                if not isinstance(specification, dict):
+                    return business_error("error.quote_not_selected", "Print line is missing a selected specification")
+                if line.get("id") not in selected_line_ids:
+                    return business_error("error.quote_not_selected", "Selected quote does not cover all print line items")
 
         order_id = make_id("ord")
         order = self._build_order(order_id, checkout, endpoint_base_url)
@@ -455,6 +479,10 @@ class InMemoryStore:
         checkout = self.get_checkout(checkout_id) if checkout_id else None
         if checkout_id and checkout is None:
             return business_error("error.checkout_not_found", "checkout_id does not exist")
+        if checkout is not None and checkout.get("status") == "canceled":
+            return business_error("error.checkout_canceled", "Canceled checkout cannot accept RFQs")
+        if checkout is not None and checkout.get("status") == "completed":
+            return business_error("error.checkout_completed", "Completed checkout cannot accept RFQs")
 
         request_lines = payload.get("line_items")
         if not isinstance(request_lines, list) or not request_lines:
@@ -689,6 +717,9 @@ class InMemoryStore:
         checks = line["print"]["content_checks"]
         if checks.get("proof_artifact_id") != proof_artifact_id:
             return business_error("error.proof_mismatch", "Unknown proof_artifact_id")
+
+        if approval_status not in {"approved", "rejected"}:
+            return business_error("error.invalid_field", "approval_status must be 'approved' or 'rejected'")
 
         if approval_status == "approved":
             checks["approval_status"] = "approved"

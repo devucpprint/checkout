@@ -8,3 +8,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.coverage.run]
+omit = ["app/__main__.py"]
