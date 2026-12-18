@@ -60,5 +60,19 @@
       "content": "Post-acceptance preflight failed; cancellation was completed and the line item was removed.",
       "severity": "unrecoverable"
     }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
   ]
 }

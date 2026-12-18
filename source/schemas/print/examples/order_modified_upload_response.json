@@ -1,0 +1,84 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.order",
+    "version": "1.0"
+  },
+  "id": "order-5004",
+  "checkout_id": "checkout-2004",
+  "permalink_url": "https://orders.example.com/order-5004",
+  "line_items": [
+    {
+      "id": "line-1",
+      "status": "processing",
+      "quantity": {
+        "original": 1,
+        "total": 1,
+        "fulfilled": 0
+      },
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "title": "A4 Booklet 130gsm",
+        "print_description": {
+          "supplier_print_description": {
+            "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+            "print_product": {
+              "code": "modified_file_required",
+              "issued_at": "2026-12-18T19:13:45Z"
+            },
+            "print_upload": [
+              {
+                "url": "https://uploads.example.com/print/order-5004/line-1/modified-artwork.pdf?signature=...",
+                "expires_at": "2026-12-18T19:28:45Z",
+                "product_part": "body",
+                "first_page": 0,
+                "last_page": 3
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "fulfillment": {
+    "status": "processing"
+  },
+  "adjustments": [
+    {
+      "id": "adj-modified-file-1",
+      "type": "modification_requested",
+      "status": "pending",
+      "occurred_at": "2026-12-18T19:13:45Z",
+      "line_items": [
+        {
+          "id": "line-1",
+          "quantity": 0
+        }
+      ],
+      "totals": [],
+      "description": "Modified print file requested after preflight issue."
+    }
+  ],
+  "messages": [
+    {
+      "type": "error",
+      "code": "modified_file_required",
+      "path": "$.line_items[0]",
+      "content": "Please upload a modified file; the presigned URL expires in 15 minutes.",
+      "severity": "requires_buyer_input"
+    }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
+}

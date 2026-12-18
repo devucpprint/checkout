@@ -1,0 +1,156 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --line: #d7dce5;
+  --text: #1a2333;
+  --muted: #56607a;
+  --primary: #2f67ff;
+  --danger: #c62828;
+  --warn: #a15a00;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+.topbar p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.search { display: grid; gap: 0.4rem; min-width: 290px; }
+.search span { font-size: 0.85rem; color: var(--muted); }
+.search input {
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.card, .cart-panel, .response-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+
+.card { padding: 0.95rem; }
+.card h3 { margin: 0 0 0.35rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 1rem;
+  background: #e8efff;
+  color: #234cc0;
+  font-size: 0.75rem;
+}
+
+.card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.card-controls label, .production-control {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.card-controls select, .production-control select {
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+  background: #fff;
+}
+.variant-summary { margin: 0.45rem 0; font-size: 0.85rem; }
+.production-control { margin: 0.5rem 0; }
+.checkout-summary {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+  line-height: 1.55;
+}
+.card-controls input {
+  width: 90px;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+}
+
+.cart-panel { padding: 1rem; }
+.cart-items { display: grid; gap: 0.55rem; margin-bottom: 0.75rem; }
+.cart-item {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.6rem;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+}
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.danger { color: var(--danger); border-color: #efb4b4; }
+.btn.warn { color: var(--warn); border-color: #efcf97; }
+.actions { display: grid; gap: 0.45rem; }
+
+.totals {
+  font-size: 0.92rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+.response-panel {
+  margin: 0 1.25rem 1rem;
+  padding: 0.9rem;
+}
+pre {
+  margin: 0;
+  overflow: auto;
+  background: #0c1220;
+  color: #d7e1ff;
+  border-radius: 0.6rem;
+  padding: 0.8rem;
+  max-height: 340px;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}

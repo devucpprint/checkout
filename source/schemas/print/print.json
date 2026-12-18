@@ -1,9 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/print.json",
-  "name": "dev.ucp.print",
+  "$id": "https://org.ucpprint.print/schemas/print/print.json",
+  "name": "org.ucpprint.print",
+  "$comment": "Candidate print extension; active namespace is org.ucpprint.print. Official UCP Shopping $ref values remain ucp.dev; no claim of current UCP core registration.",
   "title": "Print Extension",
-  "description": "Detailed print extension composition for UCP Shopping request and response payloads.",
+  "description": "Detailed print extension composition for UCP Shopping request and response payloads. org.ucpprint.print is the current candidate namespace; it composes official UCP Shopping schemas and is intended for migration to official UCP if adopted.",
   "type": "object",
   "anyOf": [
     {
@@ -50,11 +51,41 @@
   "$defs": {
     "buyer_print_description": {
       "description": "Reusable buyer print description type.",
-      "$ref": "https://ucp.dev/schemas/print/types/buyer_print_description.json"
+      "$ref": "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
     },
     "supplier_print_description": {
       "description": "Reusable supplier print description type.",
-      "$ref": "https://ucp.dev/schemas/print/types/supplier_print_description.json"
+      "$ref": "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
+    },
+    "print_description": {
+      "description": "Mutually exclusive wrapper for buyer or supplier print description data.",
+      "type": "object",
+      "oneOf": [
+        {
+          "description": "Buyer print description wrapper.",
+          "required": [
+            "buyer_print_description"
+          ],
+          "properties": {
+            "buyer_print_description": {
+              "$ref": "#/$defs/buyer_print_description"
+            },
+            "supplier_print_description": false
+          }
+        },
+        {
+          "description": "Supplier print description wrapper.",
+          "required": [
+            "supplier_print_description"
+          ],
+          "properties": {
+            "supplier_print_description": {
+              "$ref": "#/$defs/supplier_print_description"
+            },
+            "buyer_print_description": false
+          }
+        }
+      ]
     },
     "product": {
       "description": "Shopping product enriched with optional print descriptions.",
@@ -67,13 +98,9 @@
           "description": "Print extension fields for a product object.",
           "type": "object",
           "properties": {
-            "buyer_print_description": {
-              "description": "Buyer-side print description attached to a product.",
-              "$ref": "#/$defs/buyer_print_description"
-            },
-            "supplier_print_description": {
-              "description": "Supplier-side print description attached to a product.",
-              "$ref": "#/$defs/supplier_print_description"
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to a product.",
+              "$ref": "#/$defs/print_description"
             },
             "variants": {
               "description": "Optional product variants carrying print descriptions.",
@@ -91,13 +118,6 @@
                 "$ref": "#/$defs/item"
               }
             }
-          },
-          "not": {
-            "description": "Product cannot carry buyer and supplier print descriptions at the same time.",
-            "required": [
-              "buyer_print_description",
-              "supplier_print_description"
-            ]
           }
         }
       ]
@@ -113,13 +133,9 @@
           "description": "Print extension fields for a variant object.",
           "type": "object",
           "properties": {
-            "buyer_print_description": {
-              "description": "Buyer-side print description attached to a variant.",
-              "$ref": "#/$defs/buyer_print_description"
-            },
-            "supplier_print_description": {
-              "description": "Supplier-side print description attached to a variant.",
-              "$ref": "#/$defs/supplier_print_description"
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to a variant.",
+              "$ref": "#/$defs/print_description"
             },
             "items": {
               "description": "Optional items under this variant carrying print descriptions.",
@@ -129,13 +145,6 @@
                 "$ref": "#/$defs/item"
               }
             }
-          },
-          "not": {
-            "description": "Variant cannot carry buyer and supplier print descriptions at the same time.",
-            "required": [
-              "buyer_print_description",
-              "supplier_print_description"
-            ]
           }
         }
       ]
@@ -151,21 +160,10 @@
           "description": "Print extension fields for an item object.",
           "type": "object",
           "properties": {
-            "buyer_print_description": {
-              "description": "Buyer-side print description attached to an item.",
-              "$ref": "#/$defs/buyer_print_description"
-            },
-            "supplier_print_description": {
-              "description": "Supplier-side print description attached to an item.",
-              "$ref": "#/$defs/supplier_print_description"
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to an item.",
+              "$ref": "#/$defs/print_description"
             }
-          },
-          "not": {
-            "description": "Item cannot carry buyer and supplier print descriptions at the same time.",
-            "required": [
-              "buyer_print_description",
-              "supplier_print_description"
-            ]
           }
         }
       ]

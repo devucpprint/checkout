@@ -12,11 +12,13 @@
       "item": {
         "id": "item-booklet-a4-130gsm",
         "name": "A4 Booklet - 130gsm",
-        "supplier_print_description": {
-          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
-          "data": {
-            "BindingType": "SaddleStitch",
-            "PageCount": 24
+        "print_description": {
+          "supplier_print_description": {
+            "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+            "print_product": {
+              "BindingType": "SaddleStitch",
+              "PageCount": 24
+            }
           }
         }
       },
@@ -30,8 +32,28 @@
     "tax": 14.9,
     "total": 89.4
   },
-  "links": {
-    "payment_url": "https://checkout.example.com/pay/checkout-2001",
-    "self": "https://api.example.com/checkouts/checkout-2001"
-  }
+  "links": [
+    {
+      "type": "payment_url",
+      "title": "Payment Url",
+      "url": "https://checkout.example.com/pay/checkout-2001"
+    },
+    {
+      "type": "self",
+      "title": "Self",
+      "url": "https://api.example.com/checkouts/checkout-2001"
+    },
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
 }

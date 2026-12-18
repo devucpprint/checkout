@@ -7,28 +7,46 @@
     {
       "id": "prod-flyer-a5",
       "name": "A5 Flyer",
-      "supplier_print_description": {
-        "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
-        "data": {
-          "ProductIntent": "Commercial",
-          "ColorIntent": "CMYK"
-        }
-      },
       "variants": [
         {
           "id": "var-flyer-a5-170gsm",
           "sku": "FLYER-A5-170",
-          "supplier_print_description": {
-            "schema": "https://vendor.example.com/schemas/print/variant-spec/1.0",
-            "data": {
-              "paper": {
-                "weight_gsm": 170,
-                "finish": "silk"
+          "print_description": {
+            "supplier_print_description": {
+              "schema": "https://vendor.example.com/schemas/print/variant-spec/1.0",
+              "print_product": {
+                "paper": {
+                  "weight_gsm": 170,
+                  "finish": "silk"
+                }
               }
             }
           }
         }
-      ]
+      ],
+      "print_description": {
+        "supplier_print_description": {
+          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+          "print_product": {
+            "ProductIntent": "Commercial",
+            "ColorIntent": "CMYK"
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
     }
   ]
 }

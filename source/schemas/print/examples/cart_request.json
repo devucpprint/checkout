@@ -6,24 +6,28 @@
       "item": {
         "id": "item-flyer-a5-170gsm",
         "name": "A5 Flyer - 170gsm",
-        "buyer_print_description": {
-          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
-          "print_upload": [
-            {
-              "url": "https://assets.example-print.com/uploads/line-1-full-product.pdf",
-              "first_page": 0,
-              "last_page": 15
-            },
-            {
-              "url": "https://assets.example-print.com/uploads/line-1-body.pdf",
-              "product_part": "body",
-              "first_page": 2,
-              "last_page": 15
+        "print_description": {
+          "buyer_print_description": {
+            "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+            "print_upload": [
+              {
+                "url": "https://assets.example-print.com/uploads/line-1-full-product.pdf",
+                "expires_at": "2026-12-31T23:59:59Z",
+                "first_page": 0,
+                "last_page": 15
+              },
+              {
+                "url": "https://assets.example-print.com/uploads/line-1-body.pdf",
+                "expires_at": "2026-12-31T23:59:59Z",
+                "product_part": "body",
+                "first_page": 2,
+                "last_page": 15
+              }
+            ],
+            "print_product": {
+              "Sides": "TwoSidedHeadToHead",
+              "Quantity": 500
             }
-          ],
-          "data": {
-            "Sides": "TwoSidedHeadToHead",
-            "Quantity": 500
           }
         }
       }

@@ -1,0 +1,76 @@
+{
+  "ucp": {
+    "version": "2026-08-25",
+    "status": "success",
+    "services": {
+      "dev.ucp.shopping": [
+        {
+          "version": "2026-08-25",
+          "transport": "rest",
+          "endpoint": "http://127.0.0.1:8765",
+          "spec": "https://ucp.dev/specification/shopping",
+          "schema": "https://ucp.dev/2026-08-25/services/shopping/rest.openapi.json"
+        }
+      ]
+    },
+    "capabilities": {
+      "dev.ucp.shopping.catalog.search": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/specification/shopping/catalog/search",
+          "schema": "https://ucp.dev/schemas/shopping/catalog_search.json"
+        }
+      ],
+      "dev.ucp.shopping.catalog.lookup": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/specification/shopping/catalog/lookup",
+          "schema": "https://ucp.dev/schemas/shopping/catalog_lookup.json"
+        }
+      ],
+      "dev.ucp.shopping.cart": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/specification/shopping/cart",
+          "schema": "https://ucp.dev/schemas/shopping/cart.json"
+        }
+      ],
+      "dev.ucp.shopping.checkout": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/specification/shopping/checkout",
+          "schema": "https://ucp.dev/schemas/shopping/checkout.json"
+        }
+      ],
+      "dev.ucp.shopping.order": [
+        {
+          "version": "2026-08-25",
+          "spec": "https://ucp.dev/specification/shopping/order",
+          "schema": "https://ucp.dev/schemas/shopping/order.json"
+        }
+      ],
+      "org.ucpprint.print": [
+        {
+          "version": "2026-08-25",
+          "extends": [
+            "dev.ucp.shopping.catalog.search",
+            "dev.ucp.shopping.catalog.lookup",
+            "dev.ucp.shopping.cart",
+            "dev.ucp.shopping.checkout",
+            "dev.ucp.shopping.order"
+          ],
+          "config": {
+            "candidate": true,
+            "officially_registered": false,
+            "namespace": "org.ucpprint.print",
+            "migration": "adopt official UCP identifiers if accepted"
+          },
+          "spec": "http://127.0.0.1:8765/print-extension",
+          "schema": "http://127.0.0.1:8765/schemas/print/print.json"
+        }
+      ]
+    },
+    "payment_handlers": {}
+  },
+  "keys": []
+}

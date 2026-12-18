@@ -11,25 +11,29 @@
       "item": {
         "id": "item-flyer-a5-170gsm",
         "name": "A5 Flyer - 170gsm",
-        "supplier_print_description": {
-          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
-          "print_upload": [
-            {
-              "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-cover.pdf",
-              "product_part": "cover",
-              "first_page": 0,
-              "last_page": 1
-            },
-            {
-              "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-body.pdf",
-              "product_part": "body",
-              "first_page": 2,
-              "last_page": 15
+        "print_description": {
+          "supplier_print_description": {
+            "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+            "print_upload": [
+              {
+                "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-cover.pdf",
+                "expires_at": "2026-12-31T23:59:59Z",
+                "product_part": "cover",
+                "first_page": 0,
+                "last_page": 1
+              },
+              {
+                "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-body.pdf",
+                "expires_at": "2026-12-31T23:59:59Z",
+                "product_part": "body",
+                "first_page": 2,
+                "last_page": 15
+              }
+            ],
+            "print_product": {
+              "Sides": "TwoSidedHeadToHead",
+              "Quantity": 500
             }
-          ],
-          "data": {
-            "Sides": "TwoSidedHeadToHead",
-            "Quantity": 500
           }
         }
       },
@@ -41,5 +45,19 @@
     "subtotal": 49.0,
     "tax": 9.8,
     "total": 58.8
-  }
+  },
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
 }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example UCP Print Store</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Example Print Store</h1>
+        <p>UCP shopping + org.ucpprint.print demo</p>
+      </div>
+      <label class="search">
+        <span>Search catalog</span>
+        <input id="searchInput" type="search" placeholder="Booklet, cards, flyers..." />
+      </label>
+    </header>
+
+    <main class="layout">
+      <section>
+        <h2>Catalog</h2>
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </section>
+
+      <aside class="cart-panel">
+        <h2>Cart</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div id="cartTotals" class="totals">No cart yet.</div>
+        <div id="checkoutSummary" class="checkout-summary muted"></div>
+        <div class="actions">
+          <button id="checkoutBtn" class="btn primary">Create checkout</button>
+          <button id="completeBtn" class="btn">Complete checkout</button>
+          <button id="rejectBtn" class="btn danger">Direct reject demo</button>
+          <button id="belatedBtn" class="btn warn">Belated cancel demo</button>
+        </div>
+      </aside>
+    </main>
+
+    <section class="response-panel">
+      <h2>Latest API Response</h2>
+      <pre id="responseBox">{}</pre>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

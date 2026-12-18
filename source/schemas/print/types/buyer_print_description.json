@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ucp.dev/schemas/print/types/buyer_print_description.json",
-  "name": "dev.ucp.print.types.buyer_print_description",
+  "$id": "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json",
+  "name": "org.ucpprint.print.types.buyer_print_description",
+  "$comment": "Candidate print schema; canonical custom ID is org.ucpprint.print. This may migrate to an official UCP ID without changing print semantics.",
   "title": "Buyer Print Description",
-  "description": "Buyer-authored print intent with a schema identifier, data payload, and optional uploads.",
+  "description": "Buyer-authored print intent with a schema identifier, print_product payload, and optional uploads.",
   "type": "object",
   "properties": {
     "schema": {
-      "description": "Canonical schema URI describing the print intent payload in data.",
+      "description": "Canonical schema URI describing the print intent payload in print_product.",
       "type": "string",
       "format": "uri"
     },
@@ -16,17 +17,17 @@
       "type": "array",
       "items": {
         "description": "One buyer print upload target.",
-        "$ref": "https://ucp.dev/schemas/print/types/print_upload.json"
+        "$ref": "https://org.ucpprint.print/schemas/print/types/print_upload.json"
       }
     },
-    "data": {
-      "description": "Opaque print payload interpreted according to schema.",
+    "print_product": {
+      "description": "Opaque print_product payload interpreted according to schema.",
       "type": "object"
     }
   },
   "required": [
     "schema",
-    "data"
+    "print_product"
   ],
   "additionalProperties": false
 }

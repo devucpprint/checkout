@@ -1,0 +1,1077 @@
+{
+  "description": "Catalog data for the example print store with paper and embossing variants.",
+  "currency": "USD",
+  "products": [
+    {
+      "id": "prod-business-cards",
+      "name": "Business Cards",
+      "description": "Premium 85x55mm business cards in quantity increments of 50.",
+      "supplier_print_description": {
+        "schema": "https://example.local/schemas/print/business-card/1.0",
+        "print_product": {
+          "format": "85x55mm",
+          "color": "4C"
+        }
+      },
+      "variants": [
+        {
+          "id": "var-card-silk-no",
+          "sku": "CARD-SILK-NO",
+          "name": "Silk 350gsm - No Embossing",
+          "unit_price": 10.0,
+          "quantity_unit": {
+            "unit": "C62",
+            "scale": 0,
+            "display_text": "cards",
+            "increment": 50
+          },
+          "unit_prices": [
+            {
+              "package_quantity": 50,
+              "total_amount_minor_units": 1000
+            },
+            {
+              "package_quantity": 250,
+              "total_amount_minor_units": 1250
+            },
+            {
+              "package_quantity": 1000,
+              "total_amount_minor_units": 2000
+            }
+          ],
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 350,
+              "embossing": false,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-business-card-standard",
+              "name": "Business Cards - Silk 350gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "front_back": true,
+                  "safe_margin_mm": 4
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3000,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-card-silk-yes",
+          "sku": "CARD-SILK-YES",
+          "name": "Silk 350gsm - Embossed",
+          "unit_price": 12.0,
+          "quantity_unit": {
+            "unit": "C62",
+            "scale": 0,
+            "display_text": "cards",
+            "increment": 50
+          },
+          "unit_prices": [
+            {
+              "package_quantity": 50,
+              "total_amount_minor_units": 1200
+            },
+            {
+              "package_quantity": 250,
+              "total_amount_minor_units": 1500
+            },
+            {
+              "package_quantity": 1000,
+              "total_amount_minor_units": 2400
+            }
+          ],
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 350,
+              "embossing": true,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-card-silk-yes",
+              "name": "Business Cards - Silk 350gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "front_back": true,
+                  "safe_margin_mm": 4
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3000,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-card-uncoated-no",
+          "sku": "CARD-UNCOATED-NO",
+          "name": "Uncoated 400gsm - No Embossing",
+          "unit_price": 11.0,
+          "quantity_unit": {
+            "unit": "C62",
+            "scale": 0,
+            "display_text": "cards",
+            "increment": 50
+          },
+          "unit_prices": [
+            {
+              "package_quantity": 50,
+              "total_amount_minor_units": 1100
+            },
+            {
+              "package_quantity": 250,
+              "total_amount_minor_units": 1375
+            },
+            {
+              "package_quantity": 1000,
+              "total_amount_minor_units": 2200
+            }
+          ],
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Uncoated",
+              "weight_gsm": 400,
+              "embossing": false,
+              "finish": "Natural"
+            }
+          },
+          "items": [
+            {
+              "id": "item-card-uncoated-no",
+              "name": "Business Cards - Uncoated 400gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "front_back": true,
+                  "safe_margin_mm": 4
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3000,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-card-uncoated-yes",
+          "sku": "CARD-UNCOATED-YES",
+          "name": "Uncoated 400gsm - Embossed",
+          "unit_price": 13.0,
+          "quantity_unit": {
+            "unit": "C62",
+            "scale": 0,
+            "display_text": "cards",
+            "increment": 50
+          },
+          "unit_prices": [
+            {
+              "package_quantity": 50,
+              "total_amount_minor_units": 1300
+            },
+            {
+              "package_quantity": 250,
+              "total_amount_minor_units": 1625
+            },
+            {
+              "package_quantity": 1000,
+              "total_amount_minor_units": 2600
+            }
+          ],
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Uncoated",
+              "weight_gsm": 400,
+              "embossing": true,
+              "finish": "Natural"
+            }
+          },
+          "items": [
+            {
+              "id": "item-card-uncoated-yes",
+              "name": "Business Cards - Uncoated 400gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "front_back": true,
+                  "safe_margin_mm": 4
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3000,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "prod-booklet-a4",
+      "name": "A4 Booklets",
+      "description": "24-page saddle-stitched booklets.",
+      "supplier_print_description": {
+        "schema": "https://example.local/schemas/print/booklet/1.0",
+        "print_product": {
+          "format": "A4",
+          "binding": "SaddleStitch",
+          "pages": 24
+        }
+      },
+      "variants": [
+        {
+          "id": "var-booklet-gloss-no",
+          "sku": "BOOKLET-A4-GLOSS-NO",
+          "name": "Gloss 130gsm - No Embossing",
+          "unit_price": 18.0,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Gloss",
+              "weight_gsm": 130,
+              "embossing": false,
+              "finish": "Gloss"
+            }
+          },
+          "items": [
+            {
+              "id": "item-booklet-gloss-no",
+              "name": "A4 Booklet - Gloss 130gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-booklet-gloss-yes",
+          "sku": "BOOKLET-A4-GLOSS-YES",
+          "name": "Gloss 130gsm - Embossed",
+          "unit_price": 21.0,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Gloss",
+              "weight_gsm": 130,
+              "embossing": true,
+              "finish": "Gloss"
+            }
+          },
+          "items": [
+            {
+              "id": "item-booklet-gloss-yes",
+              "name": "A4 Booklet - Gloss 130gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-booklet-silk-no",
+          "sku": "BOOKLET-A4-SILK-NO",
+          "name": "Silk 170gsm - No Embossing",
+          "unit_price": 20.0,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 170,
+              "embossing": false,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-booklet-silk-no",
+              "name": "A4 Booklet - Silk 170gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-booklet-silk-yes",
+          "sku": "BOOKLET-A4-SILK-YES",
+          "name": "Silk 170gsm - Embossed",
+          "unit_price": 23.0,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 170,
+              "embossing": true,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-booklet-silk-yes",
+              "name": "A4 Booklet - Silk 170gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "prod-flyer-a5",
+      "name": "A5 Flyers",
+      "description": "A5 promotional flyers for campaigns and handouts.",
+      "supplier_print_description": {
+        "schema": "https://example.local/schemas/print/flyer/1.0",
+        "print_product": {
+          "format": "A5",
+          "color": "4C"
+        }
+      },
+      "variants": [
+        {
+          "id": "var-flyer-silk-no",
+          "sku": "FLYER-A5-SILK-NO",
+          "name": "Silk 170gsm - No Embossing",
+          "unit_price": 0.35,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 170,
+              "embossing": false,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-flyer-silk-no",
+              "name": "A5 Flyer - Silk 170gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-flyer-silk-yes",
+          "sku": "FLYER-A5-SILK-YES",
+          "name": "Silk 170gsm - Embossed",
+          "unit_price": 0.45,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Silk",
+              "weight_gsm": 170,
+              "embossing": true,
+              "finish": "Matte"
+            }
+          },
+          "items": [
+            {
+              "id": "item-flyer-silk-yes",
+              "name": "A5 Flyer - Silk 170gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-flyer-uncoated-no",
+          "sku": "FLYER-A5-UNCOATED-NO",
+          "name": "Uncoated 200gsm - No Embossing",
+          "unit_price": 0.4,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Uncoated",
+              "weight_gsm": 200,
+              "embossing": false,
+              "finish": "Natural"
+            }
+          },
+          "items": [
+            {
+              "id": "item-flyer-uncoated-no",
+              "name": "A5 Flyer - Uncoated 200gsm, no embossing",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "var-flyer-uncoated-yes",
+          "sku": "FLYER-A5-UNCOATED-YES",
+          "name": "Uncoated 200gsm - Embossed",
+          "unit_price": 0.5,
+          "supplier_print_description": {
+            "schema": "https://example.local/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": "Uncoated",
+              "weight_gsm": 200,
+              "embossing": true,
+              "finish": "Natural"
+            }
+          },
+          "items": [
+            {
+              "id": "item-flyer-uncoated-yes",
+              "name": "A5 Flyer - Uncoated 200gsm, embossed",
+              "supplier_print_description": {
+                "schema": "https://example.local/schemas/print/item-spec/1.0",
+                "print_product": {
+                  "sides": "TwoSidedHeadToHead",
+                  "bleed_mm": 3
+                }
+              }
+            }
+          ],
+          "fulfillment": {
+            "methods": [
+              {
+                "type": "production",
+                "options": [
+                  {
+                    "id": "opt-production-1-day",
+                    "title": "1 Day Express Production",
+                    "description": "1-day print production",
+                    "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 3500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-3-day",
+                    "title": "3 Day Standard Production",
+                    "description": "3-day print production",
+                    "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 1500,
+                        "currency": "USD"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "opt-production-7-day",
+                    "title": "7 Day Economy Production",
+                    "description": "7-day print production",
+                    "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                    "totals": [
+                      {
+                        "type": "fee",
+                        "amount": 0,
+                        "currency": "USD"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

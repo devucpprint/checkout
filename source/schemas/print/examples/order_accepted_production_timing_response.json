@@ -1,0 +1,253 @@
+{
+  "ucp": {
+    "version": "2026-08-25",
+    "status": "success",
+    "capabilities": {
+      "dev.ucp.shopping.order": [
+        {
+          "version": "2026-08-25",
+          "schema": "https://ucp.dev/schemas/shopping/order.json"
+        }
+      ],
+      "dev.ucp.shopping.fulfillment": [
+        {
+          "version": "2026-08-25",
+          "schema": "https://ucp.dev/schemas/shopping/fulfillment.json",
+          "extends": "dev.ucp.shopping.order"
+        }
+      ]
+    }
+  },
+  "id": "order-production-9001",
+  "checkout_id": "checkout-production-7001",
+  "permalink_url": "https://orders.example.com/order-production-9001",
+  "status": "processing",
+  "line_items": [
+    {
+      "id": "line-business-cards",
+      "item": {
+        "id": "item-business-cards-standard",
+        "title": "Business Cards - Standard Finish",
+        "price": {
+          "amount": 15000,
+          "currency": "USD"
+        }
+      },
+      "quantity": {
+        "original": 500,
+        "total": 500,
+        "fulfilled": 0
+      },
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 15000,
+          "currency": "USD"
+        },
+        {
+          "type": "fee",
+          "amount": 2000,
+          "currency": "USD"
+        },
+        {
+          "type": "tax",
+          "amount": 0,
+          "currency": "USD"
+        },
+        {
+          "type": "total",
+          "amount": 17000,
+          "currency": "USD"
+        }
+      ],
+      "status": "processing"
+    },
+    {
+      "id": "line-brochure-4-page",
+      "item": {
+        "id": "item-brochure-4-page-standard",
+        "title": "4-Page Brochure - Standard Gloss",
+        "price": {
+          "amount": 36000,
+          "currency": "USD"
+        }
+      },
+      "quantity": {
+        "original": 200,
+        "total": 200,
+        "fulfilled": 0
+      },
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 36000,
+          "currency": "USD"
+        },
+        {
+          "type": "fee",
+          "amount": 0,
+          "currency": "USD"
+        },
+        {
+          "type": "tax",
+          "amount": 0,
+          "currency": "USD"
+        },
+        {
+          "type": "total",
+          "amount": 36000,
+          "currency": "USD"
+        }
+      ],
+      "status": "processing"
+    }
+  ],
+  "fulfillment": {
+    "status": "processing",
+    "methods": [
+      {
+        "type": "production",
+        "groups": [
+          {
+            "id": "group-line-business-cards-production-speed",
+            "line_item_ids": [
+              "line-business-cards"
+            ],
+            "options": [
+              {
+                "id": "opt-production-1-day",
+                "title": "1 Day Express Production",
+                "description": "Fast-track production with next-day completion.",
+                "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 2000,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              {
+                "id": "opt-production-3-day",
+                "title": "3 Day Standard Production",
+                "description": "Standard production speed.",
+                "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 1000,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              {
+                "id": "opt-production-7-day",
+                "title": "7 Day Economy Production",
+                "description": "Economy production with no surcharge.",
+                "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 0,
+                    "currency": "USD"
+                  }
+                ]
+              }
+            ],
+            "selected_option_id": "opt-production-1-day"
+          },
+          {
+            "id": "group-line-brochure-production-speed",
+            "line_item_ids": [
+              "line-brochure-4-page"
+            ],
+            "options": [
+              {
+                "id": "opt-production-1-day",
+                "title": "1 Day Express Production",
+                "description": "Fast-track brochure production.",
+                "earliest_fulfillment_time": "2026-12-19T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-19T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 3500,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              {
+                "id": "opt-production-3-day",
+                "title": "3 Day Standard Production",
+                "description": "Standard brochure production.",
+                "earliest_fulfillment_time": "2026-12-21T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-21T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 1500,
+                    "currency": "USD"
+                  }
+                ]
+              },
+              {
+                "id": "opt-production-7-day",
+                "title": "7 Day Economy Production",
+                "description": "Economy brochure production with no surcharge.",
+                "earliest_fulfillment_time": "2026-12-25T12:00:00Z",
+                "latest_fulfillment_time": "2026-12-25T12:00:00Z",
+                "totals": [
+                  {
+                    "type": "fee",
+                    "amount": 0,
+                    "currency": "USD"
+                  }
+                ]
+              }
+            ],
+            "selected_option_id": "opt-production-7-day"
+          }
+        ]
+      }
+    ]
+  },
+  "totals": [
+    {
+      "type": "subtotal",
+      "amount": 51000,
+      "currency": "USD"
+    },
+    {
+      "type": "fee",
+      "amount": 2000,
+      "currency": "USD"
+    },
+    {
+      "type": "tax",
+      "amount": 0,
+      "currency": "USD"
+    },
+    {
+      "type": "total",
+      "amount": 53000,
+      "currency": "USD"
+    }
+  ],
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
+}

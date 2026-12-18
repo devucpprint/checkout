@@ -1,0 +1,51 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.order",
+    "version": "1.0"
+  },
+  "id": "order-5006",
+  "checkout_id": "checkout-2006",
+  "media": [
+    {
+      "type": "image",
+      "url": "https://proofs.example.com/print/order-5006/line-1/supplier-proof.pdf",
+      "name": "Supplier Proof",
+      "alt_text": "Supplier proof PDF awaiting buyer approval"
+    }
+  ],
+  "line_items": [
+    {
+      "id": "line-1",
+      "status": "processing",
+      "quantity": {
+        "original": 1,
+        "total": 1,
+        "fulfilled": 0
+      },
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "title": "A4 Booklet 130gsm"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "type": "warning",
+      "code": "proof_approval_required",
+      "path": "$.line_items[0]",
+      "content": "The supplier proof must be approved before production resumes."
+    }
+  ],
+  "actions": {
+    "org.ucpprint.print.proof.approve": [
+      {
+        "id": "approve-supplier-proof",
+        "title": "Approve Supplier Proof",
+        "description": "Approve the supplier proof and resume production.",
+        "line_item_ids": [
+          "line-1"
+        ]
+      }
+    ]
+  }
+}

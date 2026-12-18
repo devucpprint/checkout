@@ -35,78 +35,80 @@
           "display_text": "cards",
           "increment": 50
         },
-        "supplier_print_description": {
-          "schema": "https://vendor.example.com/schemas/print/business-card-pricing/1.0",
-          "data": {
-            "tier_rule": "base + floor((quantity - 50)/50)*100",
-            "purchase_multiple": 50,
-            "base_price_minor_units": 1000,
-            "additional_block_price_minor_units": 100,
-            "unit_prices": [
-              {
-                "package_quantity": 50,
-                "total_amount_minor_units": 1000,
-                "unit_price": {
-                  "amount": 20,
-                  "currency": "USD",
-                  "measure": {
-                    "value": 50,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "cards"
-                  },
-                  "reference": {
-                    "value": 1,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "card"
+        "print_description": {
+          "supplier_print_description": {
+            "schema": "https://vendor.example.com/schemas/print/business-card-pricing/1.0",
+            "print_product": {
+              "tier_rule": "base + floor((quantity - 50)/50)*100",
+              "purchase_multiple": 50,
+              "base_price_minor_units": 1000,
+              "additional_block_price_minor_units": 100,
+              "unit_prices": [
+                {
+                  "package_quantity": 50,
+                  "total_amount_minor_units": 1000,
+                  "unit_price": {
+                    "amount": 20,
+                    "currency": "USD",
+                    "measure": {
+                      "value": 50,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "cards"
+                    },
+                    "reference": {
+                      "value": 1,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "card"
+                    }
+                  }
+                },
+                {
+                  "package_quantity": 250,
+                  "total_amount_minor_units": 1250,
+                  "unit_price": {
+                    "amount": 5,
+                    "currency": "USD",
+                    "measure": {
+                      "value": 250,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "cards"
+                    },
+                    "reference": {
+                      "value": 1,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "card"
+                    }
+                  }
+                },
+                {
+                  "package_quantity": 1000,
+                  "total_amount_minor_units": 2000,
+                  "unit_price": {
+                    "amount": 2,
+                    "currency": "USD",
+                    "measure": {
+                      "value": 1000,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "cards"
+                    },
+                    "reference": {
+                      "value": 1,
+                      "unit": "C62",
+                      "scale": 0,
+                      "display_text": "card"
+                    }
                   }
                 }
-              },
-              {
-                "package_quantity": 250,
-                "total_amount_minor_units": 1250,
-                "unit_price": {
-                  "amount": 5,
-                  "currency": "USD",
-                  "measure": {
-                    "value": 250,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "cards"
-                  },
-                  "reference": {
-                    "value": 1,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "card"
-                  }
-                }
-              },
-              {
-                "package_quantity": 1000,
-                "total_amount_minor_units": 2000,
-                "unit_price": {
-                  "amount": 2,
-                  "currency": "USD",
-                  "measure": {
-                    "value": 1000,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "cards"
-                  },
-                  "reference": {
-                    "value": 1,
-                    "unit": "C62",
-                    "scale": 0,
-                    "display_text": "card"
-                  }
-                }
-              }
-            ],
-            "quantity": 150,
-            "computed_total_minor_units": 1200,
-            "computed_unit_price_minor_units": 8
+              ],
+              "quantity": 150,
+              "computed_total_minor_units": 1200,
+              "computed_unit_price_minor_units": 8
+            }
           }
         }
       }
@@ -133,8 +135,28 @@
       }
     }
   ],
-  "links": {
-    "payment_url": "https://checkout.example.com/pay/checkout-business-card-2001",
-    "self": "https://api.example.com/checkouts/checkout-business-card-2001"
-  }
+  "links": [
+    {
+      "type": "payment_url",
+      "title": "Payment Url",
+      "url": "https://checkout.example.com/pay/checkout-business-card-2001"
+    },
+    {
+      "type": "self",
+      "title": "Self",
+      "url": "https://api.example.com/checkouts/checkout-business-card-2001"
+    },
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
 }

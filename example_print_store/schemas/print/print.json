@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/print.json",
+  "name": "org.ucpprint.print",
+  "$comment": "Candidate print extension; active namespace is org.ucpprint.print. Official UCP Shopping $ref values remain ucp.dev; no claim of current UCP core registration.",
+  "title": "Print Extension",
+  "description": "Detailed print extension composition for UCP Shopping request and response payloads. org.ucpprint.print is the current candidate namespace; it composes official UCP Shopping schemas and is intended for migration to official UCP if adopted.",
+  "type": "object",
+  "anyOf": [
+    {
+      "description": "Catalog search request payload.",
+      "$ref": "#/$defs/catalog/properties/search/properties/request"
+    },
+    {
+      "description": "Catalog search response payload.",
+      "$ref": "#/$defs/catalog/properties/search/properties/response"
+    },
+    {
+      "description": "Catalog lookup request payload.",
+      "$ref": "#/$defs/catalog/properties/lookup/properties/request"
+    },
+    {
+      "description": "Catalog lookup response payload.",
+      "$ref": "#/$defs/catalog/properties/lookup/properties/response"
+    },
+    {
+      "description": "Cart request payload.",
+      "$ref": "#/$defs/cart/properties/request"
+    },
+    {
+      "description": "Cart response payload.",
+      "$ref": "#/$defs/cart/properties/response"
+    },
+    {
+      "description": "Checkout request payload.",
+      "$ref": "#/$defs/checkout/properties/request"
+    },
+    {
+      "description": "Checkout response payload.",
+      "$ref": "#/$defs/checkout/properties/response"
+    },
+    {
+      "description": "Order request payload.",
+      "$ref": "#/$defs/order/properties/request"
+    },
+    {
+      "description": "Order response payload.",
+      "$ref": "#/$defs/order/properties/response"
+    }
+  ],
+  "$defs": {
+    "buyer_print_description": {
+      "description": "Reusable buyer print description type.",
+      "$ref": "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
+    },
+    "supplier_print_description": {
+      "description": "Reusable supplier print description type.",
+      "$ref": "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
+    },
+    "print_description": {
+      "description": "Mutually exclusive wrapper for buyer or supplier print description data.",
+      "type": "object",
+      "oneOf": [
+        {
+          "description": "Buyer print description wrapper.",
+          "required": [
+            "buyer_print_description"
+          ],
+          "properties": {
+            "buyer_print_description": {
+              "$ref": "#/$defs/buyer_print_description"
+            },
+            "supplier_print_description": false
+          }
+        },
+        {
+          "description": "Supplier print description wrapper.",
+          "required": [
+            "supplier_print_description"
+          ],
+          "properties": {
+            "supplier_print_description": {
+              "$ref": "#/$defs/supplier_print_description"
+            },
+            "buyer_print_description": false
+          }
+        }
+      ]
+    },
+    "product": {
+      "description": "Shopping product enriched with optional print descriptions.",
+      "allOf": [
+        {
+          "description": "Base UCP Shopping product schema.",
+          "$ref": "https://ucp.dev/schemas/shopping/types/product.json"
+        },
+        {
+          "description": "Print extension fields for a product object.",
+          "type": "object",
+          "properties": {
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to a product.",
+              "$ref": "#/$defs/print_description"
+            },
+            "variants": {
+              "description": "Optional product variants carrying print descriptions.",
+              "type": "array",
+              "items": {
+                "description": "One variant composition.",
+                "$ref": "#/$defs/variant"
+              }
+            },
+            "items": {
+              "description": "Optional product items carrying print descriptions.",
+              "type": "array",
+              "items": {
+                "description": "One item composition.",
+                "$ref": "#/$defs/item"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "variant": {
+      "description": "Shopping variant enriched with optional print descriptions.",
+      "allOf": [
+        {
+          "description": "Base UCP Shopping variant schema.",
+          "$ref": "https://ucp.dev/schemas/shopping/types/variant.json"
+        },
+        {
+          "description": "Print extension fields for a variant object.",
+          "type": "object",
+          "properties": {
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to a variant.",
+              "$ref": "#/$defs/print_description"
+            },
+            "items": {
+              "description": "Optional items under this variant carrying print descriptions.",
+              "type": "array",
+              "items": {
+                "description": "One item composition.",
+                "$ref": "#/$defs/item"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "item": {
+      "description": "Shopping item enriched with optional print descriptions.",
+      "allOf": [
+        {
+          "description": "Base UCP Shopping item schema.",
+          "$ref": "https://ucp.dev/schemas/shopping/types/item.json"
+        },
+        {
+          "description": "Print extension fields for an item object.",
+          "type": "object",
+          "properties": {
+            "print_description": {
+              "description": "Mutually exclusive buyer or supplier print description attached to an item.",
+              "$ref": "#/$defs/print_description"
+            }
+          }
+        }
+      ]
+    },
+    "catalog": {
+      "description": "Catalog operation compositions for print-enabled shopping.",
+      "type": "object",
+      "properties": {
+        "search": {
+          "description": "Catalog search operation schemas.",
+          "type": "object",
+          "properties": {
+            "request": {
+              "description": "Catalog search request composed from the official schema.",
+              "allOf": [
+                {
+                  "description": "Base UCP Shopping catalog search request schema.",
+                  "$ref": "https://ucp.dev/schemas/shopping/catalog/search/request.json"
+                },
+                {
+                  "description": "Print extension overlay for catalog search request.",
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "response": {
+              "description": "Catalog search response composed from the official schema and print product composition.",
+              "allOf": [
+                {
+                  "description": "Base UCP Shopping catalog search response schema.",
+                  "$ref": "https://ucp.dev/schemas/shopping/catalog/search/response.json"
+                },
+                {
+                  "description": "Print extension overlay for catalog search response.",
+                  "type": "object",
+                  "properties": {
+                    "products": {
+                      "description": "Catalog search response products with print-aware product composition.",
+                      "type": "array",
+                      "items": {
+                        "description": "One catalog product result.",
+                        "$ref": "#/$defs/product"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "required": [
+            "request",
+            "response"
+          ],
+          "additionalProperties": false
+        },
+        "lookup": {
+          "description": "Catalog lookup operation schemas.",
+          "type": "object",
+          "properties": {
+            "request": {
+              "description": "Catalog lookup request composed from the official schema.",
+              "allOf": [
+                {
+                  "description": "Base UCP Shopping catalog lookup request schema.",
+                  "$ref": "https://ucp.dev/schemas/shopping/catalog/lookup/request.json"
+                },
+                {
+                  "description": "Print extension overlay for catalog lookup request.",
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "response": {
+              "description": "Catalog lookup response composed from the official schema and print product composition.",
+              "allOf": [
+                {
+                  "description": "Base UCP Shopping catalog lookup response schema.",
+                  "$ref": "https://ucp.dev/schemas/shopping/catalog/lookup/response.json"
+                },
+                {
+                  "description": "Print extension overlay for catalog lookup response.",
+                  "type": "object",
+                  "properties": {
+                    "products": {
+                      "description": "Catalog lookup response products with print-aware product composition.",
+                      "type": "array",
+                      "items": {
+                        "description": "One catalog product record.",
+                        "$ref": "#/$defs/product"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "required": [
+            "request",
+            "response"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "search",
+        "lookup"
+      ],
+      "additionalProperties": false
+    },
+    "cart": {
+      "description": "Cart operation compositions for print-enabled shopping.",
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Cart request composed from the official schema and print item composition.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping cart request schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/cart/request.json"
+            },
+            {
+              "description": "Print extension overlay for cart request.",
+              "type": "object",
+              "properties": {
+                "line_items": {
+                  "description": "Cart request line items with print-aware item composition.",
+                  "type": "array",
+                  "items": {
+                    "description": "One cart request line item.",
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "description": "Cart request item value with print extension.",
+                        "$ref": "#/$defs/item"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "response": {
+          "description": "Cart response composed from the official schema and print item composition.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping cart response schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/cart/response.json"
+            },
+            {
+              "description": "Print extension overlay for cart response.",
+              "type": "object",
+              "properties": {
+                "line_items": {
+                  "description": "Cart response line items with print-aware item composition.",
+                  "type": "array",
+                  "items": {
+                    "description": "One cart response line item.",
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "description": "Cart response item value with print extension.",
+                        "$ref": "#/$defs/item"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        }
+      },
+      "required": [
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    "checkout": {
+      "description": "Checkout operation compositions for print-enabled shopping.",
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Checkout request composed from the official schema and print item composition.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping checkout request schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/checkout/request.json"
+            },
+            {
+              "description": "Print extension overlay for checkout request.",
+              "type": "object",
+              "properties": {
+                "line_items": {
+                  "description": "Checkout request line items with print-aware item composition.",
+                  "type": "array",
+                  "items": {
+                    "description": "One checkout request line item.",
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "description": "Checkout request item value with print extension.",
+                        "$ref": "#/$defs/item"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "response": {
+          "description": "Checkout response composed from the official schema and print item composition.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping checkout response schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/checkout/response.json"
+            },
+            {
+              "description": "Print extension overlay for checkout response.",
+              "type": "object",
+              "properties": {
+                "line_items": {
+                  "description": "Checkout response line items with print-aware item composition.",
+                  "type": "array",
+                  "items": {
+                    "description": "One checkout response line item.",
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "description": "Checkout response item value with print extension.",
+                        "$ref": "#/$defs/item"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        }
+      },
+      "required": [
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    "order": {
+      "description": "Order operation compositions for print-enabled shopping.",
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Order request composed from the official schema.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping order request schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/order/request.json"
+            },
+            {
+              "description": "Print extension overlay for order request.",
+              "type": "object",
+              "additionalProperties": true
+            }
+          ]
+        },
+        "response": {
+          "description": "Order response composed from the official schema and print item composition.",
+          "allOf": [
+            {
+              "description": "Base UCP Shopping order response schema.",
+              "$ref": "https://ucp.dev/schemas/shopping/order/response.json"
+            },
+            {
+              "description": "Print extension overlay for order response.",
+              "type": "object",
+              "properties": {
+                "line_items": {
+                  "description": "Order response line items with print-aware item composition.",
+                  "type": "array",
+                  "items": {
+                    "description": "One order response line item.",
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "description": "Order response item value with print extension.",
+                        "$ref": "#/$defs/item"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        }
+      },
+      "required": [
+        "request",
+        "response"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
