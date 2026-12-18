@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/print_upload.json",
+  "name": "dev.ucp.print.types.print_upload",
+  "title": "Print Upload",
+  "description": "Standalone print upload target for print-ready files and optional page mapping.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "description": "Resolvable URL where the print document can be retrieved or uploaded.",
+      "type": "string",
+      "format": "uri"
+    },
+    "product_part": {
+      "description": "Optional product part identifier, for example cover, body, or insert.",
+      "type": "string"
+    },
+    "first_page": {
+      "description": "Optional zero-based start page index in the source document.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_page": {
+      "description": "Optional zero-based end page index in the source document.",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "url"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,54 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.order",
+    "version": "1.0"
+  },
+  "id": "order-5002",
+  "checkout_id": "checkout-2002",
+  "permalink_url": "https://orders.example.com/order-5002",
+  "line_items": [
+    {
+      "id": "line-1",
+      "status": "removed",
+      "quantity": {
+        "original": 1,
+        "total": 0,
+        "fulfilled": 0
+      },
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "title": "A4 Booklet 130gsm"
+      }
+    }
+  ],
+  "currency": "GBP",
+  "totals": {
+    "subtotal": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+  },
+  "fulfillment": {
+    "status": "cancelled"
+  },
+  "messages": [
+    {
+      "type": "error",
+      "code": "preflight_failed",
+      "path": "$.line_items[0]",
+      "content": "Preflight failed before acceptance; line item was removed and order was cancelled.",
+      "severity": "unrecoverable"
+    },
+    {
+      "type": "warning",
+      "code": "preflight_issue_missing_bleed",
+      "path": "$.line_items[0]",
+      "content": "Document does not include required 3mm bleed."
+    },
+    {
+      "type": "warning",
+      "code": "preflight_issue_low_resolution",
+      "path": "$.line_items[0]",
+      "content": "Embedded image resolution is below 300 DPI."
+    }
+  ]
+}

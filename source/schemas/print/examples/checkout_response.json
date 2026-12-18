@@ -1,0 +1,37 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.checkout",
+    "version": "1.0"
+  },
+  "id": "checkout-2001",
+  "status": "pending_payment",
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 1,
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "name": "A4 Booklet - 130gsm",
+        "supplier_print_description": {
+          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+          "data": {
+            "BindingType": "SaddleStitch",
+            "PageCount": 24
+          }
+        }
+      },
+      "unit_price": 68.0
+    }
+  ],
+  "currency": "GBP",
+  "totals": {
+    "subtotal": 68.0,
+    "shipping": 6.5,
+    "tax": 14.9,
+    "total": 89.4
+  },
+  "links": {
+    "payment_url": "https://checkout.example.com/pay/checkout-2001",
+    "self": "https://api.example.com/checkouts/checkout-2001"
+  }
+}

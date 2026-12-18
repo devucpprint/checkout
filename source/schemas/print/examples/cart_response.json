@@ -1,0 +1,45 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.cart",
+    "version": "1.0"
+  },
+  "id": "cart-1001",
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 2,
+      "item": {
+        "id": "item-flyer-a5-170gsm",
+        "name": "A5 Flyer - 170gsm",
+        "supplier_print_description": {
+          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+          "print_upload": [
+            {
+              "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-cover.pdf",
+              "product_part": "cover",
+              "first_page": 0,
+              "last_page": 1
+            },
+            {
+              "url": "https://uploads.example-print.com/presigned/cart-1001/line-1-body.pdf",
+              "product_part": "body",
+              "first_page": 2,
+              "last_page": 15
+            }
+          ],
+          "data": {
+            "Sides": "TwoSidedHeadToHead",
+            "Quantity": 500
+          }
+        }
+      },
+      "unit_price": 24.5
+    }
+  ],
+  "currency": "GBP",
+  "totals": {
+    "subtotal": 49.0,
+    "tax": 9.8,
+    "total": 58.8
+  }
+}

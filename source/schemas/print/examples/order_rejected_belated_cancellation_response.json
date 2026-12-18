@@ -1,0 +1,64 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.order",
+    "version": "1.0"
+  },
+  "id": "order-5003",
+  "checkout_id": "checkout-2003",
+  "permalink_url": "https://orders.example.com/order-5003",
+  "line_items": [
+    {
+      "id": "line-1",
+      "status": "removed",
+      "quantity": {
+        "original": 1,
+        "total": 0,
+        "fulfilled": 0
+      },
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "title": "A4 Booklet 130gsm"
+      }
+    }
+  ],
+  "currency": "GBP",
+  "totals": {
+    "subtotal": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+  },
+  "fulfillment": {
+    "status": "cancelled"
+  },
+  "adjustments": [
+    {
+      "id": "adj-1",
+      "type": "cancellation",
+      "status": "completed",
+      "occurred_at": "2026-12-18T14:15:58.355+01:00",
+      "line_items": [
+        {
+          "id": "line-1",
+          "quantity": -1
+        }
+      ],
+      "totals": [],
+      "description": "preflight_failed_after_acceptance"
+    }
+  ],
+  "messages": [
+    {
+      "type": "warning",
+      "code": "belated_supplier_cancellation",
+      "path": "$.line_items[0]",
+      "content": "Supplier cancelled after initial acceptance."
+    },
+    {
+      "type": "error",
+      "code": "preflight_failed_after_acceptance",
+      "path": "$.line_items[0]",
+      "content": "Post-acceptance preflight failed; cancellation was completed and the line item was removed.",
+      "severity": "unrecoverable"
+    }
+  ]
+}

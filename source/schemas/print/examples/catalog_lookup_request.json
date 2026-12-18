@@ -1,0 +1,11 @@
+{
+  "ids": [
+    "prod-booklet-a4",
+    "var-booklet-a4-130gsm"
+  ],
+  "context": {
+    "locale": "en-GB",
+    "currency": "GBP",
+    "channel": "api"
+  }
+}

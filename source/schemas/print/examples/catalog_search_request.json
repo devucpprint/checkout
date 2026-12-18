@@ -1,0 +1,12 @@
+{
+  "query": "A5 flyer",
+  "context": {
+    "locale": "en-GB",
+    "currency": "GBP",
+    "channel": "web"
+  },
+  "pagination": {
+    "page": 1,
+    "page_size": 24
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucp.dev/schemas/print/types/buyer_print_description.json",
+  "name": "dev.ucp.print.types.buyer_print_description",
+  "title": "Buyer Print Description",
+  "description": "Buyer-authored print intent with a schema identifier, data payload, and optional uploads.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "description": "Canonical schema URI describing the print intent payload in data.",
+      "type": "string",
+      "format": "uri"
+    },
+    "print_upload": {
+      "description": "Optional list of buyer-provided print files and page ranges.",
+      "type": "array",
+      "items": {
+        "description": "One buyer print upload target.",
+        "$ref": "https://ucp.dev/schemas/print/types/print_upload.json"
+      }
+    },
+    "data": {
+      "description": "Opaque print payload interpreted according to schema.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

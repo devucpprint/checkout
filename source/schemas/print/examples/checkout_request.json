@@ -1,0 +1,27 @@
+{
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 1,
+      "item": {
+        "id": "item-booklet-a4-130gsm",
+        "name": "A4 Booklet - 130gsm",
+        "buyer_print_description": {
+          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+          "data": {
+            "BindingType": "SaddleStitch",
+            "PageCount": 24
+          }
+        }
+      }
+    }
+  ],
+  "context": {
+    "locale": "en-GB",
+    "channel": "web",
+    "shipping_country": "GB"
+  },
+  "buyer": {
+    "email": "buyer@example.com"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 150,
+      "item": {
+        "id": "item-business-card-standard",
+        "title": "Business Cards - Standard",
+        "quantity_unit": {
+          "unit": "C62",
+          "scale": 0,
+          "display_text": "cards",
+          "increment": 50
+        },
+        "buyer_print_description": {
+          "schema": "https://vendor.example.com/schemas/print/business-card-pricing/1.0",
+          "data": {
+            "purchase_multiple": 50,
+            "base_price": {
+              "currency": "USD",
+              "minor_units": 1000
+            },
+            "additional_block_price": {
+              "currency": "USD",
+              "minor_units": 100
+            },
+            "unit_prices": [
+              {
+                "package_quantity": 50,
+                "total_amount_minor_units": 1000,
+                "unit_price": {
+                  "amount": 20,
+                  "currency": "USD",
+                  "measure": {
+                    "value": 50,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "cards"
+                  },
+                  "reference": {
+                    "value": 1,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "card"
+                  }
+                }
+              },
+              {
+                "package_quantity": 250,
+                "total_amount_minor_units": 1250,
+                "unit_price": {
+                  "amount": 5,
+                  "currency": "USD",
+                  "measure": {
+                    "value": 250,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "cards"
+                  },
+                  "reference": {
+                    "value": 1,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "card"
+                  }
+                }
+              },
+              {
+                "package_quantity": 1000,
+                "total_amount_minor_units": 2000,
+                "unit_price": {
+                  "amount": 2,
+                  "currency": "USD",
+                  "measure": {
+                    "value": 1000,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "cards"
+                  },
+                  "reference": {
+                    "value": 1,
+                    "unit": "C62",
+                    "scale": 0,
+                    "display_text": "card"
+                  }
+                }
+              }
+            ],
+            "tier_formula": "base + floor((quantity - 50)/50)*100",
+            "quantity": 150
+          }
+        }
+      }
+    }
+  ],
+  "context": {
+    "locale": "en-US",
+    "channel": "web",
+    "shipping_country": "US"
+  },
+  "buyer": {
+    "email": "buyer@example.com"
+  }
+}
