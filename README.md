@@ -55,4 +55,4 @@ See the [Contribution Guidelines](CONTRIBUTING.md) for more information on how t
 >
 > Contributors should only submit materials that they have the authority to make available under such terms.
 >
-> Contributions may be subject to additional licensing and Contributor License 
+> Contributions may be subject to additional licensing and Contributor License Agreement requirements once these policies have been formally adopted.
