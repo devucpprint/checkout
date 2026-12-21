@@ -1,5 +1,6 @@
 import json
 import unittest
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,22 +18,58 @@ PRINT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/print.json"
 BUYER_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
 SUPPLIER_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
 UPLOAD_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/print_upload.json"
+PRINT_DESCRIPTION_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/print_description.json"
+PRODUCT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/product.json"
+VARIANT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/variant.json"
+ITEM_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/item.json"
+CATALOG_SEARCH_RESPONSE_OVERLAY_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/catalog_search_response_overlay.json"
+CATALOG_LOOKUP_RESPONSE_OVERLAY_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/catalog_lookup_response_overlay.json"
+CART_LINE_ITEM_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/cart_line_item_request.json"
+CART_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/cart_line_item_response.json"
+CHECKOUT_LINE_ITEM_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/checkout_line_item_request.json"
+CHECKOUT_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/checkout_line_item_response.json"
+ORDER_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/order_line_item_response.json"
+DETAIL_VARIANT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/detail_variant.json"
+DETAIL_PRODUCT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/detail_product.json"
+GET_PRODUCT_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/get_product_request.json"
+GET_PRODUCT_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/get_product_response.json"
 
 SCHEMA_PATHS = [
     PRINT_DIR / "print.json",
     TYPES_DIR / "buyer_print_description.json",
     TYPES_DIR / "supplier_print_description.json",
     TYPES_DIR / "print_upload.json",
+    TYPES_DIR / "print_description.json",
+    TYPES_DIR / "product.json",
+    TYPES_DIR / "variant.json",
+    TYPES_DIR / "item.json",
+    TYPES_DIR / "catalog_search_response_overlay.json",
+    TYPES_DIR / "catalog_lookup_response_overlay.json",
+    TYPES_DIR / "cart_line_item_request.json",
+    TYPES_DIR / "cart_line_item_response.json",
+    TYPES_DIR / "checkout_line_item_request.json",
+    TYPES_DIR / "checkout_line_item_response.json",
+    TYPES_DIR / "order_line_item_response.json",
+    TYPES_DIR / "detail_variant.json",
+    TYPES_DIR / "detail_product.json",
+    TYPES_DIR / "get_product_request.json",
+    TYPES_DIR / "get_product_response.json",
 ]
 
 EXPECTED_EXAMPLE_FILES = {
     "business_card_checkout_request.json",
     "business_card_checkout_response.json",
+    "ptpge_business_card_checkout_request.json",
+    "ptpge_business_card_checkout_response.json",
+    "ptpge_brochure_checkout_request.json",
+    "ptpge_brochure_checkout_response.json",
     "catalog_lookup_production_timing_response.json",
     "catalog_search_request.json",
     "catalog_search_response.json",
     "catalog_lookup_request.json",
     "catalog_lookup_response.json",
+    "ptpge_get_product_request.json",
+    "ptpge_get_product_response.json",
     "cart_request.json",
     "cart_response.json",
     "checkout_request.json",
@@ -49,28 +86,43 @@ EXPECTED_EXAMPLE_FILES = {
     "order_belated_approval_change_requested_response.json",
 }
 
+PTPGE_OPERATION_EXAMPLE_FILES = {
+    "ptpge_business_card_checkout_request.json",
+    "ptpge_business_card_checkout_response.json",
+    "ptpge_brochure_checkout_request.json",
+    "ptpge_brochure_checkout_response.json",
+    "ptpge_get_product_request.json",
+    "ptpge_get_product_response.json",
+}
+
 EXAMPLE_TO_OPERATION_REF = {
-    "business_card_checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout/properties/request",
-    "business_card_checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout/properties/response",
-    "catalog_search_request.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog/properties/search/properties/request",
-    "catalog_search_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog/properties/search/properties/response",
-    "catalog_lookup_request.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog/properties/lookup/properties/request",
-    "catalog_lookup_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog/properties/lookup/properties/response",
-    "catalog_lookup_production_timing_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog/properties/lookup/properties/response",
-    "cart_request.json": f"{PRINT_SCHEMA_ID}#/$defs/cart/properties/request",
-    "cart_response.json": f"{PRINT_SCHEMA_ID}#/$defs/cart/properties/response",
-    "checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout/properties/request",
-    "checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout/properties/response",
-    "order_request.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/request",
-    "order_accepted_production_timing_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_modified_upload_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_modified_direct_upload_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_rejected_direct_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_rejected_belated_cancellation_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_belated_approval_request.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/request",
-    "order_belated_approval_accepted_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
-    "order_belated_approval_change_requested_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order/properties/response",
+    "business_card_checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_request",
+    "business_card_checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_response",
+    "ptpge_business_card_checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_request",
+    "ptpge_business_card_checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_response",
+    "ptpge_brochure_checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_request",
+    "ptpge_brochure_checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_response",
+    "catalog_search_request.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog_search_request",
+    "catalog_search_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog_search_response",
+    "catalog_lookup_request.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog_lookup_request",
+    "catalog_lookup_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog_lookup_response",
+    "ptpge_get_product_request.json": f"{PRINT_SCHEMA_ID}#/$defs/get_product_request",
+    "ptpge_get_product_response.json": f"{PRINT_SCHEMA_ID}#/$defs/get_product_response",
+    "catalog_lookup_production_timing_response.json": f"{PRINT_SCHEMA_ID}#/$defs/catalog_lookup_response",
+    "cart_request.json": f"{PRINT_SCHEMA_ID}#/$defs/cart_request",
+    "cart_response.json": f"{PRINT_SCHEMA_ID}#/$defs/cart_response",
+    "checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_request",
+    "checkout_response.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_response",
+    "order_request.json": f"{PRINT_SCHEMA_ID}#/$defs/order_request",
+    "order_accepted_production_timing_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_modified_upload_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_modified_direct_upload_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_rejected_direct_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_rejected_belated_cancellation_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_belated_approval_request.json": f"{PRINT_SCHEMA_ID}#/$defs/order_request",
+    "order_belated_approval_accepted_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
+    "order_belated_approval_change_requested_response.json": f"{PRINT_SCHEMA_ID}#/$defs/order_response",
 }
 
 OFFICIAL_SHOPPING_SCHEMA_URIS = [
@@ -81,6 +133,7 @@ OFFICIAL_SHOPPING_SCHEMA_URIS = [
     "https://ucp.dev/schemas/shopping/catalog/search/response.json",
     "https://ucp.dev/schemas/shopping/catalog/lookup/request.json",
     "https://ucp.dev/schemas/shopping/catalog/lookup/response.json",
+    "https://ucp.dev/schemas/shopping/catalog_lookup.json",
     "https://ucp.dev/schemas/shopping/cart/request.json",
     "https://ucp.dev/schemas/shopping/cart/response.json",
     "https://ucp.dev/schemas/shopping/checkout/request.json",
@@ -96,6 +149,21 @@ PRINT_TYPE_NAMES = {
     "buyer_print_description.json": "org.ucpprint.print.types.buyer_print_description",
     "supplier_print_description.json": "org.ucpprint.print.types.supplier_print_description",
     "print_upload.json": "org.ucpprint.print.types.print_upload",
+    "print_description.json": "org.ucpprint.print.types.print_description",
+    "product.json": "org.ucpprint.print.types.product",
+    "variant.json": "org.ucpprint.print.types.variant",
+    "item.json": "org.ucpprint.print.types.item",
+    "catalog_search_response_overlay.json": "org.ucpprint.print.types.catalog_search_response_overlay",
+    "catalog_lookup_response_overlay.json": "org.ucpprint.print.types.catalog_lookup_response_overlay",
+    "cart_line_item_request.json": "org.ucpprint.print.types.cart_line_item_request",
+    "cart_line_item_response.json": "org.ucpprint.print.types.cart_line_item_response",
+    "checkout_line_item_request.json": "org.ucpprint.print.types.checkout_line_item_request",
+    "checkout_line_item_response.json": "org.ucpprint.print.types.checkout_line_item_response",
+    "order_line_item_response.json": "org.ucpprint.print.types.order_line_item_response",
+    "detail_variant.json": "org.ucpprint.print.types.detail_variant",
+    "detail_product.json": "org.ucpprint.print.types.detail_product",
+    "get_product_request.json": "org.ucpprint.print.types.get_product_request",
+    "get_product_response.json": "org.ucpprint.print.types.get_product_response",
 }
 
 
@@ -116,63 +184,54 @@ def _iter_dict_nodes(node):
                 yield child
 
 
-def _find_mixed_role_objects(node, path="$"):
+def _find_nested_role_fields(node, path="$"):
     violations = []
     if isinstance(node, dict):
-        wrapper = node.get("print_description")
-        if (
-            isinstance(wrapper, dict)
-            and "buyer_print_description" in wrapper
-            and "supplier_print_description" in wrapper
-        ):
-            violations.append(path)
+        if "print_description" in node:
+            print_description = node["print_description"]
+            if isinstance(print_description, dict):
+                for role_key in ("buyer_print_description", "supplier_print_description"):
+                    if role_key in print_description:
+                        violations.append(f"{path}.print_description.{role_key}")
         for key, value in node.items():
-            violations.extend(_find_mixed_role_objects(value, f"{path}.{key}"))
-    elif isinstance(node, list):
-        for index, value in enumerate(node):
-            violations.extend(_find_mixed_role_objects(value, f"{path}[{index}]"))
-    return violations
-
-
-def _find_direct_role_fields(node, path="$", inside_print_description=False):
-    violations = []
-    if isinstance(node, dict):
-        if not inside_print_description:
-            for role_key in ("buyer_print_description", "supplier_print_description"):
-                if role_key in node:
-                    violations.append(f"{path}.{role_key}")
-        for key, value in node.items():
-            if key == "print_description" and isinstance(value, dict):
-                child_inside_wrapper = True
-            else:
-                child_inside_wrapper = False
             violations.extend(
-                _find_direct_role_fields(
+                _find_nested_role_fields(
                     value,
                     f"{path}.{key}",
-                    inside_print_description=child_inside_wrapper,
                 )
             )
     elif isinstance(node, list):
         for index, value in enumerate(node):
             violations.extend(
-                _find_direct_role_fields(
-                    value,
-                    f"{path}[{index}]",
-                    inside_print_description=inside_print_description,
-                )
+                _find_nested_role_fields(value, f"{path}[{index}]")
             )
     return violations
 
 
 def _minimal_shopping_schema(uri: str):
-    return {
+    schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": uri,
         "description": "Local permissive stand-in for an official UCP Shopping schema in tests.",
         "type": "object",
         "additionalProperties": True,
     }
+    if uri == "https://ucp.dev/schemas/shopping/catalog_lookup.json":
+        schema["$defs"] = {
+            "detail_product": {
+                "type": "object",
+                "additionalProperties": True,
+            },
+            "get_product_request": {
+                "type": "object",
+                "additionalProperties": True,
+            },
+            "get_product_response": {
+                "type": "object",
+                "additionalProperties": True,
+            },
+        }
+    return schema
 
 
 def _parse_rfc3339_datetime(value: str):
@@ -190,6 +249,10 @@ class TestPrintExamples(unittest.TestCase):
         cls.example_docs = {
             path.name: _load_json(path) for path in sorted(EXAMPLES_DIR.glob("*.json"))
         }
+        ptpge_schema_url = "https://ptpge.org/v1/schemas/product-description/1.schema.json"
+        with urllib.request.urlopen(ptpge_schema_url, timeout=30) as response:
+            cls.ptpge_schema = json.loads(response.read().decode("utf-8"))
+        Draft202012Validator.check_schema(cls.ptpge_schema)
 
         resources = [
             (PRINT_SCHEMA_ID, Resource.from_contents(cls.schemas["print.json"])),
@@ -202,6 +265,57 @@ class TestPrintExamples(unittest.TestCase):
                 Resource.from_contents(cls.schemas["supplier_print_description.json"]),
             ),
             (UPLOAD_SCHEMA_ID, Resource.from_contents(cls.schemas["print_upload.json"])),
+            (
+                PRINT_DESCRIPTION_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["print_description.json"]),
+            ),
+            (PRODUCT_SCHEMA_ID, Resource.from_contents(cls.schemas["product.json"])),
+            (VARIANT_SCHEMA_ID, Resource.from_contents(cls.schemas["variant.json"])),
+            (ITEM_SCHEMA_ID, Resource.from_contents(cls.schemas["item.json"])),
+            (
+                CATALOG_SEARCH_RESPONSE_OVERLAY_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["catalog_search_response_overlay.json"]),
+            ),
+            (
+                CATALOG_LOOKUP_RESPONSE_OVERLAY_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["catalog_lookup_response_overlay.json"]),
+            ),
+            (
+                CART_LINE_ITEM_REQUEST_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["cart_line_item_request.json"]),
+            ),
+            (
+                CART_LINE_ITEM_RESPONSE_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["cart_line_item_response.json"]),
+            ),
+            (
+                CHECKOUT_LINE_ITEM_REQUEST_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["checkout_line_item_request.json"]),
+            ),
+            (
+                CHECKOUT_LINE_ITEM_RESPONSE_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["checkout_line_item_response.json"]),
+            ),
+            (
+                ORDER_LINE_ITEM_RESPONSE_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["order_line_item_response.json"]),
+            ),
+            (
+                DETAIL_VARIANT_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["detail_variant.json"]),
+            ),
+            (
+                DETAIL_PRODUCT_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["detail_product.json"]),
+            ),
+            (
+                GET_PRODUCT_REQUEST_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["get_product_request.json"]),
+            ),
+            (
+                GET_PRODUCT_RESPONSE_SCHEMA_ID,
+                Resource.from_contents(cls.schemas["get_product_response.json"]),
+            ),
         ]
         resources.extend(
             (uri, Resource.from_contents(_minimal_shopping_schema(uri)))
@@ -218,7 +332,7 @@ class TestPrintExamples(unittest.TestCase):
             details = [f"{error.json_path}: {error.message}" for error in errors]
             self.fail(f"{message}\n" + "\n".join(details))
 
-    def test_check_schema_for_all_four_schemas(self):
+    def test_check_schema_for_all_standalone_schemas(self):
         for schema_path in SCHEMA_PATHS:
             with self.subTest(schema=schema_path.name):
                 Draft202012Validator.check_schema(self.schemas[schema_path.name])
@@ -236,6 +350,22 @@ class TestPrintExamples(unittest.TestCase):
                     "https://org.ucpprint.print/schemas/print/print.json",
                 )
                 self.assertEqual(print_schema["name"], "org.ucpprint.print")
+                removed_defs = {
+                    "product",
+                    "variant",
+                    "item",
+                    "catalog_search_response_overlay",
+                    "catalog_lookup_response_overlay",
+                    "cart_line_item_request",
+                    "cart_line_item_response",
+                    "checkout_line_item_request",
+                    "checkout_line_item_response",
+                    "order_line_item_response",
+                }
+                self.assertTrue(
+                    removed_defs.isdisjoint(print_schema["$defs"]),
+                    f"{print_path} still contains standalone $defs",
+                )
                 for node in _iter_dict_nodes(print_schema):
                     if "$ref" in node and "schemas/shopping" in node["$ref"]:
                         self.assertTrue(
@@ -286,9 +416,9 @@ class TestPrintExamples(unittest.TestCase):
             },
         )
 
-    def test_examples_directory_contains_exactly_21_expected_files(self):
+    def test_examples_directory_contains_exactly_27_expected_files(self):
         actual_files = set(self.example_docs.keys())
-        self.assertEqual(len(actual_files), 21, "examples directory must contain exactly 21 JSON files")
+        self.assertEqual(len(actual_files), 27, "examples directory must contain exactly 27 JSON files")
         self.assertEqual(actual_files, EXPECTED_EXAMPLE_FILES)
 
     def test_examples_validate_against_print_operation_refs(self):
@@ -299,6 +429,81 @@ class TestPrintExamples(unittest.TestCase):
                     self.example_docs[filename],
                     f"{filename} did not validate against {ref}",
                 )
+
+    def test_get_product_detail_narrowing(self):
+        request = self.example_docs["ptpge_get_product_request.json"]
+        response = self.example_docs["ptpge_get_product_response.json"]
+
+        selected = request.get("selected")
+        self.assertIsInstance(selected, list)
+        self.assertEqual(
+            {(item.get("name"), item.get("id"), item.get("label")) for item in selected},
+            {
+                ("Format", "format-85x55", "85x55mm"),
+                ("Embossing", "embossing-yes", "Yes"),
+            },
+        )
+        self.assertEqual(request.get("preferences"), ["Format", "Embossing"])
+        request_buyer = request.get("print_description")
+        self.assertIsNotNone(request_buyer)
+
+        product = response.get("product")
+        self.assertIsInstance(product, dict)
+        self.assertIn("selected", product)
+        self.assertIn("options", product)
+        product_supplier = product.get("print_description")
+        self.assertIsNotNone(product_supplier)
+
+        variants = product.get("variants")
+        self.assertIsInstance(variants, list)
+        self.assertGreater(len(variants), 0)
+        for variant in variants:
+            variant_supplier = variant.get("print_description")
+            self.assertIsNotNone(variant_supplier)
+
+    def test_ptpge_print_products_validate_against_ptpge_schema(self):
+        ptpge_validator = Draft202012Validator(
+            self.ptpge_schema,
+            format_checker=FORMAT_CHECKER,
+        )
+
+        for filename in sorted(PTPGE_OPERATION_EXAMPLE_FILES):
+            with self.subTest(example=filename, mode="operation"):
+                document = self.example_docs[filename]
+                wrappers = []
+
+                def find_print_descriptions(node):
+                    if isinstance(node, dict):
+                        wrapper = node.get("print_description")
+                        if isinstance(wrapper, dict):
+                            wrappers.append(wrapper)
+                        for value in node.values():
+                            find_print_descriptions(value)
+                    elif isinstance(node, list):
+                        for value in node:
+                            find_print_descriptions(value)
+
+                find_print_descriptions(document)
+                matching = [
+                    wrapper["print_product"]
+                    for wrapper in wrappers
+                    if "print_product" in wrapper
+                ]
+                self.assertTrue(matching, f"{filename} must contain direct print_description")
+                for print_product in matching:
+                    errors = sorted(
+                        ptpge_validator.iter_errors(print_product),
+                        key=lambda error: error.json_path,
+                    )
+                    if errors:
+                        details = [
+                            f"{error.json_path}: {error.message}"
+                            for error in errors
+                        ]
+                        self.fail(
+                            f"{filename} print_product did not validate against "
+                            f"the PTPGE product-description schema\n" + "\n".join(details)
+                        )
 
     def test_response_examples_have_simulation_disclaimer_markers(self):
         terms_url = "https://org.ucpprint.print/legal/simulation-only"
@@ -414,50 +619,40 @@ class TestPrintExamples(unittest.TestCase):
 
         self.assertGreater(found_expires_at, 0, "at least one example should include expires_at")
 
-    def test_role_mutual_exclusivity_in_examples(self):
+    def test_direct_print_description_shape_and_role_schemas(self):
         for filename, document in self.example_docs.items():
             with self.subTest(example=filename):
-                violations = _find_mixed_role_objects(document)
+                nested_violations = _find_nested_role_fields(document)
                 self.assertEqual(
-                    violations,
+                    nested_violations,
                     [],
-                    f"{filename} contains mixed buyer/supplier role fields at: {violations}",
-                )
-
-    def test_print_description_wrapper_shape_and_role_schemas(self):
-        for filename, document in self.example_docs.items():
-            with self.subTest(example=filename):
-                direct_violations = _find_direct_role_fields(document)
-                self.assertEqual(
-                    direct_violations,
-                    [],
-                    f"{filename} contains direct buyer/supplier fields outside print_description: "
-                    f"{direct_violations}",
+                    f"{filename} contains nested buyer/supplier role keys in print_description: "
+                    f"{nested_violations}",
                 )
 
                 for node in _iter_dict_nodes(document):
-                    wrapper = node.get("print_description")
-                    if wrapper is None:
+                    print_description = node.get("print_description")
+                    if print_description is None:
                         continue
                     self.assertIsInstance(
-                        wrapper,
+                        print_description,
                         dict,
                         f"{filename} print_description must be an object",
                     )
-                    buyer = wrapper.get("buyer_print_description")
-                    supplier = wrapper.get("supplier_print_description")
-                    if buyer is not None:
-                        self._validate_with_ref(
-                            BUYER_SCHEMA_ID,
-                            buyer,
-                            f"{filename} contains invalid buyer_print_description",
-                        )
-                    if supplier is not None:
-                        self._validate_with_ref(
-                            SUPPLIER_SCHEMA_ID,
-                            supplier,
-                            f"{filename} contains invalid supplier_print_description",
-                        )
+                    buyer_errors = list(Draft202012Validator(
+                        {"$ref": BUYER_SCHEMA_ID},
+                        registry=self.registry,
+                        format_checker=FORMAT_CHECKER,
+                    ).iter_errors(print_description))
+                    supplier_errors = list(Draft202012Validator(
+                        {"$ref": SUPPLIER_SCHEMA_ID},
+                        registry=self.registry,
+                        format_checker=FORMAT_CHECKER,
+                    ).iter_errors(print_description))
+                    self.assertTrue(
+                        not buyer_errors or not supplier_errors,
+                        f"{filename} contains invalid direct print_description",
+                    )
 
     def test_print_upload_presence_and_shape(self):
         buyer_with_upload = 0
@@ -465,59 +660,40 @@ class TestPrintExamples(unittest.TestCase):
 
         for filename, document in self.example_docs.items():
             for node in _iter_dict_nodes(document):
-                wrapper = node.get("print_description")
-                if not isinstance(wrapper, dict):
+                print_description = node.get("print_description")
+                if not isinstance(print_description, dict):
                     continue
-                buyer = wrapper.get("buyer_print_description")
-                supplier = wrapper.get("supplier_print_description")
-
-                if isinstance(buyer, dict) and "print_upload" in buyer:
-                    buyer_with_upload += 1
+                if "print_upload" in print_description:
+                    if filename.endswith("_request.json"):
+                        buyer_with_upload += 1
+                    else:
+                        supplier_with_upload += 1
                     self.assertIsInstance(
-                        buyer["print_upload"],
+                        print_description["print_upload"],
                         list,
-                        f"{filename} buyer print_upload must be an array",
+                        f"{filename} print_upload must be an array",
                     )
                     self.assertGreater(
-                        len(buyer["print_upload"]),
+                        len(print_description["print_upload"]),
                         0,
-                        f"{filename} buyer print_upload must not be empty when present",
+                        f"{filename} print_upload must not be empty when present",
                     )
-                    for upload in buyer["print_upload"]:
+                    for upload in print_description["print_upload"]:
                         self._validate_with_ref(
                             UPLOAD_SCHEMA_ID,
                             upload,
-                            f"{filename} contains invalid buyer print_upload item",
-                        )
-
-                if isinstance(supplier, dict) and "print_upload" in supplier:
-                    supplier_with_upload += 1
-                    self.assertIsInstance(
-                        supplier["print_upload"],
-                        list,
-                        f"{filename} supplier print_upload must be an array",
-                    )
-                    self.assertGreater(
-                        len(supplier["print_upload"]),
-                        0,
-                        f"{filename} supplier print_upload must not be empty when present",
-                    )
-                    for upload in supplier["print_upload"]:
-                        self._validate_with_ref(
-                            UPLOAD_SCHEMA_ID,
-                            upload,
-                            f"{filename} contains invalid supplier print_upload item",
+                            f"{filename} contains invalid print_upload item",
                         )
 
         self.assertGreater(
             buyer_with_upload,
             0,
-            "at least one example must include buyer_print_description.print_upload",
+            "at least one example must include buyer print_description.print_upload",
         )
         self.assertGreater(
             supplier_with_upload,
             0,
-            "at least one example must include supplier_print_description.print_upload",
+            "at least one example must include supplier print_description.print_upload",
         )
 
     def test_rejection_and_business_card_markers(self):
@@ -527,12 +703,10 @@ class TestPrintExamples(unittest.TestCase):
         rejected_belated = self.example_docs["order_rejected_belated_cancellation_response.json"]
 
         request_schema_marker = (
-            business_card_request["line_items"][0]["item"]["print_description"]
-            ["buyer_print_description"]["schema"]
+            business_card_request["line_items"][0]["item"]["print_description"]["schema"]
         )
         response_schema_marker = (
-            business_card_response["line_items"][0]["item"]["print_description"]
-            ["supplier_print_description"]["schema"]
+            business_card_response["line_items"][0]["item"]["print_description"]["schema"]
         )
         self.assertIn("business-card", request_schema_marker)
         self.assertIn("business-card", response_schema_marker)
@@ -577,7 +751,7 @@ class TestPrintExamples(unittest.TestCase):
 
         line_item = document["line_items"][0]
         item = line_item["item"]
-        supplier = item["print_description"]["supplier_print_description"]
+        supplier = item["print_description"]
 
         self.assertEqual(line_item["status"], "processing")
         self.assertEqual(
@@ -635,7 +809,7 @@ class TestPrintExamples(unittest.TestCase):
         document = self.example_docs[filename]
 
         line_item = document["line_items"][0]
-        supplier = line_item["item"]["print_description"]["supplier_print_description"]
+        supplier = line_item["item"]["print_description"]
         print_product = supplier["print_product"]
 
         self.assertEqual(line_item["status"], "processing")
@@ -758,7 +932,7 @@ class TestPrintExamples(unittest.TestCase):
         self.assertEqual(modification["status"], "pending")
         self.assertEqual(modification["line_items"][0]["quantity"], 0)
 
-        supplier = change_line["item"]["print_description"]["supplier_print_description"]
+        supplier = change_line["item"]["print_description"]
         upload = supplier["print_upload"][0]
         issued_at = supplier["print_product"]["issued_at"]
         expires_delta = (
@@ -869,8 +1043,17 @@ class TestPrintExamples(unittest.TestCase):
         json_stems = {path.stem for path in EXAMPLES_DIR.glob("*.json")}
         markdown_stems = {path.stem for path in EXAMPLES_DIR.glob("*.md")}
 
-        self.assertEqual(len(json_stems), 21)
-        missing_markdown = json_stems - markdown_stems
+        self.assertEqual(len(json_stems), 27)
+        self.assertEqual(len(markdown_stems), 21)
+        ptpge_native_stems = {
+            "ptpge_business_card_checkout_request",
+            "ptpge_business_card_checkout_response",
+            "ptpge_brochure_checkout_request",
+            "ptpge_brochure_checkout_response",
+            "ptpge_get_product_request",
+            "ptpge_get_product_response",
+        }
+        missing_markdown = (json_stems - ptpge_native_stems) - markdown_stems
         orphan_markdown = markdown_stems - json_stems
 
         self.assertEqual(

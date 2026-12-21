@@ -12,25 +12,21 @@
           "id": "var-flyer-a5-170gsm",
           "sku": "FLYER-A5-170",
           "print_description": {
-            "supplier_print_description": {
-              "schema": "https://vendor.example.com/schemas/print/variant-spec/1.0",
-              "print_product": {
-                "paper": {
-                  "weight_gsm": 170,
-                  "finish": "silk"
-                }
+            "schema": "https://vendor.example.com/schemas/print/variant-spec/1.0",
+            "print_product": {
+              "paper": {
+                "weight_gsm": 170,
+                "finish": "silk"
               }
             }
           }
         }
       ],
       "print_description": {
-        "supplier_print_description": {
-          "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
-          "print_product": {
-            "ProductIntent": "Commercial",
-            "ColorIntent": "CMYK"
-          }
+        "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+        "print_product": {
+          "ProductIntent": "Commercial",
+          "ColorIntent": "CMYK"
         }
       }
     }

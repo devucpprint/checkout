@@ -27,22 +27,20 @@
         "id": "item-booklet-a4-130gsm",
         "title": "A4 Booklet 130gsm",
         "print_description": {
-          "supplier_print_description": {
-            "schema": "https://org.ucpprint.print/schemas/print/timing.json",
-            "print_product": {
-              "code": "modified_file_required_direct",
-              "issued_at": "2026-12-18T19:13:45Z"
-            },
-            "print_upload": [
-              {
-                "url": "https://uploads.example.com/print/order-5005/line-1/modified-artwork.pdf?signature=...",
-                "expires_at": "2026-12-18T19:28:45Z",
-                "product_part": "body",
-                "first_page": 0,
-                "last_page": 3
-              }
-            ]
-          }
+          "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+          "print_product": {
+            "code": "modified_file_required_direct",
+            "issued_at": "2026-12-18T19:13:45Z"
+          },
+          "print_upload": [
+            {
+              "url": "https://uploads.example.com/print/order-5005/line-1/modified-artwork.pdf?signature=...",
+              "expires_at": "2026-12-18T19:28:45Z",
+              "product_part": "body",
+              "first_page": 0,
+              "last_page": 3
+            }
+          ]
         }
       }
     }

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/product.json",
+  "name": "org.ucpprint.print.types.product",
+  "title": "Product",
+  "description": "Shopping product enriched with optional print descriptions.",
+  "allOf": [
+    {
+      "description": "Base UCP Shopping product schema.",
+      "$ref": "https://ucp.dev/schemas/shopping/types/product.json"
+    },
+    {
+      "description": "Print extension fields for a product object.",
+      "type": "object",
+      "properties": {
+        "print_description": {
+          "description": "Direct buyer or supplier print description attached to a product.",
+          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+        },
+        "variants": {
+          "description": "Optional product variants carrying print descriptions.",
+          "type": "array",
+          "items": {
+            "description": "One variant composition.",
+            "$ref": "https://org.ucpprint.print/schemas/print/types/variant.json"
+          }
+        },
+        "items": {
+          "description": "Optional product items carrying print descriptions.",
+          "type": "array",
+          "items": {
+            "description": "One item composition.",
+            "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+          }
+        }
+      }
+    }
+  ]
+}

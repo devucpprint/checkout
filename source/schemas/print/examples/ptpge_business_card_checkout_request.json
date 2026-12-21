@@ -1,0 +1,56 @@
+{
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 50,
+      "item": {
+        "id": "item-business-card-standard",
+        "title": "Standard Business Cards",
+        "print_description": {
+          "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+          "print_product": {
+            "configuration": {
+              "product": "https://ptpge.org/v1/ordering/products/business-cards",
+              "bindings": [
+                {
+                  "variable": "https://ptpge.org/v1/variables/configuration/format",
+                  "value": "https://ptpge.org/v1/printing/configurations/formats/finished-sheet-formats/85x55-mm"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/features/color-mode",
+                  "surface": "front",
+                  "value": "https://ptpge.org/v1/printing/features/colors/full-color"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/features/color-mode",
+                  "surface": "back",
+                  "value": "https://ptpge.org/v1/printing/features/colors/cmyk"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/substrate/substrate-type",
+                  "value": "https://ptpge.org/v1/printing/substrates/sheet-materials/paper"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/substrate/substrate-weight",
+                  "value": 350
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/order/quantity",
+                  "value": 50
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "context": {
+    "locale": "en-US",
+    "channel": "web",
+    "shipping_country": "US"
+  },
+  "buyer": {
+    "email": "buyer@example.com"
+  }
+}

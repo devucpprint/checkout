@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/cart_line_item_request.json",
+  "name": "org.ucpprint.print.types.cart_line_item_request",
+  "title": "Cart Line Item Request",
+  "description": "One cart request line item.",
+  "type": "object",
+  "properties": {
+    "item": {
+      "description": "Cart request item value with print extension.",
+      "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/order_line_item_response.json",
+  "name": "org.ucpprint.print.types.order_line_item_response",
+  "title": "Order Line Item Response",
+  "description": "One order response line item.",
+  "type": "object",
+  "properties": {
+    "item": {
+      "description": "Order response item value with print extension.",
+      "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+    }
+  },
+  "additionalProperties": true
+}

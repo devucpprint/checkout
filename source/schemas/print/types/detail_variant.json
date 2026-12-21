@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/detail_variant.json",
+  "name": "org.ucpprint.print.types.detail_variant",
+  "$comment": "Candidate print detail variant; composes official UCP Shopping variant narrowing data.",
+  "title": "Detail Variant",
+  "description": "A detail variant enriched with an optional print description.",
+  "allOf": [
+    {
+      "$ref": "https://ucp.dev/schemas/shopping/types/variant.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "print_description": {
+          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+        }
+      }
+    }
+  ]
+}

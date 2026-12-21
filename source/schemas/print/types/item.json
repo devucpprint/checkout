@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/item.json",
+  "name": "org.ucpprint.print.types.item",
+  "title": "Item",
+  "description": "Shopping item enriched with optional print descriptions.",
+  "allOf": [
+    {
+      "description": "Base UCP Shopping item schema.",
+      "$ref": "https://ucp.dev/schemas/shopping/types/item.json"
+    },
+    {
+      "description": "Print extension fields for an item object.",
+      "type": "object",
+      "properties": {
+        "print_description": {
+          "description": "Direct buyer or supplier print description attached to an item.",
+          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+        }
+      }
+    }
+  ]
+}

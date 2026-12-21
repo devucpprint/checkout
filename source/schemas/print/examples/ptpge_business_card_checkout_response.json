@@ -1,0 +1,99 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.checkout",
+    "version": "1.0"
+  },
+  "id": "checkout-ptpge-business-card-2001",
+  "status": "ready_for_complete",
+  "line_items": [
+    {
+      "id": "line-1",
+      "quantity": 50,
+      "item": {
+        "id": "item-business-card-standard",
+        "title": "Standard Business Cards",
+        "print_description": {
+          "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+          "print_product": {
+            "configuration": {
+              "product": "https://ptpge.org/v1/ordering/products/business-cards",
+              "bindings": [
+                {
+                  "variable": "https://ptpge.org/v1/variables/configuration/format",
+                  "value": "https://ptpge.org/v1/printing/configurations/formats/finished-sheet-formats/85x55-mm"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/features/color-mode",
+                  "surface": "front",
+                  "value": "https://ptpge.org/v1/printing/features/colors/full-color"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/features/color-mode",
+                  "surface": "back",
+                  "value": "https://ptpge.org/v1/printing/features/colors/cmyk"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/substrate/substrate-type",
+                  "value": "https://ptpge.org/v1/printing/substrates/sheet-materials/paper"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/substrate/substrate-weight",
+                  "value": 350
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/order/quantity",
+                  "value": 50
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "currency": "USD",
+  "totals": [
+    {
+      "type": "subtotal",
+      "amount": {
+        "signed": 1000
+      }
+    },
+    {
+      "type": "tax",
+      "amount": {
+        "signed": 0
+      }
+    },
+    {
+      "type": "total",
+      "amount": {
+        "signed": 1000
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "payment_url",
+      "title": "Payment Url",
+      "url": "https://checkout.example.com/pay/checkout-ptpge-business-card-2001"
+    },
+    {
+      "type": "self",
+      "title": "Self",
+      "url": "https://api.example.com/checkouts/checkout-ptpge-business-card-2001"
+    },
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "prod-business-cards",
+  "selected": [
+    {
+      "name": "Format",
+      "id": "format-85x55",
+      "label": "85x55mm"
+    },
+    {
+      "name": "Embossing",
+      "id": "embossing-yes",
+      "label": "Yes"
+    }
+  ],
+  "preferences": [
+    "Format",
+    "Embossing"
+  ],
+  "print_description": {
+    "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+    "print_product": {
+      "configuration": {
+        "product": "https://ptpge.org/v1/ordering/products/business-cards",
+        "bindings": [
+          {
+            "variable": "https://ptpge.org/v1/variables/configuration/format",
+            "value": "https://ptpge.org/v1/printing/configurations/formats/finished-sheet-formats/85x55-mm"
+          },
+          {
+            "variable": "https://ptpge.org/v1/variables/features/embossing",
+            "value": "https://ptpge.org/v1/printing/features/embossing/yes"
+          }
+        ]
+      }
+    }
+  },
+  "context": {
+    "locale": "en-GB",
+    "currency": "GBP",
+    "channel": "api"
+  }
+}

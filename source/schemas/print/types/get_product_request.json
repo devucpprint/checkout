@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/get_product_request.json",
+  "name": "org.ucpprint.print.types.get_product_request",
+  "$comment": "Candidate print overlay for the official UCP Shopping get-product request.",
+  "title": "Get Product Request",
+  "description": "Official get-product request composed with a print extension overlay.",
+  "allOf": [
+    {
+      "$ref": "https://ucp.dev/schemas/shopping/catalog_lookup.json#/$defs/get_product_request"
+    },
+    {
+      "type": "object",
+      "additionalProperties": true
+    }
+  ]
+}

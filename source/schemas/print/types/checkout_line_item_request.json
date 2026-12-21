@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://org.ucpprint.print/schemas/print/types/checkout_line_item_request.json",
+  "name": "org.ucpprint.print.types.checkout_line_item_request",
+  "title": "Checkout Line Item Request",
+  "description": "One checkout request line item.",
+  "type": "object",
+  "properties": {
+    "item": {
+      "description": "Checkout request item value with print extension.",
+      "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+    }
+  },
+  "additionalProperties": true
+}

@@ -28,19 +28,17 @@ This example reports print preflight issues and supplies a direct replacement up
     }
   ],
   "print_description": {
-    "supplier_print_description": {
-      "schema": "https://org.ucpprint.print/schemas/print/timing.json",
-      "print_product": {
-        "code": "modified_file_required_direct",
-        "issued_at": "2026-12-18T19:13:45Z"
-      },
-      "print_upload": [
-        {
-          "url": "https://uploads.example.com/print/order-5005/line-1/modified-artwork.pdf",
-          "expires_at": "2026-12-18T19:28:45Z"
-        }
-      ]
-    }
+    "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+    "print_product": {
+      "code": "modified_file_required_direct",
+      "issued_at": "2026-12-18T19:13:45Z"
+    },
+    "print_upload": [
+      {
+        "url": "https://uploads.example.com/print/order-5005/line-1/modified-artwork.pdf",
+        "expires_at": "2026-12-18T19:28:45Z"
+      }
+    ]
   }
 }
 ```

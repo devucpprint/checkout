@@ -1,0 +1,111 @@
+{
+  "ucp": {
+    "capability": "dev.ucp.shopping.catalog.lookup",
+    "version": "1.0"
+  },
+  "product": {
+    "id": "prod-business-cards",
+    "title": "Business Cards",
+    "description": "85x55mm premium business cards.",
+    "selected": [
+      {
+        "name": "Format",
+        "id": "format-85x55",
+        "label": "85x55mm"
+      },
+      {
+        "name": "Embossing",
+        "id": "embossing-yes",
+        "label": "Yes"
+      }
+    ],
+    "options": [
+      {
+        "name": "Format",
+        "values": [
+          {
+            "id": "format-85x55",
+            "label": "85x55mm"
+          }
+        ]
+      },
+      {
+        "name": "Embossing",
+        "values": [
+          {
+            "id": "embossing-yes",
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "print_description": {
+      "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+      "print_product": {
+        "configuration": {
+          "product": "https://ptpge.org/v1/ordering/products/business-cards",
+          "bindings": [
+            {
+              "variable": "https://ptpge.org/v1/variables/configuration/format",
+              "value": "https://ptpge.org/v1/printing/configurations/formats/finished-sheet-formats/85x55-mm"
+            },
+            {
+              "variable": "https://ptpge.org/v1/variables/features/embossing",
+              "value": "https://ptpge.org/v1/printing/features/embossing/yes"
+            }
+          ]
+        }
+      }
+    },
+    "variants": [
+      {
+        "id": "var-card-silk-embossed",
+        "title": "Silk 350gsm - Embossed",
+        "selected": [
+          {
+            "name": "Format",
+            "id": "format-85x55",
+            "label": "85x55mm"
+          },
+          {
+            "name": "Embossing",
+            "id": "embossing-yes",
+            "label": "Yes"
+          }
+        ],
+        "print_description": {
+          "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+          "print_product": {
+            "configuration": {
+              "product": "https://ptpge.org/v1/ordering/products/business-cards",
+              "bindings": [
+                {
+                  "variable": "https://ptpge.org/v1/variables/configuration/format",
+                  "value": "https://ptpge.org/v1/printing/configurations/formats/finished-sheet-formats/85x55-mm"
+                },
+                {
+                  "variable": "https://ptpge.org/v1/variables/features/embossing",
+                  "value": "https://ptpge.org/v1/printing/features/embossing/yes"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "links": [
+    {
+      "type": "terms_of_service",
+      "title": "Simulation Disclaimer - Not Legally Binding",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ],
+  "policies": [
+    {
+      "type": "org.ucpprint.print.policy.simulation",
+      "description": "All prices, availability, schedules, fulfillment options, order states, and acceptance responses are illustrative simulations. No offer, contract, warranty, or legally binding obligation is created; no payment or production commitment is made; and any reliance is at the user's sole risk.",
+      "url": "https://org.ucpprint.print/legal/simulation-only"
+    }
+  ]
+}

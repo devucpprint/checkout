@@ -21,19 +21,17 @@ This example changes requested supplier-proof approval into a replacement-file m
     }
   ],
   "print_description": {
-    "supplier_print_description": {
-      "schema": "https://org.ucpprint.print/schemas/print/timing.json",
-      "print_product": {
-        "code": "proof_change_requested",
-        "issued_at": "2026-12-18T19:30:00Z"
-      },
-      "print_upload": [
-        {
-          "url": "https://uploads.example.com/print/order-5006/line-1/modified-supplier-proof.pdf",
-          "expires_at": "2026-12-18T19:45:00Z"
-        }
-      ]
-    }
+    "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+    "print_product": {
+      "code": "proof_change_requested",
+      "issued_at": "2026-12-18T19:30:00Z"
+    },
+    "print_upload": [
+      {
+        "url": "https://uploads.example.com/print/order-5006/line-1/modified-supplier-proof.pdf",
+        "expires_at": "2026-12-18T19:45:00Z"
+      }
+    ]
   }
 }
 ```

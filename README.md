@@ -1,17 +1,14 @@
 # checkout
 A minimalistic print extension for the Universal Commerce Protocol (UCP), designed to enable print-specific transactions while remaining as small and compatible as possible.
 
-Print request/response example pairs:
+The print extension is candidate metadata: `org.ucpprint.print` is its active custom namespace and is separate from official UCP Shopping namespaces. It composes official UCP Shopping schemas under `ucp.dev` and may migrate to official UCP identifiers if adopted.
 
-- `catalog_search_request.json` / `catalog_search_response.json`
-- `catalog_lookup_request.json` / `catalog_lookup_response.json`
-- `cart_request.json` / `cart_response.json`
-- `checkout_request.json` / `checkout_response.json`
-- `business_card_checkout_request.json` / `business_card_checkout_response.json`
-- `order_request.json` / `order_response.json`
-- `order_rejected_direct_response.json` - Direct rejection response when preflight fails before supplier acceptance.
-- `order_rejected_belated_cancellation_response.json` - Belated cancellation response after supplier acceptance when preflight later fails.
+## Enabled transactions
 
-Validate print example payloads:
+- Catalog discovery flows covering search and lookup of print-capable products and variants.
+- Buyer and supplier print descriptions, including mutually exclusive configuration paths in the examples.
+- Cart and checkout with print intent, upload targets/files, page mappings, and supplier presigned upload handling.
+- UCP quantity increments with package/unit pricing behavior, including the business-card pricing example.
+- Order lifecycle coverage with supplier/buyer line-item state progression and direct preflight rejection via UCP line-linked messages.
+- Belated supplier cancellation represented as a completed line-item cancellation adjustment after initial acceptance.
 
-`python scripts/test_print_examples.py`
