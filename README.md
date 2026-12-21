@@ -1,13 +1,28 @@
 # Checkout
 
-The Checkout team is developing print-specific extensions to the [Universal Commerce Protocol (UCP)](https://ucp.dev/latest/specification/overview/) to support the requirements of print procurement.
+The Checkout team is developing print-specific extensions to the [Universal Commerce Protocol (UCP)](https://ucp.dev/latest/specification/overview/) to support the requirements of print procurement while remaining as simple and compatible with standard UCP as possible.
 
-The approach builds on existing UCP capabilities for payment, delivery, discounts, and order status while addressing four additional requirements:
+The print extension is being developed as a third-party extension to UCP under the `org.ucpprint.print` namespace, separate from the official UCP namespaces. It builds on and extends official UCP Shopping schemas published under ucp.dev. If adopted by the UCP governing body, the extension may transition to identifiers within the official UCP namespace (dev.ucp.*).
 
-- **Print file submission:** Uploading files required for production.
-- **Preflight and approval:** Supporting file validation, proofing, and print approval as distinct workflow steps.
-- **Production terms:** Communicating print-specific production conditions, such as quantity tolerances.
-- **Price confirmation:** Confirming the final price for the selected product configuration.
+The approach builds on existing UCP capabilities for payment, delivery, discounts, and order status while addressing the following non-exclusive list of additional requirements:
+
+- **Print file submission:** Uploading content files required for production, both during checkout and independently of checkout.
+
+- **Preflight and approval:** Supporting file validation (preflight) and print approval as distinct workflow steps, including the replacement of content files that fail preflight.
+
+- **Catalog discovery:** Supporting search and lookup of print-capable products and variants.
+
+- **Print product description references:** Supporting references to either buyer-defined or business-defined print product descriptions.
+
+- **Cart and checkout:** Supporting print intent, upload targets and files, page mappings, and business-provided presigned upload URLs.
+
+- **Quantity increments:** Supporting quantity increments and associated package and unit pricing behavior.
+
+- **Order lifecycle:** Supporting business and buyer line-item state progression and direct communication of preflight rejection through UCP line-linked messages.
+
+- **Business-initiated cancellation after order acceptance:** Representing a subsequent cancellation as a completed line-item cancellation adjustment, for example, when a print file that failed preflight is not replaced within the required timeframe.
+
+The initiative recommends using the schemas currently defined in the repository [../product ](https://github.com/devucpprint/product)to describe product definitions.
 
 For integration with production workflows, the initiative recommends using the CIP4 Exchange Job Definition Format (XJDF).
 
@@ -16,6 +31,10 @@ For integration with production workflows, the initiative recommends using the C
 Development and prototyping are in progress. Prototype implementations, draft schemas, and supporting resources are being developed in repository branches and are available for review, discussion, and feedback.
 
 These materials represent work in progress and are subject to change as the specifications and implementation requirements evolve.
+
+### Prototype implementations
+
+**Disclaimer:** The prototype implementations that are provided here are purely for illustrative purposes and not suitable for anything else but verifying the schemas and concepts provided here.
 
 ## Contributing
 
