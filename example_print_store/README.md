@@ -2,6 +2,8 @@
 
 Standalone demo print shop using only Python standard library and static HTML/CSS/JS.
 
+This a simple demonstration framework used to provide a proof of concept.
+
 ## Run
 
 ```bash

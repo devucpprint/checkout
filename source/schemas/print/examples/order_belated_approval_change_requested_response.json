@@ -27,7 +27,7 @@
         "id": "item-booklet-a4-130gsm",
         "title": "A4 Booklet 130gsm",
         "print_description": {
-          "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+          "schema": "https://org.ucpprint.print/schemas/examples/order_belated_approval_change_requested_response/print-description/1.0",
           "print_product": {
             "code": "proof_change_requested",
             "issued_at": "2026-12-18T19:30:00Z"

@@ -36,7 +36,7 @@
           "increment": 50
         },
         "print_description": {
-          "schema": "https://vendor.example.com/schemas/print/business-card-pricing/1.0",
+          "schema": "https://org.ucpprint.print/schemas/examples/business_card_checkout_response/print-description/1.0",
           "print_product": {
             "tier_rule": "base + floor((quantity - 50)/50)*100",
             "purchase_multiple": 50,

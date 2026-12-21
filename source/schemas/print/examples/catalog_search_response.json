@@ -12,21 +12,104 @@
           "id": "var-flyer-a5-170gsm",
           "sku": "FLYER-A5-170",
           "print_description": {
-            "schema": "https://vendor.example.com/schemas/print/variant-spec/1.0",
+            "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
             "print_product": {
-              "paper": {
-                "weight_gsm": 170,
-                "finish": "silk"
+              "ProductList": {
+                "Product": [
+                  {
+                    "ID": "a5-flyer",
+                    "DescriptiveName": "A5 Flyer - 170gsm",
+                    "ProductType": "Flyer",
+                    "IsRoot": true,
+                    "Intent": [
+                      {
+                        "Name": "LayoutIntent",
+                        "LayoutIntent": {
+                          "NamedDimensions": "A5"
+                        }
+                      },
+                      {
+                        "Name": "ColorIntent",
+                        "ColorIntent": {
+                          "SurfaceColor": [
+                            {
+                              "Surface": "Front",
+                              "ColorsUsed": [
+                                "C",
+                                "M",
+                                "Y",
+                                "K"
+                              ]
+                            },
+                            {
+                              "Surface": "Back",
+                              "ColorsUsed": [
+                                "C",
+                                "M",
+                                "Y",
+                                "K"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Name": "MediaIntent",
+                        "MediaIntent": {
+                          "MediaType": "Paper",
+                          "MediaTypeDetails": "170gsm",
+                          "Weight": 170
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
         }
       ],
       "print_description": {
-        "schema": "https://schemas.cip4.org/xjdf/2.2/xjdf.json",
+        "schema": "https://org.ucpprint.print/schemas/examples/catalog_search_response/print-description/1.0",
         "print_product": {
-          "ProductIntent": "Commercial",
-          "ColorIntent": "CMYK"
+          "ProductList": {
+            "Product": [
+              {
+                "IsRoot": true,
+                "Intent": [
+                  {
+                    "Name": "ProductionIntent",
+                    "ProductionIntent": {}
+                  },
+                  {
+                    "Name": "ColorIntent",
+                    "ColorIntent": {
+                      "SurfaceColor": [
+                        {
+                          "Surface": "Front",
+                          "ColorsUsed": [
+                            "C",
+                            "M",
+                            "Y",
+                            "K"
+                          ]
+                        },
+                        {
+                          "Surface": "Back",
+                          "ColorsUsed": [
+                            "C",
+                            "M",
+                            "Y",
+                            "K"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         }
       }
     }

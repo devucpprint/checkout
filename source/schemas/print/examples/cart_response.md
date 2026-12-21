@@ -14,10 +14,58 @@ This example supplies supplier-managed upload targets and print specifications t
       }
     ],
     "print_product": {
-      "Sides": "TwoSidedHeadToHead",
-      "Quantity": 500
+      "ProductList": {
+        "Product": [
+          {
+            "ID": "a5-flyer",
+            "DescriptiveName": "A5 Flyer - 170gsm",
+            "ProductType": "Flyer",
+            "IsRoot": true,
+            "Intent": [
+              {
+                "Name": "LayoutIntent",
+                "LayoutIntent": {
+                  "NamedDimensions": "A5"
+                }
+              },
+              {
+                "Name": "ColorIntent",
+                "ColorIntent": {
+                  "SurfaceColor": [
+                    {
+                      "Surface": "Front",
+                      "ColorsUsed": [
+                        "C",
+                        "M",
+                        "Y",
+                        "K"
+                      ]
+                    },
+                    {
+                      "Surface": "Back",
+                      "ColorsUsed": [
+                        "C",
+                        "M",
+                        "Y",
+                        "K"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "Name": "MediaIntent",
+                "MediaIntent": {
+                  "MediaType": "Paper",
+                  "MediaTypeDetails": "170gsm",
+                  "Weight": 170
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   }
-}
-```
+}\n```
 

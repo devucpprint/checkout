@@ -1,6 +1,7 @@
 import json
 import unittest
 import urllib.request
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -94,6 +95,11 @@ PTPGE_OPERATION_EXAMPLE_FILES = {
     "ptpge_get_product_request.json",
     "ptpge_get_product_response.json",
 }
+
+PTPGE_PRODUCT_DESCRIPTION_SCHEMA_ID = (
+    "https://ptpge.org/v1/schemas/product-description/1.schema.json"
+)
+XJDF_PRODUCT_DESCRIPTION_SCHEMA_ID = "https://schemas.cip4.org/xjdf/2.2/xjdf.json"
 
 EXAMPLE_TO_OPERATION_REF = {
     "business_card_checkout_request.json": f"{PRINT_SCHEMA_ID}#/$defs/checkout_request",
@@ -421,6 +427,62 @@ class TestPrintExamples(unittest.TestCase):
         self.assertEqual(len(actual_files), 27, "examples directory must contain exactly 27 JSON files")
         self.assertEqual(actual_files, EXPECTED_EXAMPLE_FILES)
 
+    def test_print_description_schema_ids_are_unique_per_example_file(self):
+        schema_owner = {}
+
+        for filename, document in self.example_docs.items():
+            file_schemas = set()
+            for node in _iter_dict_nodes(document):
+                print_description = node.get("print_description")
+                if not isinstance(print_description, dict):
+                    continue
+                schema = print_description.get("schema")
+                self.assertIsInstance(
+                    schema,
+                    str,
+                    f"{filename} print_description.schema must be a string",
+                )
+                file_schemas.add(schema)
+
+                parsed_schema = urllib.parse.urlsplit(schema)
+                base_schema = urllib.parse.urlunsplit(
+                    (parsed_schema.scheme, parsed_schema.netloc, parsed_schema.path, "", "")
+                )
+                if base_schema == PTPGE_PRODUCT_DESCRIPTION_SCHEMA_ID:
+                    self.assertEqual(
+                        parsed_schema.fragment,
+                        Path(filename).stem,
+                        f"{filename} PTPGE schema fragment must identify the example",
+                    )
+                elif base_schema == XJDF_PRODUCT_DESCRIPTION_SCHEMA_ID:
+                    continue
+                else:
+                    expected_schema = (
+                        "https://org.ucpprint.print/schemas/examples/"
+                        f"{Path(filename).stem}/print-description/1.0"
+                    )
+                    self.assertEqual(
+                        schema,
+                        expected_schema,
+                        f"{filename} has an unexpected print_description.schema",
+                    )
+
+            if XJDF_PRODUCT_DESCRIPTION_SCHEMA_ID not in file_schemas:
+                self.assertLessEqual(
+                    len(file_schemas),
+                    1,
+                    f"{filename} uses multiple print_description.schema IDs",
+                )
+            for schema in file_schemas:
+                if schema == XJDF_PRODUCT_DESCRIPTION_SCHEMA_ID:
+                    continue
+                previous_owner = schema_owner.setdefault(schema, filename)
+                self.assertEqual(
+                    previous_owner,
+                    filename,
+                    f"schema ID {schema} is duplicated by {previous_owner} and {filename}",
+                )
+
     def test_examples_validate_against_print_operation_refs(self):
         for filename, ref in EXAMPLE_TO_OPERATION_REF.items():
             with self.subTest(example=filename, ref=ref):
@@ -708,8 +770,8 @@ class TestPrintExamples(unittest.TestCase):
         response_schema_marker = (
             business_card_response["line_items"][0]["item"]["print_description"]["schema"]
         )
-        self.assertIn("business-card", request_schema_marker)
-        self.assertIn("business-card", response_schema_marker)
+        self.assertIn("business_card_checkout_request", request_schema_marker)
+        self.assertIn("business_card_checkout_response", response_schema_marker)
 
         direct_codes = {message.get("code") for message in rejected_direct.get("messages", [])}
         belated_codes = {message.get("code") for message in rejected_belated.get("messages", [])}

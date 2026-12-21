@@ -40,7 +40,7 @@
       }
     ],
     "print_description": {
-      "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+      "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json#ptpge_get_product_response",
       "print_product": {
         "configuration": {
           "product": "https://ptpge.org/v1/ordering/products/business-cards",
@@ -74,7 +74,7 @@
           }
         ],
         "print_description": {
-          "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json",
+          "schema": "https://ptpge.org/v1/schemas/product-description/1.schema.json#ptpge_get_product_response",
           "print_product": {
             "configuration": {
               "product": "https://ptpge.org/v1/ordering/products/business-cards",
