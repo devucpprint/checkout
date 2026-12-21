@@ -1,5 +1,9 @@
-<<<<<<< HEAD
+
+
 # checkout
+
+# <mark>*This branch is a stale prototype that is no longer actively persued*</mark>
+
 Developing print-specific extensions to the Universal Commerce Protocol (UCP) to support the requirements of print procurement.
 This is currently a strawman proposal; work is in progress, and the content is subject to change.
 
@@ -25,10 +29,8 @@ Standard UCP shopping/common references are pinned to `https://ucp.dev/2026-08-2
 - `types/quote_package.json`: cart/checkout quote package lifecycle state, RFQ linkage, offered options, selected option snapshot, and invalidation metadata.
 - `types/quote_request.json`: standalone RFQ request/response contract for immediate or delayed quoting, including line specs, polling/callback metadata, retries, and returned options.
 
-## Print demo server
 
-See [`server/README.md`](server/README.md) for running, Docker, Cloud Run deployment, and CI details (including schema-validation for print schemas).
-=======
+
 # Checkout
 
 The Checkout team is developing print-specific extensions to the [Universal Commerce Protocol (UCP)](https://ucp.dev/latest/specification/overview/) to support the requirements of print procurement.
@@ -68,4 +70,5 @@ See the [Contribution Guidelines](CONTRIBUTING.md) for more information on how t
 > Contributors should only submit materials that they have the authority to make available under such terms.
 >
 > Contributions may be subject to additional licensing and Contributor License Agreement requirements once these policies have been formally adopted.
->>>>>>> 2277c0f (Add Checkout README and contribution guidelines)
+>
+> > > > > > > 2277c0f (Add Checkout README and contribution guidelines)
