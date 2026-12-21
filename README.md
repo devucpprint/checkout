@@ -2,7 +2,7 @@
 
 The Checkout team is developing print-specific extensions to the [Universal Commerce Protocol (UCP)](https://ucp.dev/latest/specification/overview/) to support the requirements of print procurement while remaining as simple and compatible with standard UCP as possible.
 
-The print extension is candidate metadata: `org.ucpprint.print` is its active custom namespace and is separate from official UCP Shopping namespaces. It composes official UCP Shopping schemas under `ucp.dev` and may migrate to official UCP identifiers if adopted.
+The print extension is being developed as a third-party extension to UCP under the `org.ucpprint.print` namespace, separate from the official UCP namespaces. It builds on and extends official UCP Shopping schemas published under ucp.dev. If adopted by the UCP governing body, the extension may transition to identifiers within the official UCP namespace (dev.ucp.*).
 
 The approach builds on existing UCP capabilities for payment, delivery, discounts, and order status while addressing the following non-exclusive list of additional requirements:
 
