@@ -6,21 +6,21 @@ The print extension is being developed as a third-party extension to UCP under t
 
 The approach builds on existing UCP capabilities for payment, delivery, discounts, and order status while addressing the following non-exclusive list of additional requirements:
 
-- **Print file submission:** Uploading content files required for production, both during checkout as well as individually.
+- **Print file submission:** Uploading content files required for production, both during checkout and independently of checkout.
 
-- **Preflight and approval:** Supporting file validation (preflight) and print approval as distinct workflow steps. This includes replacement of faulty content files.
+- **Preflight and approval:** Supporting file validation (preflight) and print approval as distinct workflow steps, including the replacement of content files that fail preflight.
 
-- **Catalog discovery** flows covering search and lookup of print-capable products and variants.
+- **Catalog discovery:** Supporting search and lookup of print-capable products and variants.
 
-- **References to buyer and supplier print descriptions**, including mutually exclusive configuration paths in the examples.
+- **Print product description references:** Supporting references to either buyer-defined or business-defined print product descriptions.
 
-- **Cart and checkout** with print intent, upload targets/files, page mappings, and supplier presigned upload handling.
+- **Cart and checkout:** Supporting print intent, upload targets and files, page mappings, and business-provided presigned upload URLs.
 
-- **Quantity increments** with package/unit pricing behavior.
+- **Quantity increments:** Supporting quantity increments and associated package and unit pricing behavior.
 
-- **Order lifecycle coverage** with supplier/buyer line-item state progression and direct preflight rejection via UCP line-linked messages.
+- **Order lifecycle:** Supporting business and buyer line-item state progression and direct communication of preflight rejection through UCP line-linked messages.
 
-- **Belated supplier cancellation** represented as a completed line-item cancellation adjustment after initial acceptance, e.g. when a content file that failed preflight was not replaced in a timely manner.
+- **Business-initiated cancellation after order acceptance:** Representing a subsequent cancellation as a completed line-item cancellation adjustment, for example, when a print file that failed preflight is not replaced within the required timeframe.
 
 The initiative recommends using the schemas currently defined in the repository [../product ](https://github.com/devucpprint/product)to describe product definitions.
 
