@@ -1,10 +1,15 @@
 import json
 import uuid
+import sqlite3
+import threading
 from copy import deepcopy
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+from urllib.request import Request, urlopen
+
+from data.catalog_helper import build_mixed_catalog
 
 
 HOST = "127.0.0.1"
@@ -36,6 +41,45 @@ STATE = {
     "last_checkout": None,
     "last_order": None,
 }
+
+MERCHANT_INDEX = {}
+MERCHANT_LOCK = threading.Lock()
+MERCHANT_BOOTSTRAPPED = False
+MERCHANT_LAST_REINDEX = None
+MERCHANT_DB = BASE_DIR / "dispatcher.db"
+
+XJDF_SCHEMA = "https://schemas.cip4.org/xjdf/2.2/xjdf.json"
+PTPGE_SCHEMA = "https://ptpge.org/v1/schemas/product-description/1.schema.json"
+REUSE_SCHEMA = "https://example.local/schemas/print/item-spec/1.0"
+NOVEL_SCHEMA = "https://example.local/schemas/print/proprietary-novel/1.0"
+STICKER_PROPRIETARY_SCHEMA = "https://example.local/schemas/print/sticker/1.0"
+
+STORE_PROFILES = {
+    "xjdf-booklets": ("XJDF Booklets", "XJDF", XJDF_SCHEMA),
+    "xjdf-cards": ("XJDF Cards", "XJDF", XJDF_SCHEMA),
+    "xjdf-flyers": ("XJDF Flyers", "XJDF", XJDF_SCHEMA),
+    "xjdf-mixed": ("XJDF Mixed Print", "XJDF", XJDF_SCHEMA),
+    "ptpge-booklets": ("PTPGE Booklets", "PTPGE", PTPGE_SCHEMA),
+    "ptpge-cards": ("PTPGE Cards", "PTPGE", PTPGE_SCHEMA),
+    "ptpge-flyers": ("PTPGE Flyers", "PTPGE", PTPGE_SCHEMA),
+    "ptpge-mixed": ("PTPGE Mixed Print", "PTPGE", PTPGE_SCHEMA),
+    "proprietary-reuse": ("Proprietary Reuse", "Proprietary", REUSE_SCHEMA),
+    "proprietary-novel": ("Proprietary Novel", "Proprietary Novel", NOVEL_SCHEMA),
+    "stickers-xjdf": ("XJDF Stickers", "XJDF", XJDF_SCHEMA),
+    "stickers-ptpge": ("PTPGE Stickers", "PTPGE", PTPGE_SCHEMA),
+    "stickers-proprietary": ("Proprietary Stickers", "Proprietary", STICKER_PROPRIETARY_SCHEMA),
+}
+
+STORE_CONFIG = {}
+for _store_name, _store_profile in STORE_PROFILES.items():
+    _display_name, _intent_format, _print_schema = _store_profile
+    STORE_CONFIG[_store_name] = {
+        "name": _display_name,
+        "intent_format": _intent_format,
+        "print_schema": _print_schema,
+        "discovery_endpoint": f"http://127.0.0.1:{PORT}/{_store_name}/.well-known/ucp",
+        "catalog_endpoint": f"http://127.0.0.1:{PORT}/api/{_store_name}/catalog/search",
+    }
 
 
 def load_json(path: Path):
@@ -122,6 +166,371 @@ def normalize_query(query):
 
 def catalog_products_for_response(products):
     return deepcopy(products)
+
+
+def store_product_catalog(store):
+    name, intent_format, schema = STORE_PROFILES[store]
+    if store in {"xjdf-mixed", "ptpge-mixed"}:
+        return build_mixed_catalog(store, intent_format, schema)
+    kind = store.split("-", 1)[1] if "-" in store else "mixed"
+    if store == "stickers-xjdf":
+        kinds = [
+            ("Circle Spot-Color Vinyl Sticker", {"shape": "circle", "color_effect": "spot-color", "material": "vinyl"}, "permanent", 25),
+            ("Square Metallic Transparent Sticker", {"shape": "square", "color_effect": "metallic", "material": "transparent"}, "permanent", 50),
+            ("Die-Cut Fluorescent Removable Sticker", {"shape": "die-cut", "color_effect": "fluorescent", "material": "removable paper"}, "removable", 25),
+        ]
+    elif store == "stickers-ptpge":
+        kinds = [
+            ("Rounded-Rectangle Matte Polypropylene Sticker", {"shape": "rounded-rectangle", "color_effect": "matte", "material": "polypropylene"}, "permanent", 25),
+            ("Oval Gloss Clear-PET Sticker", {"shape": "oval", "color_effect": "gloss", "material": "clear PET"}, "permanent", 50),
+            ("Die-Cut Holographic Recycled-Paper Sticker", {"shape": "die-cut", "color_effect": "holographic", "material": "recycled paper"}, "removable", 25),
+        ]
+    elif store == "stickers-proprietary":
+        kinds = [
+            ("Heart Foil Vinyl Sticker", {"shape": "heart", "color_effect": "foil", "material": "vinyl"}, "permanent", 25),
+            ("Arch Glow-in-the-Dark Fabric Sticker", {"shape": "arch", "color_effect": "glow-in-the-dark", "material": "fabric"}, "removable", 50),
+            ("Star Color-Changing Kraft Sticker", {"shape": "star", "color_effect": "color-changing", "material": "kraft"}, "permanent", 25),
+        ]
+    elif store == "proprietary-reuse":
+        kinds = [
+            ("Reusable Card Specification", {"front_back": True, "safe_margin_mm": 4}),
+            ("Reusable Flyer Specification", {"front_back": False, "safe_margin_mm": 3}),
+        ]
+    elif store == "proprietary-novel":
+        kinds = [
+            ("Novel Premium Card", {"stock": "Silk 350gsm", "embossing": True, "bleed_mm": 3, "color_mode": "CMYK", "quantity": 250}),
+            ("Novel Embossed Booklet", {"stock": "Uncoated 200gsm", "embossing": True, "bleed_mm": 3, "color_mode": "CMYK", "quantity": 100}),
+        ]
+    else:
+        if kind == "cards":
+            kinds = [
+                ("Standard Business Cards", {"product_type": "cards", "size": "85x55mm", "stock": "350gsm silk"}),
+                ("Embossed Business Cards", {"product_type": "cards", "size": "85x55mm", "stock": "350gsm silk", "embossing": True}),
+            ]
+        elif kind == "booklets":
+            kinds = [
+                ("Saddle-Stitch Booklet", {"product_type": "booklet", "binding": "saddle_stitch", "pages": 24}),
+                ("Perfect-Bound Booklet", {"product_type": "booklet", "binding": "perfect_bound", "pages": 48}),
+            ]
+        elif kind == "flyers":
+            kinds = [
+                ("A5 Flyers", {"product_type": "flyer", "size": "A5", "stock": "170gsm gloss"}),
+                ("A6 Flyers", {"product_type": "flyer", "size": "A6", "stock": "150gsm silk"}),
+            ]
+        else:
+            kinds = [
+                ("Mixed Cards", {"product_type": "cards", "size": "85x55mm"}),
+                ("Mixed Flyers", {"product_type": "flyer", "size": "A5"}),
+                ("Mixed Booklets", {"product_type": "booklet", "binding": "saddle_stitch", "pages": 24}),
+            ]
+
+    products = []
+    is_sticker_store = store in {"stickers-xjdf", "stickers-ptpge", "stickers-proprietary"}
+    for index, kind_entry in enumerate(kinds, start=1):
+        if is_sticker_store:
+            title, print_product, adhesive, increment = kind_entry
+            if store == "stickers-proprietary":
+                print_product = {
+                    **deepcopy(print_product),
+                    "adhesive": adhesive,
+                    "quantity": increment,
+                    "unit": "stickers",
+                }
+            else:
+                print_product = deepcopy(print_product)
+            product_id = f"{store}-sticker-{index}"
+            variant_id = f"{store}-variant-{index}"
+            item_id = f"{store}-item-{print_product['shape']}"
+            description = {"schema": schema, "print_product": deepcopy(print_product)}
+            products.append({
+                "id": product_id,
+                "name": title,
+                "description": f"Self-adhesive sticker: {print_product['shape']}, {print_product['color_effect']}, {print_product['material']}.",
+                "intent_format": intent_format,
+                "print_description": deepcopy(description),
+                "variants": [{
+                    "id": variant_id,
+                    "sku": f"{store.upper()}-{index:03d}",
+                    "name": f"{title} variant",
+                    "unit_price": 10.0 + index * 5,
+                    "quantity_unit": {
+                        "unit": "C62",
+                        "scale": 0,
+                        "display_text": "stickers",
+                        "increment": increment,
+                    },
+                    "print_description": deepcopy(description),
+                    "items": [{
+                        "id": item_id,
+                        "name": title,
+                        "print_description": deepcopy(description),
+                    }],
+                }],
+            })
+        else:
+            title, print_product = kind_entry
+            product_id = f"{store}-prod-{index}"
+            description = {"schema": schema, "print_product": deepcopy(print_product)}
+            products.append({
+                "id": product_id,
+                "name": title,
+                "description": f"{name} {intent_format} print product.",
+                "intent_format": intent_format,
+                "print_description": deepcopy(description),
+                "variants": [{
+                    "id": f"{product_id}-default",
+                    "sku": f"{store.upper()}-{index:03d}",
+                    "name": f"{title} Default",
+                    "unit_price": 10.0 + index * 5,
+                    "print_description": deepcopy(description),
+                }],
+            })
+    return products
+
+
+def store_profile(store):
+    name, intent_format, schema = STORE_PROFILES[store]
+    base_url = f"http://127.0.0.1:{PORT}"
+    profile = deepcopy(PROFILE_DATA)
+    profile["ucp"]["services"]["dev.ucp.shopping"][0]["endpoint"] = f"{base_url}/api/{store}"
+    profile["ucp"]["capabilities"]["org.ucpprint.print"][0]["spec"] = f"{base_url}/{store}"
+    profile["ucp"]["capabilities"]["org.ucpprint.print"][0]["schema"] = f"{base_url}/schemas/print/print.json"
+    profile["ucp"]["capabilities"]["org.ucpprint.print"][0]["store"] = {
+        "name": name,
+        "intent_format": intent_format,
+        "print_description_schema": schema,
+        "catalog": f"{base_url}/api/{store}/catalog/search",
+        "catalog_endpoint": STORE_CONFIG[store]["catalog_endpoint"],
+        "discovery_endpoint": STORE_CONFIG[store]["discovery_endpoint"],
+    }
+    return profile
+
+
+def _local_http_json(url, method="GET", payload=None, timeout=5):
+    data = None
+    headers = {"Accept": "application/json"}
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    request = Request(url, data=data, headers=headers, method=method)
+    with urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _flatten_index_text(value):
+    if isinstance(value, dict):
+        return " ".join(_flatten_index_text(v) for v in value.values())
+    if isinstance(value, list):
+        return " ".join(_flatten_index_text(v) for v in value)
+    return str(value or "")
+
+
+def persist_merchant_index():
+    try:
+        with sqlite3.connect(MERCHANT_DB) as connection:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS merchant_entries (
+                    store TEXT PRIMARY KEY,
+                    profile_json TEXT NOT NULL,
+                    products_json TEXT NOT NOT NULL,
+                    reindexed_at TEXT NOT NULL
+                )
+            """.replace("TEXT NOT NOT NULL", "TEXT NOT NULL"))
+            connection.executemany(
+                "INSERT OR REPLACE INTO merchant_entries(store, profile_json, products_json, reindexed_at) "
+                "VALUES (?, ?, ?, ?)",
+                [
+                    (
+                        store,
+                        json.dumps(entry["profile"]),
+                        json.dumps(entry["products"]),
+                        entry["reindexed_at"],
+                    )
+                    for store, entry in MERCHANT_INDEX.items()
+                ],
+            )
+    except sqlite3.Error as error:
+        print(f"Dispatcher SQLite persistence unavailable: {error}")
+
+
+def bootstrap_merchant_index(force=False):
+    global MERCHANT_BOOTSTRAPPED, MERCHANT_LAST_REINDEX
+    if MERCHANT_BOOTSTRAPPED and not force:
+        return
+    with MERCHANT_LOCK:
+        if MERCHANT_BOOTSTRAPPED and not force:
+            return
+        reindexed_at = utc_now_iso()
+        for store, config in STORE_CONFIG.items():
+            try:
+                profile = _local_http_json(config["discovery_endpoint"])
+                catalog_url = f"{config['catalog_endpoint']}?query="
+                catalog = _local_http_json(catalog_url)
+                products = catalog.get("products", []) if isinstance(catalog, dict) else []
+                normalized_products = []
+                for product in products:
+                    variants = product.get("variants") or []
+                    normalized = deepcopy(product)
+                    normalized["intent_format"] = product.get(
+                        "intent_format",
+                        profile.get("ucp", {}).get("capabilities", {}).get(
+                            "org.ucpprint.print", [{}]
+                        )[0].get("store", {}).get("intent_format", config["intent_format"]),
+                    )
+                    normalized["print_description"] = product.get("print_description") or {}
+                    normalized["_index_text"] = _flatten_index_text(normalized)
+                    normalized["_store"] = store
+                    for variant in variants:
+                        variant["_index_text"] = _flatten_index_text(variant)
+                        variant.setdefault("print_description", normalized["print_description"])
+                        if "available" not in variant:
+                            variant["available"] = True
+                    normalized["_variant_count"] = len(variants)
+                    normalized_products.append(normalized)
+                MERCHANT_INDEX[store] = {
+                    "profile": profile,
+                    "products": normalized_products,
+                    "reindexed_at": reindexed_at,
+                    "config": deepcopy(config),
+                    "discovery_status": "ok",
+                }
+            except Exception as error:
+                MERCHANT_INDEX[store] = {
+                    "profile": {},
+                    "products": [],
+                    "reindexed_at": reindexed_at,
+                    "config": deepcopy(config),
+                    "discovery_status": f"error: {error}",
+                }
+        MERCHANT_BOOTSTRAPPED = True
+        MERCHANT_LAST_REINDEX = reindexed_at
+        persist_merchant_index()
+
+
+def merchant_profile():
+    bootstrap_merchant_index()
+    return {
+        "name": "UCP Print Merchant Dispatcher",
+        "type": "merchant_index",
+        "endpoint": f"http://127.0.0.1:{PORT}/dispatcher",
+        "search": f"http://127.0.0.1:{PORT}/dispatcher/search",
+        "products": f"http://127.0.0.1:{PORT}/dispatcher/products",
+        "reindex": f"http://127.0.0.1:{PORT}/dispatcher/reindex",
+        "stores": f"http://127.0.0.1:{PORT}/dispatcher/stores",
+        "delegate": f"http://127.0.0.1:{PORT}/dispatcher/delegate",
+        "ranking": {
+            "weights": {
+                "query_relevance": 0.50,
+                "intent_match": 0.20,
+                "stock_availability": 0.15,
+                "variant_count": 0.10,
+                "profile_freshness": 0.05,
+            },
+            "formula": "score = 0.50*query_relevance + 0.20*intent_match + 0.15*stock_availability + 0.10*variant_count + 0.05*profile_freshness",
+        },
+        "agent_instructions": "AI agents should query GET or POST /dispatcher/search before querying an individual store.",
+        "store_count": len(MERCHANT_INDEX),
+        "stores": [
+            {
+                "store": store,
+                "name": entry["config"]["name"],
+                "discovery_endpoint": entry["config"]["discovery_endpoint"],
+                "catalog_endpoint": entry["config"]["catalog_endpoint"],
+                "intent_format": entry["config"]["intent_format"],
+                "print_schema": entry["config"]["print_schema"],
+            }
+            for store, entry in MERCHANT_INDEX.items()
+        ],
+        "last_reindexed_at": MERCHANT_LAST_REINDEX,
+    }
+
+
+def merchant_search(query="", intent_format="", limit=20):
+    bootstrap_merchant_index()
+    query = normalize_query(query)
+    intent_format = intent_format.strip().lower() if intent_format else ""
+    try:
+        limit = max(1, min(int(limit), 100))
+    except (TypeError, ValueError):
+        limit = 20
+    query_tokens = set(query.replace("-", " ").split())
+    results = []
+    now = datetime.now(timezone.utc)
+    for store, entry in MERCHANT_INDEX.items():
+        config = entry["config"]
+        for product in entry["products"]:
+            text = normalize_query(product["_index_text"])
+            text_tokens = set(text.replace("-", " ").split())
+            if query_tokens:
+                overlap = len(query_tokens & text_tokens)
+                relevance = overlap / len(query_tokens)
+                if query and (query in text):
+                    relevance = max(relevance, 1.0)
+            else:
+                relevance = 1.0
+
+            product_intent = normalize_query(product.get("intent_format", config["intent_format"]))
+            intent_match = 1.0 if not intent_format or intent_format == product_intent.lower() else (
+                0.5 if intent_format in product_intent or product_intent in intent_format else 0.0
+            )
+
+            variants = product.get("variants") or []
+            available_count = sum(1 for variant in variants if variant.get("available", True) is not False)
+            availability = available_count / len(variants) if variants else 0.0
+            variant_count = min(len(variants) / 10.0, 1.0)
+
+            try:
+                reindexed = datetime.fromisoformat(entry["reindexed_at"].replace("Z", "+00:00"))
+                age_seconds = max(0.0, (now - reindexed).total_seconds())
+            except Exception:
+                age_seconds = 86400.0
+            freshness = max(0.0, 1.0 - (age_seconds / (7 * 86400)))
+
+            score = (
+                0.50 * relevance
+                + 0.20 * intent_match
+                + 0.15 * availability
+                + 0.10 * variant_count
+                + 0.05 * freshness
+            )
+            reasons = [
+                f"query_relevance={relevance:.3f} (50%)",
+                f"intent_match={intent_match:.3f} (20%)",
+                f"stock_availability={availability:.3f} (15%)",
+                f"variant_count={variant_count:.3f} ({len(variants)} variants, 10%)",
+                f"profile_freshness={freshness:.3f} (5%)",
+            ]
+            results.append({
+                "store": store,
+                "product_id": product["id"],
+                "name": product.get("name"),
+                "intent_format": product.get("intent_format", config["intent_format"]),
+                "print_description": product.get("print_description"),
+                "score": round(score, 6),
+                "score_percent": round(score * 100, 3),
+                "components": {
+                    "query_relevance": round(relevance, 6),
+                    "intent_match": round(intent_match, 6),
+                    "stock_availability": round(availability, 6),
+                    "variant_count": round(variant_count, 6),
+                    "profile_freshness": round(freshness, 6),
+                },
+                "reasons": reasons,
+                "variant_count": len(variants),
+                "capabilities": {
+                    "catalog_lookup": f"http://127.0.0.1:{PORT}/api/{store}/catalog/lookup",
+                    "cart": f"http://127.0.0.1:{PORT}/api/{store}/cart",
+                    "checkout": f"http://127.0.0.1:{PORT}/api/{store}/checkout",
+                },
+            })
+    results.sort(key=lambda item: (-item["score"], item["store"], item["product_id"]))
+    return {
+        "query": query,
+        "intent_format": intent_format or None,
+        "count": len(results[:limit]),
+        "ranking_formula": "0.50*query_relevance + 0.20*intent_match + 0.15*stock_availability + 0.10*variant_count + 0.05*profile_freshness",
+        "products": results[:limit],
+    }
 
 
 def filter_products(query):
@@ -551,6 +960,89 @@ class PrintStoreHandler(BaseHTTPRequestHandler):
         if parsed.path == "/.well-known/ucp":
             return send_json(self, PROFILE_DATA)
 
+        if parsed.path == "/dispatcher/" or parsed.path == "/dispatcher":
+            bootstrap_merchant_index()
+            body = """<!doctype html>
+<html><head><meta charset="utf-8"><title>UCP Merchant Dispatcher</title></head>
+<body><main><h1>UCP Print Merchant Dispatcher</h1>
+<p>AI agents should call <code>GET /dispatcher/search</code> or <code>POST /dispatcher/search</code> first.</p>
+<ul>
+<li><a href="/dispatcher/profile">Profile</a></li>
+<li><a href="/dispatcher/stores">Stores</a></li>
+<li><a href="/dispatcher/products?query=sticker">Example products</a></li>
+</ul></main></body></html>""".encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if parsed.path == "/dispatcher/profile":
+            return send_json(self, merchant_profile())
+        if parsed.path == "/dispatcher/stores":
+            bootstrap_merchant_index()
+            stores = []
+            for store, entry in MERCHANT_INDEX.items():
+                stores.append({
+                    "store": store,
+                    "name": entry["config"]["name"],
+                    "discovery_status": entry["discovery_status"],
+                    "discovery_endpoint": entry["config"]["discovery_endpoint"],
+                    "catalog_endpoint": entry["config"]["catalog_endpoint"],
+                    "intent_format": entry["config"]["intent_format"],
+                    "print_schema": entry["config"]["print_schema"],
+                    "product_count": len(entry["products"]),
+                    "reindexed_at": entry["reindexed_at"],
+                })
+            return send_json(self, {"count": len(stores), "stores": stores})
+        if parsed.path == "/dispatcher/products":
+            params = parse_qs(parsed.query)
+            query = params.get("query", [""])[0]
+            intent_format = params.get("intent_format", [""])[0]
+            limit = params.get("limit", ["20"])[0]
+            return send_json(self, merchant_search(query, intent_format, limit))
+        if parsed.path == "/dispatcher/search":
+            params = parse_qs(parsed.query)
+            query = params.get("query", [""])[0]
+            intent_format = params.get("intent_format", [""])[0]
+            limit = params.get("limit", ["20"])[0]
+            return send_json(self, merchant_search(query, intent_format, limit))
+
+        for store in STORE_PROFILES:
+            if parsed.path in (f"/{store}", f"/{store}/"):
+                name, intent_format, schema = STORE_PROFILES[store]
+                html = f"""<!doctype html>
+<html><head><meta charset="utf-8"><title>{name}</title></head>
+<body><main><h1>{name}</h1><p>Intent format: {intent_format}</p>
+<p>Print description schema: <code>{schema}</code></p>
+<p><a href="/{store}/.well-known/ucp">UCP profile</a></p>
+<p><a href="/api/{store}/catalog/search?query=">Catalog search</a></p>
+</main></body></html>"""
+                body = html.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if parsed.path == f"/{store}/.well-known/ucp":
+                return send_json(self, store_profile(store))
+
+        store_match = next((s for s in STORE_PROFILES if parsed.path.startswith(f"/api/{s}/")), None)
+        if store_match:
+            if parsed.path == f"/api/{store_match}/catalog/search":
+                query = normalize_query(parse_qs(parsed.query).get("query", [""])[0])
+                products = store_product_catalog(store_match)
+                if query:
+                    products = [
+                        p for p in products
+                        if query in p["name"].lower()
+                        or query in p["description"].lower()
+                        or query in json.dumps(p["print_description"]).lower()
+                        or any(query in json.dumps(v["print_description"]).lower() for v in p["variants"])
+                    ]
+                return send_json(self, {**base_ucp("dev.ucp.shopping.catalog.search"), "products": products})
+
         if parsed.path == "/api/catalog/search":
             query = parse_qs(parsed.query).get("query", [""])[0]
             products = catalog_products_for_response(filter_products(query))
@@ -579,6 +1071,83 @@ class PrintStoreHandler(BaseHTTPRequestHandler):
             payload = parse_body(self)
         except json.JSONDecodeError:
             return send_json(self, {"error": "Invalid JSON payload"}, status=400)
+
+        if parsed.path == "/dispatcher/search":
+            return send_json(self, merchant_search(
+                payload.get("query", ""),
+                payload.get("intent_format", ""),
+                payload.get("limit", 20),
+            ))
+
+        if parsed.path == "/dispatcher/reindex":
+            bootstrap_merchant_index(force=True)
+            return send_json(self, {
+                "status": "ok",
+                "reindexed_at": MERCHANT_LAST_REINDEX,
+                "store_count": len(MERCHANT_INDEX),
+                "product_count": sum(len(entry["products"]) for entry in MERCHANT_INDEX.values()),
+            })
+
+        if parsed.path == "/dispatcher/delegate":
+            store = payload.get("store")
+            action = (payload.get("action") or "catalog_lookup").strip().lower()
+            payload_body = payload.get("payload") or {}
+            if store not in STORE_CONFIG:
+                return send_json(self, {"error": "Unknown store", "available_stores": sorted(STORE_CONFIG)}, status=404)
+            config = STORE_CONFIG[store]
+            action_routes = {
+                "catalog_lookup": f"http://127.0.0.1:{PORT}/api/{store}/catalog/lookup",
+                "lookup": f"http://127.0.0.1:{PORT}/api/{store}/catalog/lookup",
+                "cart": f"http://127.0.0.1:{PORT}/api/{store}/cart",
+                "checkout": f"http://127.0.0.1:{PORT}/api/{store}/checkout",
+                "checkout_complete": f"http://127.0.0.1:{PORT}/api/{store}/checkout/complete",
+            }
+            if action not in action_routes:
+                return send_json(self, {
+                    "status": "redirect",
+                    "redirect_url": f"http://127.0.0.1:{PORT}/{store}",
+                    "capability_endpoint": config["catalog_endpoint"],
+                    "supported_actions": sorted(action_routes),
+                })
+            route = action_routes[action]
+            if action in {"catalog_lookup", "lookup"}:
+                ids = payload.get("product_id")
+                if ids:
+                    payload_body = {"ids": [ids]}
+            try:
+                proxied = _local_http_json(route, method="POST", payload=payload_body)
+                return send_json(self, {
+                    "status": "proxied",
+                    "store": store,
+                    "action": action,
+                    "capability_endpoint": route,
+                    "response": proxied,
+                })
+            except Exception as error:
+                return send_json(self, {
+                    "status": "delegation_error",
+                    "store": store,
+                    "action": action,
+                    "redirect_url": f"http://127.0.0.1:{PORT}/{store}",
+                    "capability_endpoint": route,
+                    "error": str(error),
+                }, status=502)
+
+        store_match = next((s for s in STORE_PROFILES if parsed.path.startswith(f"/api/{s}/")), None)
+        if store_match:
+            if parsed.path == f"/api/{store_match}/catalog/lookup":
+                ids = payload.get("ids") or payload.get("product_ids") or []
+                if not isinstance(ids, list):
+                    return send_json(self, {"error": "ids must be an array"}, status=400)
+                products = [p for p in store_product_catalog(store_match) if p["id"] in ids]
+                return send_json(self, {**base_ucp("dev.ucp.shopping.catalog.lookup"), "products": products})
+            if parsed.path == f"/api/{store_match}/cart":
+                return send_json(self, {**base_ucp("dev.ucp.shopping.cart"), "id": f"cart-{uuid.uuid4()}", "store": store_match, "line_items": payload.get("line_items", [])})
+            if parsed.path == f"/api/{store_match}/checkout":
+                checkout_id = f"checkout-{uuid.uuid4()}"
+                return send_json(self, {**base_ucp("dev.ucp.shopping.checkout"), "id": checkout_id, "store": store_match, "line_items": payload.get("line_items", [])})
+            if parsed.path == f"/api/{store_match}/checkout/complete":
+                return send_json(self, {**base_ucp("dev.ucp.shopping.order"), "id": f"order-{uuid.uuid4()}", "store": store_match, "status": "accepted", "checkout": payload})
 
         if parsed.path == "/api/catalog/lookup":
             ids = payload.get("ids") or payload.get("product_ids") or []

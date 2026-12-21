@@ -1,7 +1,33 @@
 {
+  "dispatcher": {
+    "name": "UCP Print Merchant Dispatcher",
+    "endpoint": "http://127.0.0.1:8765/dispatcher",
+    "profile": "http://127.0.0.1:8765/dispatcher/profile",
+    "search": "http://127.0.0.1:8765/dispatcher/search",
+    "products": "http://127.0.0.1:8765/dispatcher/products",
+    "reindex": "http://127.0.0.1:8765/dispatcher/reindex",
+    "stores": "http://127.0.0.1:8765/dispatcher/stores",
+    "delegate": "http://127.0.0.1:8765/dispatcher/delegate",
+    "agent_instruction": "AI agents should query /dispatcher/search before querying an individual store"
+  },
   "ucp": {
     "version": "2026-08-25",
     "status": "success",
+    "stores": [
+      "http://127.0.0.1:8765/xjdf-booklets",
+      "http://127.0.0.1:8765/xjdf-cards",
+      "http://127.0.0.1:8765/xjdf-flyers",
+      "http://127.0.0.1:8765/xjdf-mixed",
+      "http://127.0.0.1:8765/ptpge-booklets",
+      "http://127.0.0.1:8765/ptpge-cards",
+      "http://127.0.0.1:8765/ptpge-flyers",
+      "http://127.0.0.1:8765/ptpge-mixed",
+      "http://127.0.0.1:8765/proprietary-reuse",
+      "http://127.0.0.1:8765/proprietary-novel",
+      "http://127.0.0.1:8765/stickers-xjdf",
+      "http://127.0.0.1:8765/stickers-ptpge",
+      "http://127.0.0.1:8765/stickers-proprietary"
+    ],
     "services": {
       "dev.ucp.shopping": [
         {

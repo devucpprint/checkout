@@ -1,6 +1,19 @@
 {
   "description": "Catalog data for the example print store with paper and embossing variants.",
   "currency": "USD",
+  "mixed_catalog_product_count": 120,
+  "mixed_catalog_product_types": [
+    "adhesive_bound_book",
+    "saddle_stitched_book",
+    "business_cards",
+    "flyers",
+    "stickers",
+    "posters",
+    "brochures",
+    "labels",
+    "postcards",
+    "notebooks"
+  ],
   "products": [
     {
       "id": "prod-business-cards",
