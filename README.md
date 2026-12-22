@@ -26,9 +26,13 @@ The initiative recommends using the schemas currently defined in the repository 
 
 For integration with production workflows, the initiative recommends using the CIP4 Exchange Job Definition Format (XJDF).
 
+## Coalition Decisions
+
+The scope and technical direction of this project are established by decisions approved by the Steering Committee of the Agentic Print Industry Coalition. These decisions are documented in the coalition's [Decision Log](https://github.com/devucpprint/.github/blob/main/DECISIONS.md).
+
 ## Development Status
 
-Development and prototyping are in progress. Prototype implementations, draft schemas, and supporting resources are being developed in repository branches and are available for review, discussion, and feedback.
+Development and prototyping are in progress. Prototype implementations, draft schemas, and supporting resources are available in repository branches for review, discussion, and feedback.
 
 These materials represent work in progress and are subject to change as the specifications and implementation requirements evolve.
 
