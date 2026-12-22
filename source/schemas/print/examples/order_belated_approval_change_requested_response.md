@@ -21,7 +21,7 @@ This example changes requested supplier-proof approval into a replacement-file m
     }
   ],
   "print_description": {
-    "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+    "schema": "https://ucpprint.org/schemas/print/timing.json",
     "print_product": {
       "code": "proof_change_requested",
       "issued_at": "2026-12-18T19:30:00Z"

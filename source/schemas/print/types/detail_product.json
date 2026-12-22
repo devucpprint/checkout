@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/detail_product.json",
+  "$id": "https://ucpprint.org/schemas/print/types/detail_product.json",
   "name": "org.ucpprint.print.types.detail_product",
   "$comment": "Candidate print detail product; composes official UCP Shopping detail product narrowing data.",
   "title": "Detail Product",
@@ -13,12 +13,12 @@
       "type": "object",
       "properties": {
         "print_description": {
-          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/print_description.json"
         },
         "variants": {
           "type": "array",
           "items": {
-            "$ref": "https://org.ucpprint.print/schemas/print/types/detail_variant.json"
+            "$ref": "https://ucpprint.org/schemas/print/types/detail_variant.json"
           }
         }
       }

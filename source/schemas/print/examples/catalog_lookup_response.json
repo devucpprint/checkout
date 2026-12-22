@@ -70,7 +70,7 @@
         }
       ],
       "print_description": {
-        "schema": "https://org.ucpprint.print/schemas/examples/catalog_lookup_response/print-description/1.0",
+        "schema": "https://ucpprint.org/schemas/examples/catalog_lookup_response/print-description/1.0",
         "print_product": {
           "ProductList": {
             "Product": [

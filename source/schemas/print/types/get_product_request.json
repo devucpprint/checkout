@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/get_product_request.json",
+  "$id": "https://ucpprint.org/schemas/print/types/get_product_request.json",
   "name": "org.ucpprint.print.types.get_product_request",
   "$comment": "Candidate print overlay for the official UCP Shopping get-product request.",
   "title": "Get Product Request",

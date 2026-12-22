@@ -28,7 +28,7 @@ This example reports print preflight issues and supplies a direct replacement up
     }
   ],
   "print_description": {
-    "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+    "schema": "https://ucpprint.org/schemas/print/timing.json",
     "print_product": {
       "code": "modified_file_required_direct",
       "issued_at": "2026-12-18T19:13:45Z"

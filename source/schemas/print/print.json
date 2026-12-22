@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/print.json",
+  "$id": "https://ucpprint.org/schemas/print/print.json",
   "name": "org.ucpprint.print",
   "$comment": "Candidate print extension; active namespace is org.ucpprint.print. Official UCP Shopping $ref values remain ucp.dev; no claim of current UCP core registration.",
   "title": "Print Extension",
@@ -61,10 +61,10 @@
       "description": "Direct buyer or supplier print description.",
       "oneOf": [
         {
-          "$ref": "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/buyer_print_description.json"
         },
         {
-          "$ref": "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/supplier_print_description.json"
         }
       ]
     },
@@ -90,7 +90,7 @@
         },
         {
           "description": "Print extension overlay for catalog search response.",
-          "$ref": "https://org.ucpprint.print/schemas/print/types/catalog_search_response_overlay.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/catalog_search_response_overlay.json"
         }
       ],
       "description": "Catalog search response composed from the official schema and print product composition."
@@ -117,18 +117,18 @@
         },
         {
           "description": "Print extension overlay for catalog lookup response.",
-          "$ref": "https://org.ucpprint.print/schemas/print/types/catalog_lookup_response_overlay.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/catalog_lookup_response_overlay.json"
         }
       ],
       "description": "Catalog lookup response composed from the official schema and print product composition."
     },
     "get_product_request": {
       "description": "Official get-product request composed with the print extension.",
-      "$ref": "https://org.ucpprint.print/schemas/print/types/get_product_request.json"
+      "$ref": "https://ucpprint.org/schemas/print/types/get_product_request.json"
     },
     "get_product_response": {
       "description": "Official get-product response composed with the print detail product.",
-      "$ref": "https://org.ucpprint.print/schemas/print/types/get_product_response.json"
+      "$ref": "https://ucpprint.org/schemas/print/types/get_product_response.json"
     },
     "cart_request": {
       "description": "Cart request composed from the official schema and print item composition.",
@@ -146,7 +146,7 @@
               "type": "array",
               "items": {
                 "description": "One cart request line item.",
-                "$ref": "https://org.ucpprint.print/schemas/print/types/cart_line_item_request.json"
+                "$ref": "https://ucpprint.org/schemas/print/types/cart_line_item_request.json"
               }
             }
           },
@@ -170,7 +170,7 @@
               "type": "array",
               "items": {
                 "description": "One cart response line item.",
-                "$ref": "https://org.ucpprint.print/schemas/print/types/cart_line_item_response.json"
+                "$ref": "https://ucpprint.org/schemas/print/types/cart_line_item_response.json"
               }
             }
           },
@@ -194,7 +194,7 @@
               "type": "array",
               "items": {
                 "description": "One checkout request line item.",
-                "$ref": "https://org.ucpprint.print/schemas/print/types/checkout_line_item_request.json"
+                "$ref": "https://ucpprint.org/schemas/print/types/checkout_line_item_request.json"
               }
             }
           },
@@ -218,7 +218,7 @@
               "type": "array",
               "items": {
                 "description": "One checkout response line item.",
-                "$ref": "https://org.ucpprint.print/schemas/print/types/checkout_line_item_response.json"
+                "$ref": "https://ucpprint.org/schemas/print/types/checkout_line_item_response.json"
               }
             }
           },
@@ -256,7 +256,7 @@
               "type": "array",
               "items": {
                 "description": "One order response line item.",
-                "$ref": "https://org.ucpprint.print/schemas/print/types/order_line_item_response.json"
+                "$ref": "https://ucpprint.org/schemas/print/types/order_line_item_response.json"
               }
             }
           },

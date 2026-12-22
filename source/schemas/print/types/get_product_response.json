@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/get_product_response.json",
+  "$id": "https://ucpprint.org/schemas/print/types/get_product_response.json",
   "name": "org.ucpprint.print.types.get_product_response",
   "$comment": "Candidate print overlay for the official UCP Shopping get-product response.",
   "title": "Get Product Response",
@@ -13,7 +13,7 @@
       "type": "object",
       "properties": {
         "product": {
-          "$ref": "https://org.ucpprint.print/schemas/print/types/detail_product.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/detail_product.json"
         }
       },
       "additionalProperties": true

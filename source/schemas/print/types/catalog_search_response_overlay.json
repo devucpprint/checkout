@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/catalog_search_response_overlay.json",
+  "$id": "https://ucpprint.org/schemas/print/types/catalog_search_response_overlay.json",
   "name": "org.ucpprint.print.types.catalog_search_response_overlay",
   "title": "Catalog Search Response Overlay",
   "description": "Print extension overlay for catalog search response.",
@@ -11,7 +11,7 @@
       "type": "array",
       "items": {
         "description": "One catalog product result.",
-        "$ref": "https://org.ucpprint.print/schemas/print/types/product.json"
+        "$ref": "https://ucpprint.org/schemas/print/types/product.json"
       }
     }
   },

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/checkout_line_item_response.json",
+  "$id": "https://ucpprint.org/schemas/print/types/checkout_line_item_response.json",
   "name": "org.ucpprint.print.types.checkout_line_item_response",
   "title": "Checkout Line Item Response",
   "description": "One checkout response line item.",
@@ -8,7 +8,7 @@
   "properties": {
     "item": {
       "description": "Checkout response item value with print extension.",
-      "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+      "$ref": "https://ucpprint.org/schemas/print/types/item.json"
     }
   },
   "additionalProperties": true

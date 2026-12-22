@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/variant.json",
+  "$id": "https://ucpprint.org/schemas/print/types/variant.json",
   "name": "org.ucpprint.print.types.variant",
   "title": "Variant",
   "description": "Shopping variant enriched with optional print descriptions.",
@@ -15,14 +15,14 @@
       "properties": {
         "print_description": {
           "description": "Direct buyer or supplier print description attached to a variant.",
-          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/print_description.json"
         },
         "items": {
           "description": "Optional items under this variant carrying print descriptions.",
           "type": "array",
           "items": {
             "description": "One item composition.",
-            "$ref": "https://org.ucpprint.print/schemas/print/types/item.json"
+            "$ref": "https://ucpprint.org/schemas/print/types/item.json"
           }
         }
       }

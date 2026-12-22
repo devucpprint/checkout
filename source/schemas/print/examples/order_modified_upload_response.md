@@ -12,7 +12,7 @@ This example requests a replacement print file through `print_description.print_
     }
   ],
   "print_description": {
-    "schema": "https://org.ucpprint.print/schemas/print/timing.json",
+    "schema": "https://ucpprint.org/schemas/print/timing.json",
     "print_product": {
       "code": "modified_file_required",
       "issued_at": "2026-12-18T19:13:45Z"

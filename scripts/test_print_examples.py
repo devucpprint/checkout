@@ -15,25 +15,25 @@ PRINT_DIR = ROOT_DIR / "source" / "schemas" / "print"
 TYPES_DIR = PRINT_DIR / "types"
 EXAMPLES_DIR = PRINT_DIR / "examples"
 
-PRINT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/print.json"
-BUYER_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
-SUPPLIER_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
-UPLOAD_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/print_upload.json"
-PRINT_DESCRIPTION_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/print_description.json"
-PRODUCT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/product.json"
-VARIANT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/variant.json"
-ITEM_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/item.json"
-CATALOG_SEARCH_RESPONSE_OVERLAY_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/catalog_search_response_overlay.json"
-CATALOG_LOOKUP_RESPONSE_OVERLAY_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/catalog_lookup_response_overlay.json"
-CART_LINE_ITEM_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/cart_line_item_request.json"
-CART_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/cart_line_item_response.json"
-CHECKOUT_LINE_ITEM_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/checkout_line_item_request.json"
-CHECKOUT_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/checkout_line_item_response.json"
-ORDER_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/order_line_item_response.json"
-DETAIL_VARIANT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/detail_variant.json"
-DETAIL_PRODUCT_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/detail_product.json"
-GET_PRODUCT_REQUEST_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/get_product_request.json"
-GET_PRODUCT_RESPONSE_SCHEMA_ID = "https://org.ucpprint.print/schemas/print/types/get_product_response.json"
+PRINT_SCHEMA_ID = "https://ucpprint.org/schemas/print/print.json"
+BUYER_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/buyer_print_description.json"
+SUPPLIER_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/supplier_print_description.json"
+UPLOAD_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/print_upload.json"
+PRINT_DESCRIPTION_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/print_description.json"
+PRODUCT_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/product.json"
+VARIANT_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/variant.json"
+ITEM_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/item.json"
+CATALOG_SEARCH_RESPONSE_OVERLAY_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/catalog_search_response_overlay.json"
+CATALOG_LOOKUP_RESPONSE_OVERLAY_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/catalog_lookup_response_overlay.json"
+CART_LINE_ITEM_REQUEST_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/cart_line_item_request.json"
+CART_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/cart_line_item_response.json"
+CHECKOUT_LINE_ITEM_REQUEST_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/checkout_line_item_request.json"
+CHECKOUT_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/checkout_line_item_response.json"
+ORDER_LINE_ITEM_RESPONSE_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/order_line_item_response.json"
+DETAIL_VARIANT_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/detail_variant.json"
+DETAIL_PRODUCT_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/detail_product.json"
+GET_PRODUCT_REQUEST_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/get_product_request.json"
+GET_PRODUCT_RESPONSE_SCHEMA_ID = "https://ucpprint.org/schemas/print/types/get_product_response.json"
 
 SCHEMA_PATHS = [
     PRINT_DIR / "print.json",
@@ -353,7 +353,7 @@ class TestPrintExamples(unittest.TestCase):
             with self.subTest(schema=str(print_path)):
                 self.assertEqual(
                     print_schema["$id"],
-                    "https://org.ucpprint.print/schemas/print/print.json",
+                    "https://ucpprint.org/schemas/print/print.json",
                 )
                 self.assertEqual(print_schema["name"], "org.ucpprint.print")
                 removed_defs = {
@@ -389,7 +389,7 @@ class TestPrintExamples(unittest.TestCase):
                 with self.subTest(copy=copy_name, schema=filename):
                     self.assertEqual(
                         type_schema["$id"],
-                        f"https://org.ucpprint.print/schemas/print/types/{filename}",
+                        f"https://ucpprint.org/schemas/print/types/{filename}",
                     )
                     self.assertEqual(type_schema["name"], expected_name)
 
@@ -458,7 +458,7 @@ class TestPrintExamples(unittest.TestCase):
                     continue
                 else:
                     expected_schema = (
-                        "https://org.ucpprint.print/schemas/examples/"
+                        "https://ucpprint.org/schemas/examples/"
                         f"{Path(filename).stem}/print-description/1.0"
                     )
                     self.assertEqual(

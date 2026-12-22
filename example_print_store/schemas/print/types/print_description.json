@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/print_description.json",
+  "$id": "https://ucpprint.org/schemas/print/types/print_description.json",
   "name": "org.ucpprint.print.types.print_description",
   "title": "Print Description",
   "description": "Buyer or supplier print description data.",
@@ -8,11 +8,11 @@
   "anyOf": [
     {
       "description": "Buyer-authored print description.",
-      "$ref": "https://org.ucpprint.print/schemas/print/types/buyer_print_description.json"
+      "$ref": "https://ucpprint.org/schemas/print/types/buyer_print_description.json"
     },
     {
       "description": "Supplier-authored print description.",
-      "$ref": "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json"
+      "$ref": "https://ucpprint.org/schemas/print/types/supplier_print_description.json"
     }
   ]
 }

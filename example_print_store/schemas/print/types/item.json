@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/item.json",
+  "$id": "https://ucpprint.org/schemas/print/types/item.json",
   "name": "org.ucpprint.print.types.item",
   "title": "Item",
   "description": "Shopping item enriched with optional print descriptions.",
@@ -15,7 +15,7 @@
       "properties": {
         "print_description": {
           "description": "Direct buyer or supplier print description attached to an item.",
-          "$ref": "https://org.ucpprint.print/schemas/print/types/print_description.json"
+          "$ref": "https://ucpprint.org/schemas/print/types/print_description.json"
         }
       }
     }

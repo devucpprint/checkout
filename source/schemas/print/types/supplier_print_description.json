@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://org.ucpprint.print/schemas/print/types/supplier_print_description.json",
+  "$id": "https://ucpprint.org/schemas/print/types/supplier_print_description.json",
   "name": "org.ucpprint.print.types.supplier_print_description",
   "$comment": "Candidate print schema; canonical custom ID is org.ucpprint.print. This may migrate to an official UCP ID without changing print semantics.",
   "title": "Supplier Print Description",
@@ -17,7 +17,7 @@
       "type": "array",
       "items": {
         "description": "One supplier print upload target.",
-        "$ref": "https://org.ucpprint.print/schemas/print/types/print_upload.json"
+        "$ref": "https://ucpprint.org/schemas/print/types/print_upload.json"
       }
     },
     "print_product": {
