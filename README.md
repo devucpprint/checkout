@@ -22,7 +22,7 @@ The approach builds on existing UCP capabilities for payment, delivery, discount
 
 - **Business-initiated cancellation after order acceptance:** Representing a subsequent cancellation as a completed line-item cancellation adjustment, for example, when a print file that failed preflight is not replaced within the required timeframe.
 
-The initiative recommends using the schemas currently defined in the repository [../product ](https://github.com/devucpprint/product)to describe product definitions.
+The initiative recommends using the schemas currently defined in the repository [../product](https://github.com/devucpprint/product) to describe product definitions.
 
 For integration with production workflows, the initiative recommends using the CIP4 Exchange Job Definition Format (XJDF).
 

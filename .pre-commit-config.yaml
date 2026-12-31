@@ -1,0 +1,54 @@
+# Set up, in a virtual environment:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   python -m pip install pre-commit
+#   pre-commit install
+#
+# Run every check, as CI does:
+#   pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # --assume-in-merge and --enforce-all make these two work in CI, where
+      # they would otherwise skip files that are already committed.
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: check-added-large-files
+        args: [--enforce-all, --maxkb=500]
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: detect-private-key
+      # Runs before check-json, which can't parse a file with a byte order mark.
+      - id: fix-byte-order-marker
+      # check-json and check-yaml also reject duplicate keys.
+      - id: check-json
+      - id: check-yaml
+      - id: check-toml
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
+    hooks:
+      - id: prettier
+        types_or: [json, yaml]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      # Python files only: by default this hook also formats code in Markdown.
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  # Same version and rules (.markdownlint.json) as UCP.
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.47.0
+    hooks:
+      - id: markdownlint

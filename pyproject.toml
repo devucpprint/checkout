@@ -1,0 +1,25 @@
+# Tooling configuration only: this repository is not a Python package.
+# Ruff settings follow UCP, so code can be contributed there without reformatting:
+# https://github.com/Universal-Commerce-Protocol/ucp/blob/main/pyproject.toml
+
+[tool.ruff]
+line-length = 80
+indent-width = 2
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.ruff.lint]
+# I (import sorting) and T10 (debugger statements) are our additions.
+select = ["E", "F", "W", "B", "C4", "SIM", "N", "UP", "D", "PTH", "T20", "I", "T10"]
+ignore = ["D203", "D213", "T201"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+case-sensitive = true
